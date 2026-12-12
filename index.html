@@ -115,6 +115,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 .tc li{margin:3px 0}.tc a{color:var(--ink)}#toc a{text-underline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;direction:ltr;justify-content:flex-end}.chips span{min-width:44px;text-align:center;padding:4px 6px;border-radius:8px;border:1.5px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}.chips span.in{background:var(--hot);border-color:var(--hot);color:#14205a}
 .backb{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}#backFloat{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:10px 20px}#backTop{margin:8px 0}.flash{animation:fl 2s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--hot)}100%{box-shadow:0 0 0 0 transparent}}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--hot)}}.tlink{font-size:15px;font-weight:600;color:var(--blue)}
+.dr,.db{display:inline-block;min-width:1.6em;text-align:center;border-radius:5px;color:#fff;font-weight:700;padding:0 4px;line-height:1.5}.dr{background:#d62828}.db{background:#2340c8}.dt{border-collapse:collapse;margin:10px 0;direction:rtl;font-variant-numeric:tabular-nums}.dt th,.dt td{border:1px solid var(--line);padding:4px 10px;text-align:center}.dt .thr{background:#d62828;color:#fff}.dt .thb{background:#2340c8;color:#fff}.dt td.s7{background:var(--hotf);font-weight:800}
 </style>
 </head>
 <body>
@@ -248,14 +249,14 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 
  <div class="theory">
   <h4>דוגמה 3: לא כל התפלגות היא פעמון</h4>
-  <p>כדי להבין מה מיוחד בפעמון, נסתכל על משהו אחר: <b>הטלת קובייה</b>. בכל הטלה יוצא מספר מ־1 עד 6. נטיל הרבה פעמים ונספור כמה פעמים יצא כל מספר. אחר כך נטיל <b>שתי קוביות</b> ונחבר את המספרים.</p>
+  <p>כדי להבין מה מיוחד בפעמון, נסתכל על משהו אחר: <b>הטלת קובייה</b>. בכל הטלה יוצא מספר מ־1 עד 6. נטיל הרבה פעמים ונספור כמה פעמים יצא כל מספר. אחר כך נטיל <b>שתי קוביות</b>, <span class="dr">אדומה</span> ו<span class="db">כחולה</span>, ונחבר את המספרים. הצבעים עוזרים להבחין בין הקוביות: <span class="dr">1</span>+<span class="db">3</span> (אדומה 1, כחולה 3) היא תוצאה אחרת מ־<span class="dr">3</span>+<span class="db">1</span> (אדומה 3, כחולה 1).</p>
  </div>
 
  <div class="lab">
   <div class="lt">מעבדה 0ג: קוביות</div>
   <div class="seg" role="group" aria-label="סוג ניסוי" id="k2m">
    <button data-m="1" aria-pressed="true">קובייה אחת</button>
-   <button data-m="2" aria-pressed="false">סכום של שתי קוביות</button>
+   <button data-m="2" aria-pressed="false">סכום של קובייה אדומה וכחולה</button>
   </div>
   <div class="seg">
    <button class="pri" data-r="1">הטילו פעם אחת</button><button data-r="10">10 הטלות</button><button data-r="100">100 הטלות</button><button data-r="1000">1,000 הטלות</button><button data-r="0">התחילו מחדש</button>
@@ -267,7 +268,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <h4>מה ראינו?</h4>
   <ul>
    <li><b>קובייה אחת:</b> אחרי הרבה הטלות כל העמודות כמעט באותו גובה. לכל מספר יש אותו סיכוי. זו התפלגות "שטוחה", בלי פעמון.</li>
-   <li><b>שתי קוביות:</b> 7 יוצא הכי הרבה, ו־2 ו־12 כמעט לא יוצאים. למה? כי יש 6 דרכים לקבל 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), ורק דרך אחת לקבל 2 (1+1). הצורה כבר מתחילה להיות גבוהה באמצע.</li>
+   <li><b>שתי קוביות:</b> 7 יוצא הכי הרבה, ו־2 ו־12 כמעט לא יוצאים. למה? כי יש 6 צירופים (אדומה, כחולה) שנותנים 7: <span class="dr">1</span>+<span class="db">6</span>, <span class="dr">2</span>+<span class="db">5</span>, <span class="dr">3</span>+<span class="db">4</span>, <span class="dr">4</span>+<span class="db">3</span>, <span class="dr">5</span>+<span class="db">2</span>, <span class="dr">6</span>+<span class="db">1</span>. לעומת זאת, רק צירוף אחד נותן 2: <span class="dr">1</span>+<span class="db">1</span>. הצורה כבר מתחילה להיות גבוהה באמצע.<div class="scroll"><table class="dt"><thead><tr><th>אדומה \ כחולה</th><th class="thb">1</th><th class="thb">2</th><th class="thb">3</th><th class="thb">4</th><th class="thb">5</th><th class="thb">6</th></tr></thead><tbody><tr><th class="thr">1</th><td class="">2</td><td class="">3</td><td class="">4</td><td class="">5</td><td class="">6</td><td class="s7">7</td></tr><tr><th class="thr">2</th><td class="">3</td><td class="">4</td><td class="">5</td><td class="">6</td><td class="s7">7</td><td class="">8</td></tr><tr><th class="thr">3</th><td class="">4</td><td class="">5</td><td class="">6</td><td class="s7">7</td><td class="">8</td><td class="">9</td></tr><tr><th class="thr">4</th><td class="">5</td><td class="">6</td><td class="s7">7</td><td class="">8</td><td class="">9</td><td class="">10</td></tr><tr><th class="thr">5</th><td class="">6</td><td class="s7">7</td><td class="">8</td><td class="">9</td><td class="">10</td><td class="">11</td></tr><tr><th class="thr">6</th><td class="s7">7</td><td class="">8</td><td class="">9</td><td class="">10</td><td class="">11</td><td class="">12</td></tr></tbody></table></div><p class="note">כל תא הוא תוצאה אחרת: השורה היא מה שיצא בקובייה האדומה, והעמודה מה שיצא בכחולה. יש 36 תוצאות, וסכום 7 (מודגש) מופיע ב־6 מהן.</p></li>
    <li>גם הגובה של ילד נקבע מהרבה דברים קטנים שמתחברים (גנים, אוכל, שינה...). כשהרבה דברים קטנים מתחברים, כמעט תמיד מקבלים <b>פעמון</b>. לכן ההתפלגות הנורמלית מופיעה בכל מקום.</li>
   </ul>
  </div>
@@ -1092,8 +1093,8 @@ render('c0b',[
 ]);
 render('c0c',[
  {id:'c0q11',q:'מטילים קובייה אחת 600 פעמים. בערך כמה פעמים ייצא 6?',opts:['בערך 6','בערך 100','בערך 300','בערך 600'],ans:1,why:'לכל אחד מששת המספרים אותו סיכוי. 600 חלקי 6 זה 100. בדקו במעבדה: העמודות יוצאות כמעט שוות.'},
- {id:'c0q12',q:'בסכום של שתי קוביות, איזה סכום יוצא הכי הרבה?',...num(7,'נסו 1,000 הטלות במצב "סכום של שתי קוביות" ובדקו איזו עמודה הכי גבוהה.',['העמודה הכי גבוהה היא של <b>7</b>.','יש 6 דרכים לקבל 7: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. לאף סכום אחר אין כל כך הרבה דרכים.'])},
- {id:'c0q13',q:'בכמה דרכים אפשר לקבל סכום 4 בשתי קוביות?',...num(3,'כתבו את כל הזוגות: מה יוצא בקובייה הראשונה ומה בשנייה.',['1+3, 2+2, 3+1.','סך הכול <b>3</b> דרכים. לכן 4 יוצא פחות מ־7.'])},
+ {id:'c0q12',q:'זורקים קובייה אדומה וקובייה כחולה ומחברים. איזה סכום יוצא הכי הרבה?',...num(7,'נסו 1,000 הטלות במצב "סכום של קובייה אדומה וכחולה" ובדקו איזו עמודה הכי גבוהה.',['העמודה הכי גבוהה היא של <b>7</b>.','יש 6 צירופים (אדומה, כחולה) שנותנים 7: <span class="dr">1</span>+<span class="db">6</span>, <span class="dr">2</span>+<span class="db">5</span>, <span class="dr">3</span>+<span class="db">4</span>, <span class="dr">4</span>+<span class="db">3</span>, <span class="dr">5</span>+<span class="db">2</span>, <span class="dr">6</span>+<span class="db">1</span>. לאף סכום אחר אין כל כך הרבה צירופים.'])},
+ {id:'c0q13',q:'זורקים קובייה אדומה וקובייה כחולה. בכמה צירופים (אדומה, כחולה) מתקבל סכום 4?',...num(3,'כתבו כל צירוף כך: קודם מה יצא באדומה, אחר כך מה יצא בכחולה.',['<span class="dr">1</span>+<span class="db">3</span> &nbsp; <span class="dr">2</span>+<span class="db">2</span> &nbsp; <span class="dr">3</span>+<span class="db">1</span>','<span class="dr">1</span>+<span class="db">3</span> ו־<span class="dr">3</span>+<span class="db">1</span> הם <b>שני</b> צירופים שונים: פעם האדומה הראתה 1, ופעם היא הראתה 3.','<span class="dr">2</span>+<span class="db">2</span> הוא צירוף <b>אחד</b> בלבד. אין עוד <span class="dr">2</span>+<span class="db">2</span>, כי החלפת הצבעים נותנת בדיוק את אותו הדבר: אדומה 2 וכחולה 2.','סך הכול <b>3</b> צירופים (מתוך 36). לכן 4 יוצא פחות מ־7, שיש לו 6 צירופים.'])},
  {id:'c0q14',q:'למה הגובה של ילדים יוצא פעמון, ולא שטוח כמו קובייה אחת?',opts:['כי ילדים אוהבים להיות בגובה ממוצע','כי הגובה נקבע מהרבה דברים קטנים שמתחברים, כמו סכום של הרבה קוביות','כי מודדים בסנטימטרים'],ans:1,why:'כשמחברים הרבה דברים קטנים ואקראיים, הערכים באמצע הרבה יותר שכיחים מהקצוות. כבר בשתי קוביות רואים את זה, ועם הרבה "קוביות" מקבלים פעמון.'}
 ]);
 
