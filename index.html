@@ -185,6 +185,32 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
  <div class="exh"><h3>שאלות על הכיתה</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="c0a"></span></div>
  <div id="c0a"></div>
 
+ <div class="theory" id="ch0-sd">
+  <h4>לפני שממשיכים: ממוצע וסטיית תקן</h4>
+  <p>שני מספרים מתארים כל קבוצה כזו. נכיר אותם עכשיו, כי נשתמש בהם בכל הספר.</p>
+  <p><b>ממוצע</b> (מסמנים <span class="f">x̄</span>, קוראים "איקס גג"): מחברים את כל הגבהים ומחלקים במספר הילדים. בכיתה שלנו: <span class="f">2832 / 20 = 141.6</span> ס״מ. הממוצע הוא "המרכז" של הקבוצה.</p>
+  <p><b>סטיית תקן</b> (מסמנים <span class="f">S</span>, ובספרים אחרים גם <span class="f">σ</span>, האות היוונית "סיגמה"): אומרת <b>כמה רחוק מהממוצע הילדים נמצאים בדרך כלל</b>.</p>
+  <ul>
+   <li><b>סטיית תקן קטנה:</b> כל הילדים בערך באותו גובה, קרובים לממוצע.</li>
+   <li><b>סטיית תקן גדולה:</b> יש ילדים נמוכים מאוד וגבוהים מאוד, הם מפוזרים רחוק מהממוצע.</li>
+  </ul>
+  <p>בכיתה שלנו <span class="f">S ≈ 6</span> ס״מ: ילד "רגיל" רחוק מהממוצע בערך 6 ס״מ, למעלה או למטה. כשנכתוב <span class="f">+1S</span> נתכוון ל"סטיית תקן אחת מעל הממוצע" (כאן <span class="f">141.6 + 6 ≈ 147.6</span>), ו־<span class="f">−2S</span> פירושו "שתי סטיות תקן מתחת לממוצע".</p>
+  <p class="note">למי שרוצה את החישוב: מחשבים לכל ילד כמה הוא רחוק מהממוצע, מעלים בריבוע, עושים ממוצע לריבועים ומוציאים שורש: <span class="f">S = √( Σ(x − x̄)² / n )</span>. בספר הזה לא נצטרך לחשב את זה, רק להבין מה זה אומר.</p>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה: אותו ממוצע, פיזור אחר</div>
+  <p>15 ילדים, ולכולם יחד ממוצע 140 ס״מ. הזיזו את הסליידר ותראו מה קורה כשהילדים שונים יותר או פחות זה מזה. החצים מראים סטיית תקן אחת מכל צד של הממוצע.</p>
+  <div class="ctl">
+   <label>כמה הילדים שונים זה מזה: <span class="f">S</span> = <output id="sdso">6</output> ס״מ<input type="range" id="sds" min="0" max="12" step="0.5" value="6"></label>
+  </div>
+  <svg class="plot" id="sdp" height="230"></svg>
+  <div class="read" id="sdr"></div>
+ </div>
+
+ <div class="exh"><h3>שאלות על ממוצע וסטיית תקן</h3><span class="prog" data-set="c0s"></span></div>
+ <div id="c0s"></div>
+
  <div class="theory">
   <h4>דוגמה 2: מה קורה כשיש הרבה יותר ילדים?</h4>
   <p>20 ילדים זה מעט, והעמודות קצת "קופצות". מה יקרה אם נמדוד את כל הילדים בכיתות ד׳ בעיר? ובכל הארץ? בואו ננסה. הפעם כל עמודה ברוחב 1 ס״מ: למשל העמודה שבין 140 ל־141 סופרת את הילדים שגובהם 140 ס״מ ומעלה, אבל פחות מ־141. המספר מעל עמודה גדולה מקוצר, למשל 6.1K פירושו 6,100 ילדים. מתחילים מאותם 20 ילדים מהכיתה, ואז מוסיפים עוד ועוד.</p>
@@ -270,7 +296,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <p>בכל התפלגות נורמלית, בערך <b>68%</b> מהערכים נמצאים במרחק של סטיית תקן אחת מהממוצע, בערך <b>95%</b> במרחק של שתי סטיות תקן, וכמעט כולם (<b>99.7%</b>) במרחק של שלוש.</p>
   <p>בציור: כל צבע הוא "פס" ברוחב סטיית תקן אחת. המספר בתוך כל פס הוא אחוז הערכים שבו, והסוגריים למעלה מחברים את הפסים. הציור עוקב אחרי הסליידרים של מעבדה 1.</p>
   <svg class="plot" id="rule" height="370" role="img" aria-label="כלל 68-95-99.7"></svg>
-  <p class="note">על סימון: בספר הממוצע מסומן <span class="f">x̄</span> וסטיית התקן <span class="f">S</span>. בספרים אחרים תראו גם <span class="f">μ</span> ו־<span class="f">σ</span>. זה אותו דבר.</p>
+  <p class="note">על סימון: בספר הממוצע מסומן <span class="f">x̄</span> וסטיית התקן <span class="f">S</span> (ההסבר המלא בפרק 0). בספרים אחרים הממוצע נכתב <span class="f">μ</span> ("מיו") וסטיית התקן נכתבת <span class="f">σ</span> ("סיגמה"). זה אותו דבר.</p>
  </div>
 
  <div class="lab">
@@ -573,10 +599,12 @@ function draw(id){
  let g='';
  (o.shade||[]).forEach(r=>g+=area(r[0],r[1],r[2]));
  if(o.ghost)g+=`<path class="gh" d="${curve(o.ghost.m,o.ghost.s)}"/>`;
+ if(o.dots){const st={},dw=o.dotw||1;o.dots.forEach(x=>{const k=Math.round(x/dw);st[k]=(st[k]||0)+1;g+=`<circle cx="${X(k*dw)}" cy="${Y(0)-8-(st[k]-1)*15}" r="6.5" fill="var(--blue)"/>`})}
  (o.bars||[]).forEach(b=>{g+=`<rect class="${b[3]?'sh':'sh2'}" x="${X(b[0])}" width="${X(b[1])-X(b[0])}" y="${Y(b[2])}" height="${Y(0)-Y(b[2])}"/>`;if(b[4])g+=`<text x="${(X(b[0])+X(b[1]))/2}" y="${Y(b[2])-4}" text-anchor="middle" style="font-size:12px;font-weight:700">${b[4]}</text>`});
  if(!o.nocurve)g+=`<path class="cv" d="${curve(m,s)}"/>`;
  const vlp=[];(o.vl||[]).forEach(v=>{if(v.x<lo||v.x>hi)return;g+=`<line class="${v.c||'vl'}" x1="${X(v.x)}" x2="${X(v.x)}" y1="${Y(0)}" y2="${v.top?pt:Y(pdf(v.x,m,s))}"/>`;if(v.lab){const lw=v.lab.length*(v.big?9:7.5),tx=Math.min(W-4-lw/2,Math.max(4+lw/2,X(v.x))),by=(v.top?pt:Y(pdf(v.x,m,s)))-6;let r=0;while(vlp.some(q=>Math.abs(q.x-tx)<(q.w+lw)/2+4&&Math.abs(q.y-(by-r*22))<18))r++;vlp.push({x:tx,w:lw,y:by-r*22});g+=`<text class="${v.tc||'h'}" x="${tx}" y="${by-r*22}" text-anchor="middle"${v.big?' style="font-size:17px"':''}>${v.lab}</text>`}});
- (o.spans||[]).forEach((sp,i)=>{const x1=X(sp.a),x2=X(sp.b),yy=Y(0)-14-(sp.r||0)*26,mid=(x1+x2)/2;g+=`<line x1="${x1+1}" x2="${x2-1}" y1="${yy}" y2="${yy}" stroke="var(--blue)" stroke-width="2"/><path d="M${x1+7} ${yy-4}L${x1+1} ${yy}L${x1+7} ${yy+4}M${x2-7} ${yy-4}L${x2-1} ${yy}L${x2-7} ${yy+4}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;if(sp.t&&(x2-x1>=String(sp.t).replace(/<[^>]*>/g,'').length*6.5||i===0))g+=`<text class="b" x="${mid}" y="${yy-6}" text-anchor="middle" style="font-size:12px">${sp.t}</text>`});
+ let dTop=0;if(o.dots){const st={},dw=o.dotw||1;o.dots.forEach(x=>{const k=Math.round(x/dw);st[k]=(st[k]||0)+1});dTop=Math.max(...Object.values(st))*15+4}
+ (o.spans||[]).forEach((sp,i)=>{const x1=X(sp.a),x2=X(sp.b),yy=Y(0)-14-dTop-(sp.r||0)*26,mid=(x1+x2)/2;g+=`<line x1="${x1+1}" x2="${x2-1}" y1="${yy}" y2="${yy}" stroke="var(--blue)" stroke-width="2"/><path d="M${x1+7} ${yy-4}L${x1+1} ${yy}L${x1+7} ${yy+4}M${x2-7} ${yy-4}L${x2-1} ${yy}L${x2-7} ${yy+4}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;if(sp.t&&(x2-x1>=String(sp.t).replace(/<[^>]*>/g,'').length*6.5||i===0))g+=`<text class="b" x="${mid}" y="${yy-6}" text-anchor="middle" style="font-size:12px">${sp.t}</text>`});
  (o.brk||[]).forEach(k=>{const x1=X(k.a),x2=X(k.b),yy=Y(k.y);g+=`<line x1="${x1}" x2="${x1}" y1="${yy}" y2="${Y(0)}" stroke="var(--ink2)" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="${x2}" x2="${x2}" y1="${yy}" y2="${Y(0)}" stroke="var(--ink2)" stroke-width="1.3" stroke-dasharray="5 4"/>`;g+=`<path d="M${x1} ${yy+6}V${yy}H${x2}V${yy+6}" fill="none" stroke="var(--blue)" stroke-width="2"/><text class="b" x="${(x1+x2)/2}" y="${yy-5}" text-anchor="middle" style="font-size:13px">${k.t}</text>`});
  (o.labels||[]).forEach(t=>{if(t.min&&W<t.min)return;g+=`<text class="${t.c||'h'}" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="middle" style="font-size:${W<500?12:15}px">${t.t}</text>`});
  axes.forEach((ax,i)=>{
@@ -586,13 +614,13 @@ function draw(id){
   const placed=[],gap=Math.min(...ticks.slice(1).map((t,j)=>Math.abs(X(t.at)-X(ticks[j].at))),1e9),small=gap<Math.max(0,...ticks.map(t=>String(t.l).replace(/<[^>]*>/g,'').length))*7.4+6;
   ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+(ax.big?8:5)}"/>`});
   [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).replace(/<[^>]*>/g,'').length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=ax.big?17:16,w=n*8.8+4;if(!fit(w))return;placed.push({x:xp,w});g+=`<text class="${ax.cls||''}" x="${xp}" y="${y+22}" text-anchor="middle" style="font-size:${fs}px;font-weight:700">${t.l}</text>`});
-g+=`<text class="axt" x="${W-2}" y="${y+6}" text-anchor="end">${ax.t}</text>`;
+g+=`<text class="axt" x="${W-2}" y="${y+6}" text-anchor="end"${/^[a-z]$/i.test(ax.t)?'':' style="font-style:normal;font-size:16px"'}>${ax.t}</text>`;
  });
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 const ro=new ResizeObserver(()=>{for(const k in plots)draw(k)});
 const obs=id=>ro.observe(document.getElementById(id));
-const SK=k=>k?(k>0?'+':'−')+Math.abs(k)+'\u2009<tspan class="sv">S</tspan>':'x̄';
+const SV='<tspan class="sv">S</tspan>';const SK=k=>k?(k>0?'+':'−')+Math.abs(k)+'\u2009<tspan class="sv">S</tspan>':'x̄';
 const sdTicks=(m,s,k=3,lab=v=>fx(v))=>{const r=[];for(let i=-k;i<=k;i++)r.push({at:m+i*s,l:lab(m+i*s),p:Math.abs(i)});return r};
 const zAxis=(m,s,k=3)=>({t:'z',cls:'z',ticks:Array.from({length:2*k+1},(_,i)=>({at:m+(i-k)*s,l:String(i-k),p:Math.abs(i-k)}))});
 
@@ -715,10 +743,10 @@ function parseAns(v,unit){v=(v||'').trim().replace(/,/g,'.').replace(/\s/g,'');i
  if(/^[-+]?\d*\.?\d+\/\d+$/.test(v)){const[a,b]=v.split('/');return+a/+b}
  let n=parseFloat(v);if(isNaN(n))return NaN;if(unit==='p'&&(pct||n>1))n/=100;return n}
 function exHTML(e,n){
- if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}${e.afig?`<svg class="plot qfig" id="${e.id}a" height="${e.afig.h||170}"></svg>`:''}</div></div></div>`;
+ if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}${e.fig2?`<svg class="plot qfig" id="${e.id}g" height="${e.fig2.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}${e.afig?`<svg class="plot qfig" id="${e.id}a" height="${e.afig.h||170}"></svg>`:''}</div></div></div>`;
  const parts=e.parts||[e];
  return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||170}"></svg>`:''}`+parts.map((p,i)=>`<div class="sub" data-p="${i}">${e.parts?`<div>${p.sq}</div>`:''}<div class="row"><input type="text" inputmode="decimal" aria-label="תשובה" placeholder="${p.unit==='p'?'0.0000':'תשובה'}"><button class="pri" data-a="chk">בדיקה</button><button data-a="hint">רמז</button><button data-a="sol">פתרון מלא</button><span class="fbk"></span></div><div class="hint" hidden>${p.hint}</div><div class="sol" hidden><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.sfig?`<svg class="plot qfig" id="${e.id}s${i}" height="170"></svg>`:''}</div></div>`).join('')+`</div></div>`}
-function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e.fig),obs(e.id+'f');
+function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e.fig),obs(e.id+'f');if(e.fig2)plot(e.id+'g',e.fig2),obs(e.id+'g');
  if(done[e.id])el.classList.add('done');
  if(e.opts){el.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,ok=i===e.ans;b.classList.add(ok?'right':'wrong');const fb=el.querySelector('.fbk');fb.className='fbk '+(ok?'ok':'no');fb.textContent=ok?'נכון!':'לא בדיוק. נסו שוב, או קראו את ההסבר.';el.querySelector('.sol').hidden=false;if(e.afig&&!plots[e.id+'a']){plot(e.id+'a',e.afig);obs(e.id+'a')}if(ok){done[e.id]=1;save();el.classList.add('done');prog()}}));return}
  const parts=e.parts||[e];
@@ -765,8 +793,8 @@ function probBetween(m,s,a,b){const[ta,za]=zStep(a,m,s),[tb,zb]=zStep(b,m,s),A=T
 function xFromLeft(m,s,left,unitTxt){const z=invT(left),x=m+z*s;return{a:x,tol:Math.max(.3,s*.02),show:fx(x),hint:'מצאו בתוך הטבלה את השטח שמשמאל, קראו את z, והציבו ב־x = x̄ + z·S.',steps:[`השטח שמשמאל לערך המבוקש: ${F(left)}`,`בטבלה: ${F(f4(T(z)))} ⇐ ${F('z ≈ '+fz(z))}`,`${F(`x = ${m} + (${fz(z)}) · ${s} = ${fx(x)}`)} ${unitTxt||''}`],sfig:ctxFig(m,s,[[-1e9,x]],[x])}}
 
 /* ---------- figures for comprehension questions ---------- */
-const sdAx=(m,s,lab='x')=>[{t:lab,cls:'z',mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:SK(k),p:Math.abs(k)}))}];
-const nF=(m,s,o={})=>({m,s,h:o.h||190,axes:o.axes||sdAx(m,s,o.t),...o});
+const sdAx=(m,s,lab='x')=>[{t:lab,cls:'z',mid:false,ticks:sdTicks(m,s)},{t:'',cap:'↑ כמה סטיות תקן (S) מהממוצע (x̄). הסבר בפרק 0',cls:'h',mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:SK(k),p:Math.abs(k)}))}];
+const nF=(m,s,o={})=>({m,s,h:o.h||190,rowH:o.axes?30:50,axes:o.axes||sdAx(m,s,o.t),...o});
 const zF=(o={})=>({h:o.h||170,axes:[{...zAxis(0,1),t:'z'}],...o});
 const L=(x,y,t)=>({x,y,t});
 const KB={125:1,130:1,135:5,140:7,145:4,150:2};
@@ -1030,6 +1058,24 @@ new ResizeObserver(dice).observe(document.getElementById('k2p'));dice();
 
 /* chapter 0 questions */
 const num=(a,hint,steps,tol=.01)=>({a,tol,hint,steps});
+/* ---------- chapter 0: mean & SD lab ---------- */
+{
+const Z0=[-1.9,-1.3,-1,-.75,-.5,-.3,-.1,0,.15,.3,.5,.75,1,1.3,1.85];
+const zm=Z0.reduce((a,b)=>a+b)/Z0.length,zs=Math.sqrt(Z0.reduce((a,b)=>a+(b-zm)**2,0)/Z0.length),ZN=Z0.map(z=>(z-zm)/zs);
+const sds=document.getElementById('sds');
+function sdlab(){const S=+sds.value;document.getElementById('sdso').value=S;
+ const hs=ZN.map(z=>Math.round((140+z*S)*10)/10);
+ plot('sdp',{pt:30,lo:112,hi:168,ym:1,nocurve:1,dots:hs,dotw:2,vl:[{x:140,c:'vl2',top:1,lab:'x̄ = 140',tc:'b'}],spans:S>=1?[{a:140,b:140+S,t:SV+' = '+S},{a:140-S,b:140,t:SV+' = '+S}]:[],axes:[{t:'ס״מ',mid:false,ticks:[115,120,125,130,135,140,145,150,155,160,165].map(v=>({at:v,l:v,p:v%10?1:0}))}]});
+ const lo=Math.min(...hs),hi=Math.max(...hs);
+ document.getElementById('sdr').innerHTML=`<span>הנמוך ביותר ${F(fx(lo))}, הגבוה ביותר ${F(fx(hi))}</span><span>${S===0?'כולם בדיוק בגובה 140: אין פיזור בכלל, S = 0':S<4?'הילדים דומים מאוד זה לזה: סטיית תקן קטנה':S<8?'פיזור בינוני':'הילדים שונים מאוד זה מזה: סטיית תקן גדולה'}</span>`}
+sds.addEventListener('input',sdlab);obs('sdp');sdlab();
+}
+const dotF=(S,extra={})=>({h:150,lo:112,hi:168,ym:1,nocurve:1,dots:[-1.9,-1.3,-1,-.75,-.5,-.3,-.1,0,.15,.3,.5,.75,1,1.3,1.85].map(z=>140+z*S/1.02),dotw:2,axes:[{t:'ס״מ',mid:false,ticks:[115,125,135,145,155,165].map(v=>({at:v,l:v}))}],...extra});
+render('c0s',[
+ {id:'c0s1',q:'בשתי הכיתות אותו ממוצע (140 ס״מ). בציור העליון כיתה א׳, בתחתון כיתה ב׳. באיזו כיתה סטיית התקן גדולה יותר?',fig:dotF(3,{labels:[{x:116,y:.7,t:'כיתה א׳'}]}),fig2:dotF(9,{labels:[{x:116,y:.7,t:'כיתה ב׳'}]}),opts:['בכיתה א׳','בכיתה ב׳','שתיהן שוות, כי הממוצע שווה'],ans:1,why:'בכיתה ב׳ הילדים מפוזרים רחוק מהממוצע, ולכן סטיית התקן שלה גדולה יותר. ממוצע שווה לא אומר פיזור שווה.',afig:dotF(9,{vl:[{x:140,c:'vl2',top:1}],spans:[{a:140,b:149,t:SV+' ≈ 9'},{a:131,b:140,t:SV+' ≈ 9'}]})},
+ {id:'c0s2',q:'בקבוצה יש 5 ילדים, וכולם בגובה 150 ס״מ בדיוק. מהי סטיית התקן?',opts:['150','30','0','אי אפשר לדעת'],ans:2,why:'אף ילד לא רחוק מהממוצע (150), אז אין שום פיזור: סטיית התקן היא 0.',afig:{h:140,lo:130,hi:170,ym:1,nocurve:1,dots:[150,150,150,150,150],dotw:2,vl:[{x:150,c:'vl2',top:1,lab:'x̄ = 150, S = 0',tc:'b'}],axes:[{t:'ס״מ',mid:false,ticks:[130,140,150,160,170].map(v=>({at:v,l:v}))}]}},
+ {id:'c0s3',q:`בכיתה: ${F('x̄ = 140')} ס״מ ו־${F('S = 5')} ס״מ. איתי בגובה 150 ס״מ. בכמה סטיות תקן הוא מעל הממוצע?`,fig:nF(140,5,{t:'ס״מ',vl:[{x:150,lab:'איתי 150'}]}),opts:['בסטיית תקן אחת','בשתי סטיות תקן','בעשר סטיות תקן'],ans:1,why:'איתי 10 ס״מ מעל הממוצע, וכל סטיית תקן היא 5 ס״מ. 10 חלקי 5 זה 2, כלומר הוא ב־+2S.',afig:nF(140,5,{t:'ס״מ',vl:[{x:150,lab:'איתי 150',top:1}],spans:[{a:140,b:145,t:SV},{a:145,b:150,t:SV}]})}
+]);
 render('c0a',[
  {id:'c0q1',q:'כמה ילדים בכיתה גובהם 140 ס״מ או יותר, אבל פחות מ־145 ס״מ?',...num(7,'הסתכלו על הנקודות בשלב 3, בתא שבין 140 ל־145. ספרו כמה נקודות עומדות שם אחת על השנייה.',['בתא 140 עד 145 עומדות 7 נקודות.','הגבהים שלהם: 140, 140, 141, 142, 142, 143, 144. סך הכול <b>7</b> ילדים.'])},
  {id:'c0q2',q:'כמה ילדים נמוכים מ־135 ס״מ?',...num(2,'בשלב 2 הילדים מסודרים מהנמוך לגבוה. כמה ילדים מצד שמאל נמוכים מ־135?',['הילדים הנמוכים מ־135: 128 ו־133.','סך הכול <b>2</b> ילדים.'])},
