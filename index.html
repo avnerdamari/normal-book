@@ -571,6 +571,7 @@ function draw(id){
  axes.forEach((ax,i)=>{
   const y=H-pb+i*30;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
   const map=ax.map||(v=>v),ticks=ax.ticks||[];
+  for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=72,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:11px;opacity:.75">${fx(v)}</text>`:'')}
   ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+5}"/><text class="${ax.cls||''}" x="${xp}" y="${y+19}" text-anchor="middle">${t.l}</text>`});
   g+=`<text class="${ax.cls||''}" x="2" y="${y+19}" text-anchor="start" style="font-weight:700">${ax.t}</text>`;
  });
@@ -874,10 +875,11 @@ const bx=h=>Math.floor(h/5)*5, X0=125,X1=160, AX=v=>40+(v-X0)/(X1-X0)*520, BASE=
 let g='';
 for(let c=X0;c<X1;c+=5){const n=H0.filter(h=>bx(h)===c).length;g+=`<rect class="kb" x="${AX(c)+3}" width="${AX(c+5)-AX(c)-6}" y="${BASE-n*22}" height="${n*22}" rx="4" fill="var(--hotf)" opacity="0"/>`}
 g+=`<g class="kax" opacity="0"><line x1="30" x2="575" y1="${BASE}" y2="${BASE}" stroke="currentColor" stroke-width="1.5"/>`;
-for(let c=X0;c<=X1;c+=5)g+=`<line x1="${AX(c)}" x2="${AX(c)}" y1="${BASE}" y2="${BASE+6}" stroke="currentColor"/><text x="${AX(c)}" y="${BASE+21}" text-anchor="middle" font-size="13" fill="currentColor">${c}</text>`;
-g+=`<text x="575" y="20" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">ציר הגובה (ס״מ)</text></g>`;
+for(let c=X0;c<=X1;c++)if(c%5)g+=`<line x1="${AX(c)}" x2="${AX(c)}" y1="${BASE}" y2="${BASE+3}" stroke="currentColor"/>`;
+for(let c=X0;c<=X1;c+=5)g+=`<line x1="${AX(c)}" x2="${AX(c)}" y1="${BASE}" y2="${BASE+6}" stroke="currentColor"/><text x="${AX(c)}" y="${BASE+23}" text-anchor="middle" font-size="16" fill="currentColor">${c}</text>`;
+g+=`<text x="575" y="20" text-anchor="end" font-size="17" font-weight="700" fill="currentColor">ציר הגובה (ס״מ)</text></g>`;
 H0.forEach((h,i)=>{const px=(h-100)*2.6,c=cols[i%5];
- g+=`<g class="kid" id="kid${i}"><title>${N0[i]}: ${h} ס״מ</title><g class="fig"><circle cx="0" cy="${-px+8}" r="8" fill="${c}"/><rect x="-7" y="${-px+18}" width="14" height="${px*.45}" rx="5" fill="${c}"/><rect x="-6" y="${-px+18+px*.45}" width="5" height="${px*.55-18}" fill="${c}"/><rect x="1" y="${-px+18+px*.45}" width="5" height="${px*.55-18}" fill="${c}"/><text y="14" text-anchor="middle" font-size="12" fill="currentColor">${h}</text></g><circle class="dot" r="9" cy="-11" fill="${c}" opacity="0"/></g>`});
+ g+=`<g class="kid" id="kid${i}"><title>${N0[i]}: ${h} ס״מ</title><g class="fig"><circle cx="0" cy="${-px+8}" r="8" fill="${c}"/><rect x="-7" y="${-px+18}" width="14" height="${px*.45}" rx="5" fill="${c}"/><rect x="-6" y="${-px+18+px*.45}" width="5" height="${px*.55-18}" fill="${c}"/><rect x="1" y="${-px+18+px*.45}" width="5" height="${px*.55-18}" fill="${c}"/><text y="15" text-anchor="middle" font-size="13" fill="currentColor">${h}</text></g><circle class="dot" r="9" cy="-11" fill="${c}" opacity="0"/></g>`});
 svg.innerHTML=g;svg.style.color='var(--ink)';
 const order=H0.map((_,i)=>i);const sorted=[...order].sort((a,b)=>H0[a]-H0[b]);
 const css=document.createElement('style');css.textContent='#kids .kid,#kids .fig,#kids .dot,#kids .kb,#kids .kax{transition:transform .9s ease,opacity .6s}@media(prefers-reduced-motion:reduce){#kids *{transition:none!important}}';document.head.append(css);
@@ -913,7 +915,7 @@ function crowd(){let a=+k1a.value,b=+k1b.value;if(a>b)[a,b]=[b,a];k1ao.value=+k1
   if(N<=100&&bins[k]>0)o+=`<text x="${(X(x0)+X(x0+BW))/2}" y="${Y(d)-4}" text-anchor="middle" font-size="11">${bins[k]}</text>`}
  if(showC){let d='';for(let i=0;i<=160;i++){const x=LO+(HI-LO)*i/160;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(pdf(x,M,SD)).toFixed(1)}o+=`<path class="cv" d="${d}"/>`}
  o+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}"/>`;
- for(let t=LO;t<=HI;t+=8)o+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${Y(0)}" y2="${Y(0)+5}"/><text x="${X(t)}" y="${Y(0)+19}" text-anchor="middle">${t}</text>`;
+ const lstep=(X(LO+4)-X(LO))>=30?4:8;for(let t=LO;t<=HI;t+=2){const L=(t-LO)%lstep===0;o+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${Y(0)}" y2="${Y(0)+(L?7:4)}"/>`+(L?`<text x="${X(t)}" y="${Y(0)+20}" text-anchor="middle">${t}</text>`:'')}
  o+=`<text x="${pl}" y="${Y(0)-6}" style="font-weight:700">גובה (ס״מ)</text>`;
  el.setAttribute('viewBox',`0 0 ${W} ${Hh}`);el.innerHTML=o;
  const area=T((b-M)/SD)-T((a-M)/SD);
