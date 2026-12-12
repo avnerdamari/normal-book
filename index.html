@@ -64,7 +64,7 @@ input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);
 .plot .vl{stroke:var(--hot);stroke-width:2}
 .plot .ml{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}
 .plot .zt text,.plot text.z{fill:var(--ink2);font-weight:700}
-.plot text.h{fill:var(--ink2);font-weight:800}.plot text.b{fill:var(--ink2);font-weight:800}.plot .b1{fill:light-dark(rgba(35,64,200,.42),rgba(125,147,255,.5))}.plot .b2{fill:light-dark(rgba(35,64,200,.24),rgba(125,147,255,.3))}.plot .b3{fill:light-dark(rgba(35,64,200,.11),rgba(125,147,255,.15))}.plot text.lw{fill:var(--ink2);font-weight:800}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
+.plot text.h{fill:var(--ink2);font-weight:800}.plot text.b{fill:var(--ink2);font-weight:800}.plot .b1{fill:light-dark(rgba(35,64,200,.42),rgba(125,147,255,.5))}.plot .b2{fill:light-dark(rgba(35,64,200,.24),rgba(125,147,255,.3))}.plot .b3{fill:light-dark(rgba(35,64,200,.11),rgba(125,147,255,.15))}.plot text.cap{fill:var(--ink);font-size:15px;font-weight:600}.plot text.lw{fill:var(--ink2);font-weight:800}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
 button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
 button.pri{background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -268,13 +268,13 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <h4>כלל אצבע (68–95–99.7)</h4>
   <p>בכל התפלגות נורמלית, בערך <b>68%</b> מהערכים נמצאים במרחק של סטיית תקן אחת מהממוצע, בערך <b>95%</b> במרחק של שתי סטיות תקן, וכמעט כולם (<b>99.7%</b>) במרחק של שלוש.</p>
   <p>בציור: כל צבע הוא "פס" ברוחב סטיית תקן אחת. המספר בתוך כל פס הוא אחוז הערכים שבו, והסוגריים למעלה מחברים את הפסים. הציור עוקב אחרי הסליידרים של מעבדה 1.</p>
-  <svg class="plot" id="rule" height="340" role="img" aria-label="כלל 68-95-99.7"></svg>
+  <svg class="plot" id="rule" height="370" role="img" aria-label="כלל 68-95-99.7"></svg>
   <p class="note">על סימון: בספר הממוצע מסומן <span class="f">x̄</span> וסטיית התקן <span class="f">S</span>. בספרים אחרים תראו גם <span class="f">μ</span> ו־<span class="f">σ</span>. זה אותו דבר.</p>
  </div>
 
  <div class="lab">
   <div class="lt">מעבדה 1: הזיזו את הממוצע ואת סטיית התקן</div>
-  <p>הקו המקווקו האפור הוא עקומה קבועה להשוואה (ממוצע 100, סטיית תקן 15). שימו לב: הממוצע רק מזיז, וסטיית התקן משנה את הרוחב ואת הגובה.</p><p>מתחת לעקומה מסומנות סטיות התקן: בשורה הראשונה הערך האמיתי, ובשורה השנייה כמה סטיות תקן הוא מהממוצע (<span class="f">x̄ − 1S</span>, <span class="f">x̄ + 2S</span> וכן הלאה). השורה האחרונה היא סרגל קבוע, כדי לראות איך הכול זז.</p>
+  <p>הקו המקווקו האפור הוא עקומה קבועה להשוואה (ממוצע 100, סטיית תקן 15). שימו לב: הממוצע רק מזיז, וסטיית התקן משנה את הרוחב ואת הגובה.</p><p>מתחת לעקומה יש שלוש שורות של מספרים, ולכל שורה כיתוב שמסביר אותה: הראשונה היא הערך האמיתי בכל צעד של סטיית תקן, השנייה אומרת כמה סטיות תקן הצעד רחוק מהממוצע (<span class="f">−1S</span> = סטיית תקן אחת מתחת לממוצע, <span class="f">+2S</span> = שתיים מעליו), והשלישית היא ציר x רגיל, כדי לראות איך הכול זז.</p>
   <div class="ctl">
    <label>ממוצע <span class="f">x̄</span> = <output id="l1mo">100</output><input type="range" id="l1m" min="40" max="160" value="100"></label>
    <label>סטיית תקן <span class="f">S</span> = <output id="l1so">15</output><input type="range" id="l1s" min="8" max="30" value="15"></label>
@@ -285,7 +285,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
    <button data-k="2" aria-pressed="false">± שתי סטיות תקן</button>
    <button data-k="3" aria-pressed="false">± שלוש סטיות תקן</button>
   </div>
-  <svg class="plot" id="l1p" height="320"></svg>
+  <svg class="plot" id="l1p" height="380"></svg>
   <div class="read" id="l1r"></div>
  </div>
 
@@ -562,9 +562,9 @@ const plots={};
 function plot(id,o){plots[id]=o;draw(id)}
 function draw(id){
  const svg=document.getElementById(id),o=plots[id];if(!svg||!o)return;
- const W=svg.clientWidth||600,H=+svg.getAttribute('height')||220;
- const m=o.m??0,s=o.s??1,lo=o.lo??m-3.8*s,hi=o.hi??m+3.8*s;
- const axes=o.axes||[{t:'x'}];const pb=axes.length*30+8,pt=14,pl=axes.some(a=>a.t)?50:14,pr=14;
+ const W=svg.clientWidth||600,H0=+svg.getAttribute('height')||220;
+ const m=o.m??0,s=o.s??1,nr=o.narrow&&W<500,lo=nr?o.narrow[0]:o.lo??m-3.8*s,hi=nr?o.narrow[1]:o.hi??m+3.8*s;
+ const axes=o.axes||[{t:'x'}],RH=(o.rowH||30)+8;const H=H0+axes.length*(RH-30);svg.style.height=H+'px';const pb=axes.length*RH+8,pt=14,pl=axes.some(a=>a.t)?50:14,pr=14;
  const ym=o.ym??pdf(m,m,s)*1.08;
  const X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),Y=v=>H-pb-v/ym*(H-pb-pt);
  const K=o.k||1,curve=(mm,ss,a=lo,b=hi,n=160)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(K*pdf(x,mm,ss)).toFixed(1)}return d};
@@ -579,13 +579,13 @@ function draw(id){
  (o.brk||[]).forEach(k=>{const x1=X(k.a),x2=X(k.b),yy=Y(k.y);g+=`<path d="M${x1} ${yy+6}V${yy}H${x2}V${yy+6}" fill="none" stroke="var(--blue)" stroke-width="2"/><text class="b" x="${(x1+x2)/2}" y="${yy-5}" text-anchor="middle" style="font-size:13px">${k.t}</text>`});
  (o.labels||[]).forEach(t=>{if(t.min&&W<t.min)return;g+=`<text class="${t.c||'h'}" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="middle" style="font-size:${W<500?12:15}px">${t.t}</text>`});
  axes.forEach((ax,i)=>{
-  const y=H-pb+i*30;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
+  const y=H-pb+i*RH;if(ax.cap)g+=`<text class="cap" x="${W-pr}" y="${y+41}" text-anchor="start" direction="rtl" unicode-bidi="embed">${ax.cap}</text>`;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
   const map=ax.map||(v=>v),ticks=ax.ticks||[];
-  if(ax.mid!==false)for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=72,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:11px;opacity:.75">${fx(v)}</text>`:'')}
+  if(ax.mid!==false)for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=90,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:14px;opacity:.8">${fx(v)}</text>`:'')}
   const placed=[],gap=Math.min(...ticks.slice(1).map((t,j)=>Math.abs(X(t.at)-X(ticks[j].at))),1e9),small=gap<Math.max(0,...ticks.map(t=>String(t.l).length))*7.4+6;
   ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+(ax.big?8:5)}"/>`});
-  [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=small?10:13,w=small?n*5.6+2:n*7.4+6;if(!fit(w)){fs=10;w=n*5.6+2;if(!fit(w))return}placed.push({x:xp,w});g+=`<text class="${ax.cls||''}" x="${xp}" y="${y+19}" text-anchor="middle" style="font-size:${fs}px${ax.big?';font-weight:700':''}">${t.l}</text>`});
-g+=`<text class="${ax.cls||''}" x="2" y="${y+19}" text-anchor="start" style="font-weight:700">${ax.t}</text>`;
+  [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=ax.big?17:16,w=n*8.8+4;if(!fit(w))return;placed.push({x:xp,w});g+=`<text class="${ax.cls||''}" x="${xp}" y="${y+22}" text-anchor="middle" style="font-size:${fs}px;font-weight:700">${t.l}</text>`});
+g+=`<text class="${ax.cls||''}" x="2" y="${y+22}" text-anchor="start" style="font-weight:700;font-size:16px">${ax.t}</text>`;
  });
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
@@ -613,15 +613,15 @@ function ruleFig(m,s){const P=pdf(m,m,s),u=k=>m+k*s;
  vl:[-3,-2,-1,0,1,2,3].map(k=>({x:u(k),c:'ml'})),
  brk:[{a:u(-1),b:u(1),y:P*1.1,t:'68.27%'},{a:u(-2),b:u(2),y:P*1.3,t:'95.45%'},{a:u(-3),b:u(3),y:P*1.5,t:'99.73%'}],
  labels:[L2(u(-.5),P*.45,'34.1%','lw'),L2(u(.5),P*.45,'34.1%','lw'),L2(u(-1.5),P*.12,'13.6%'),L2(u(1.5),P*.12,'13.6%'),L2(u(-2.5),P*.2,'2.1%'),L2(u(2.5),P*.2,'2.1%'),{...L2(u(-3.45),P*.06,'0.1%'),min:500},{...L2(u(3.45),P*.06,'0.1%'),min:500}],
- axes:[{t:'',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:u(k),l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))}]})}
+ rowH:50,axes:[{t:'',cap:'↑ ערך ה־x',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cap:'↑ כמה סטיות תקן מהממוצע',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:u(k),l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))}]})}
 const L2=(x,y,t,c)=>({x,y,t,c});
 obs('rule');
 let l1k=0;const l1m=document.getElementById('l1m'),l1s=document.getElementById('l1s');
 function lab1(){const m=+l1m.value,s=+l1s.value;l1mo.value=m;l1so.value=s;
  const pct={1:'68.27%',2:'95.45%',3:'99.73%'};
- plot('l1p',{m,s,lo:0,hi:200,ym:pdf(0,0,8)*1.05,ghost:{m:100,s:15},
+ plot('l1p',{m,s,lo:0,hi:200,narrow:[Math.max(0,m-3.3*s),Math.min(200,m+3.3*s)],ym:pdf(0,0,8)*1.05,ghost:{m:100,s:15},
  spans:(()=>{const r=[],K=Math.max(1,l1k);for(let k=1;k<=K;k++){r.push({a:m+(k-1)*s,b:m+k*s,t:'S = '+s});r.push({a:m-k*s,b:m-(k-1)*s,t:'S = '+s})}return r})(),shade:l1k?[[m-l1k*s,m+l1k*s]]:[],vl:[-3,-2,-1,0,1,2,3].map(k=>({x:m+k*s,c:k?'ml':'vl2'})),
- axes:[{t:'x',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))},{t:'סרגל',ticks:[0,20,40,60,80,100,120,140,160,180,200].map(v=>({at:v,l:v,p:v%40?1:0})),mid:false}]});
+ rowH:50,axes:[{t:'',cap:'↑ ערך ה־x בכל צעד של סטיית תקן',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cap:'↑ כמה סטיות תקן מהממוצע',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))},{t:'',cap:'↑ ציר x רגיל (סרגל קבוע להשוואה)',ticks:[0,20,40,60,80,100,120,140,160,180,200].map(v=>({at:v,l:v,p:v%40?1:0})),mid:false}]});
  ruleFig(m,s);
  l1r.innerHTML=`<span>ממוצע ${F(m)}, סטיית תקן ${F(s)}: כל צעד על הציר הוא ${F(s)} יחידות</span><span>${F(`${m} − ${s} = ${fx(m-s)}`)}</span><span>${F(`${m} + ${s} = ${fx(m+s)}`)}</span>`+(l1k?`<span>בין ${F(fx(m-l1k*s))} ל־${F(fx(m+l1k*s))}: <b>${pct[l1k]}</b> מהערכים</span>`:'<span>בחרו הצללה כדי לראות את כלל האצבע</span>')}
 [l1m,l1s].forEach(e=>e.addEventListener('input',lab1));
