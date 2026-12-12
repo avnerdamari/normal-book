@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התפלגות נורמלית: ספר אינטראקטיבי</title>
+<meta name="claude:search" content="ספר לימוד אינטראקטיבי בעברית על ההתפלגות הנורמלית והקשר שלה להתפלגות הנורמלית הסטנדרטית. כולל עיוני, דוגמאות פתורות, מעבדות עם סליידרים ועקומת פעמון חיה, טבלת z, תרגילי הבנה ותרגילים עם בדיקת תשובה, רמזים ופתרון מלא. דומה לחוברת סטטיסטיקה לבגרות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1020);--ink:light-dark(#15172a,#e8ebf7);--mut:light-dark(#555a72,#a5abc6);
+--blue:light-dark(#2340c8,#7d93ff);--band:light-dark(#2340c8,#18235e);--bandink:#fff;
+--hot:light-dark(#ff5a36,#ff7a5c);--hotf:light-dark(rgba(255,90,54,.38),rgba(255,122,92,.42));
+--pale:light-dark(#eef1ff,#161b36);--box:light-dark(#e9e9ee,#1b1f33);--line:light-dark(#cfd3e3,#2d3354);
+--ok:light-dark(#0b7a44,#4ad295);--bad:light-dark(#c0262d,#ff7b81)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 6px}
+h3{font-size:22px;margin:28px 0 10px}
+p{margin:8px 0}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+.ltr,.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.f{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.05em}
+.fb{display:block;text-align:center;font-size:1.25em;margin:12px 0}
+header{background:var(--band);color:var(--bandink)}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:28px}
+header h1{font-size:clamp(36px,5.5vw,56px);font-weight:800}
+header p{font-size:19px;opacity:.92;max-width:34em}
+header .hero{background:rgba(255,255,255,.08);border-radius:16px;padding:10px 10px 4px}
+header .hero svg text,header .plot text.z,header .plot text.h{fill:#fff}header .plot .ax{stroke:#fff}header .plot .cv{stroke:#fff}header .plot .vl{stroke:#ffb3a1}header .plot .sh{fill:rgba(255,120,90,.55)}
+@media(max-width:760px){header .w{grid-template-columns:minmax(0,1fr)}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale)}
+nav a b{color:var(--blue)}
+section.ch{padding:44px 0 24px;border-bottom:6px solid var(--pale)}
+.kicker{color:var(--blue);font-weight:700;font-size:16px}
+.lead{font-size:19px;color:var(--mut);max-width:44em}
+.theory{background:var(--box);border-radius:6px;padding:16px 20px;margin:16px 0}
+.theory h4{margin:14px 0 4px;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.theory h4:first-child{margin-top:0}
+.theory ol,.theory ul{margin:6px 0;padding-inline-start:22px}
+.rule{border:2px solid var(--blue);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--pale)}
+.lab{border:2px solid var(--blue);border-radius:14px;padding:14px 16px;margin:20px 0;background:var(--bg)}
+.lab .lt{font-family:Rubik,sans-serif;font-weight:600;color:var(--blue);font-size:19px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px;margin:10px 0}
+.ctl label{display:block;font-weight:600;font-size:15px}
+.ctl output{font-weight:700;color:var(--blue)}
+input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);direction:ltr}
+.read{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:18px;margin-top:6px}
+.read b{color:var(--hot)}
+.plot{width:100%;display:block;direction:ltr}
+.plot text{fill:var(--ink);font:13px Assistant,sans-serif}
+.plot .ax{stroke:var(--ink);stroke-width:1.2}
+.plot .cv{fill:none;stroke:var(--blue);stroke-width:2.6}
+.plot .gh{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:5 5}
+.plot .sh{fill:var(--hotf);stroke:none}
+.plot .sh2{fill:light-dark(rgba(35,64,200,.18),rgba(125,147,255,.25))}
+.plot .vl{stroke:var(--hot);stroke-width:2}
+.plot .ml{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}
+.plot .zt text,.plot text.z{fill:var(--blue);font-weight:700}
+.plot text.h{fill:var(--hot);font-weight:700}
+button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+button.pri{background:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+select{font:16px Assistant,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.exh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 4px}
+.exh h3{margin:0}
+.prog{color:var(--mut);font-weight:600}
+.ex{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.ex .n{font-weight:700;font-size:18px}
+.ex.done .n{color:var(--ok)}
+.ex .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ex input[type=text]{font:16px Assistant,sans-serif;width:9em;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);direction:ltr;text-align:center}
+.ex .sub{margin:6px 0}
+.ex .fbk{font-weight:700;min-height:1.4em}
+.fbk.ok{color:var(--ok)}.fbk.no{color:var(--bad)}
+.hint{background:light-dark(#fff4d6,#2b2614);border-radius:8px;padding:8px 12px;margin-top:8px}
+.sol{background:var(--pale);border-radius:8px;padding:10px 14px;margin-top:8px}
+.sol ol{margin:4px 0;padding-inline-start:22px}
+.sol li{margin:4px 0}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.opts button{text-align:start;border-color:var(--line);color:var(--ink);font-weight:400}
+.opts button.right{border-color:var(--ok);background:light-dark(#e3f6ec,#12301f)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fde8e8,#3a1517)}
+.qfig{max-width:420px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+details.ans{margin:18px 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+details.ans summary{cursor:pointer;font-weight:700;min-height:32px}
+.gen{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--pale)}
+#tbl table{border-collapse:collapse;font-size:14px;direction:ltr;margin:auto}
+#tbl th,#tbl td{padding:3px 6px;border:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+#tbl th{background:var(--box)}
+#tbl td.hl{background:var(--hot);color:#fff;font-weight:700}
+#tbl td.hr,#tbl th.hr{background:light-dark(#ffe0d8,#3b2019)}
+.tblwrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tag{display:inline-block;background:var(--hot);color:#fff;border-radius:6px;padding:0 8px;font-weight:700;font-size:14px}
+.note{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <div>
+   <div class="kicker" style="color:#ffd5c9">ספר לימוד אינטראקטיבי · סטטיסטיקה</div>
+   <h1>התפלגות נורמלית</h1>
+   <p>ואיך כל התפלגות נורמלית הופכת להתפלגות הנורמלית הסטנדרטית. עיוני, דוגמאות, מעבדות שאפשר להזיז בהן הכול, תרגילי הבנה ותרגילים עם בדיקה, רמז ופתרון מלא.</p>
+   <p style="font-size:16px;opacity:.8">אותה עקומה, שני סרגלים: למעלה ציונים אמיתיים, למטה ציוני תקן <span class="f">z</span>. גררו את הסליידר ותראו שהשטח זהה בשניהם.</p>
+   <input type="range" id="hx" min="40" max="104" step="1" value="82" aria-label="ציון" style="accent-color:#ffb3a1">
+  </div>
+  <div class="hero"><svg class="plot" id="heroP" height="250"></svg></div>
+ </div>
+</header>
+<nav aria-label="פרקים"><div class="w">
+ <a href="#ch1"><b>1</b> מהי התפלגות נורמלית</a>
+ <a href="#ch2"><b>2</b> ההתפלגות הסטנדרטית והטבלה</a>
+ <a href="#ch3"><b>3</b> שטח מימין ושטח בין</a>
+ <a href="#ch4"><b>4</b> ציון תקן: הקשר</a>
+ <a href="#ch5"><b>5</b> מהשטח אל הערך</a>
+ <a href="#ch6"><b>6</b> תרגול מסכם</a>
+ <a href="#table">טבלת z</a>
+</div></nav>
+
+<main>
+<!-- ============ CH1 ============ -->
+<section class="ch" id="ch1"><div class="w">
+ <div class="kicker">פרק 1</div>
+ <h2>מהי התפלגות נורמלית?</h2>
+ <p class="lead">גובה של אנשים, משקל של תפוחים, ציונים במבחן גדול: ברוב התופעות האלה רוב הערכים מתרכזים סביב הממוצע, ככל שמתרחקים ממנו יש פחות ערכים, והתמונה נראית אותו דבר משני הצדדים. לצורה הזו קוראים <b>עקומת פעמון</b>, ולהתפלגות קוראים <b>התפלגות נורמלית</b>.</p>
+
+ <div class="theory">
+  <h4>תכונות עקומת ההתפלגות הנורמלית</h4>
+  <ol>
+   <li>העקומה <b>סימטרית</b> סביב הממוצע <span class="f">x̄</span>, ושם נמצאת הנקודה הגבוהה ביותר שלה.</li>
+   <li>השטח הכולל שמתחת לעקומה הוא <b>1</b> (כלומר 100%).</li>
+   <li>בגלל הסימטריה, השטח שמשמאל לממוצע הוא 0.5 והשטח שמימינו הוא 0.5.</li>
+   <li>השטח שמתחת לעקומה בין שני ערכים שווה ל<b>שיעור</b> (האחוז) של התצפיות שנמצאות ביניהם. זו גם <b>ההסתברות</b> שערך שנבחר באקראי יהיה ביניהם.</li>
+   <li><b>הממוצע</b> קובע איפה העקומה נמצאת. <b>סטיית התקן</b> <span class="f">S</span> קובעת כמה היא רחבה: ככל ש־<span class="f">S</span> גדולה יותר, העקומה רחבה ונמוכה יותר (השטח נשאר 1).</li>
+  </ol>
+  <h4>כלל אצבע (68–95–99.7)</h4>
+  <p>בכל התפלגות נורמלית, בערך <b>68%</b> מהערכים נמצאים במרחק של סטיית תקן אחת מהממוצע, בערך <b>95%</b> במרחק של שתי סטיות תקן, וכמעט כולם (<b>99.7%</b>) במרחק של שלוש.</p>
+  <p class="note">על סימון: בספר הממוצע מסומן <span class="f">x̄</span> וסטיית התקן <span class="f">S</span>. בספרים אחרים תראו גם <span class="f">μ</span> ו־<span class="f">σ</span>. זה אותו דבר.</p>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 1: הזיזו את הממוצע ואת סטיית התקן</div>
+  <p>הקו המקווקו הוא עקומה קבועה להשוואה (ממוצע 100, סטיית תקן 15). שימו לב: הממוצע רק מזיז, וסטיית התקן משנה את הרוחב ואת הגובה.</p>
+  <div class="ctl">
+   <label>ממוצע <span class="f">x̄</span> = <output id="l1mo">100</output><input type="range" id="l1m" min="40" max="160" value="100"></label>
+   <label>סטיית תקן <span class="f">S</span> = <output id="l1so">15</output><input type="range" id="l1s" min="8" max="30" value="15"></label>
+  </div>
+  <div class="seg" role="group" aria-label="הצגת שטח">
+   <button data-k="0" aria-pressed="true">בלי הצללה</button>
+   <button data-k="1" aria-pressed="false">± סטיית תקן אחת</button>
+   <button data-k="2" aria-pressed="false">± שתי סטיות תקן</button>
+   <button data-k="3" aria-pressed="false">± שלוש סטיות תקן</button>
+  </div>
+  <svg class="plot" id="l1p" height="240"></svg>
+  <div class="read" id="l1r"></div>
+ </div>
+
+ <div class="exh"><h3>תרגילי הבנה</h3><span class="prog" data-set="c1"></span></div>
+ <div id="c1"></div>
+</div></section>
+
+<!-- ============ CH2 ============ -->
+<section class="ch" id="ch2"><div class="w">
+ <div class="kicker">פרק 2</div>
+ <h2>ההתפלגות הנורמלית הסטנדרטית וטבלת z</h2>
+ <p class="lead">יש אינסוף התפלגויות נורמליות, לכל ממוצע ולכל סטיית תקן. אחת מהן מיוחדת: זו שהממוצע שלה <b>0</b> וסטיית התקן שלה <b>1</b>. קוראים לה <b>ההתפלגות הנורמלית הסטנדרטית</b>, ואת הערכים שלה מסמנים באות <span class="f">z</span>.</p>
+
+ <div class="theory">
+  <h4>מה נותנת הטבלה?</h4>
+  <p>לעקומה הסטנדרטית יש טבלה מוכנה. <b>הטבלה נותנת את השטח שמשמאל ל־<span class="f">z</span></b>, כלומר את <span class="f">P(Z &lt; z)</span>. ערכי <span class="f">z</span> בטבלה מופיעים עם <b>שתי ספרות</b> אחרי הנקודה העשרונית: השורה נותנת את הספרה הראשונה, והעמודה את הספרה השנייה.</p>
+  <h4>דוגמה</h4>
+  <p>מצאו בטבלה את השטח שמשמאל ל־<span class="f">z = −1.238</span>.</p>
+  <h4>פתרון</h4>
+  <p>בטבלה יש רק שתי ספרות אחרי הנקודה, ולכן נעגל: <span class="f">−1.238 ≈ −1.24</span>. בשורה <span class="f">−1.2</span> ובעמודה <span class="f">0.04</span> מופיע <b>0.1075</b>. השטח שמשמאל ל־<span class="f">z = −1.24</span> הוא בערך <b>0.1075</b>.</p>
+  <h4>הערות</h4>
+  <ol>
+   <li>השטח שמשמאל ל־<span class="f">z = 0</span> הוא בדיוק 0.5. לכן כל <span class="f">z</span> חיובי נותן שטח גדול מ־0.5, וכל <span class="f">z</span> שלילי נותן שטח קטן מ־0.5.</li>
+   <li>אם <span class="f">z</span> נמצא בדיוק באמצע בין שני ערכי טבלה (למשל <span class="f">z = −1.235</span>), אפשר לקחת את ממוצע שני השטחים.</li>
+   <li>אם <span class="f">z</span> גדול מ־3.49 השטח שמשמאלו כמעט 1, ואם הוא קטן מ־<span class="f">−3.49</span> השטח כמעט 0.</li>
+  </ol>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 2: גררו את z וקראו את הטבלה</div>
+  <div class="ctl">
+   <label><span><span class="f">z</span> = <output id="l2zo">0.50</output></span><input type="range" id="l2z" min="-3.49" max="3.49" step="0.01" value="0.5"></label>
+  </div>
+  <svg class="plot" id="l2p" height="230"></svg>
+  <div class="read" id="l2r"></div>
+  <div class="row" style="margin-top:8px"><button id="l2t">הראו לי איפה זה בטבלה</button></div>
+ </div>
+
+ <div class="exh"><h3>תרגילי הבנה</h3><span class="prog" data-set="c2"></span></div>
+ <div id="c2"></div>
+ <div class="exh"><h3>תרגילים</h3><span class="prog" data-set="e2"></span></div>
+ <div id="e2"></div>
+ <div class="gen"><b>עוד תרגול:</b> שאלה חדשה בכל לחיצה, עם בדיקה ופתרון. <button class="pri" data-gen="g2">שאלה חדשה</button><div id="g2"></div></div>
+</div></section>
+
+<!-- ============ CH3 ============ -->
+<section class="ch" id="ch3"><div class="w">
+ <div class="kicker">פרק 3</div>
+ <h2>שטח מימין ל־z ושטח בין שני ערכי z</h2>
+ <p class="lead">הטבלה נותנת רק שטח משמאל. כל שטח אחר מחשבים ממנו בעזרת שני רעיונות: השטח הכולל הוא 1, ושטח בין שני ערכים הוא הפרש של שני שטחים משמאל.</p>
+ <div class="theory">
+  <h4>שטח מימין ל־z</h4>
+  <p class="fb">P(Z &gt; z) = 1 − P(Z &lt; z)</p>
+  <h4>שטח בין שני ערכי z</h4>
+  <p>משטח של ה־<span class="f">z</span> הגדול מחסירים את השטח של ה־<span class="f">z</span> הקטן:</p>
+  <p class="fb">P(z₁ &lt; Z &lt; z₂) = P(Z &lt; z₂) − P(Z &lt; z₁)</p>
+  <h4>דוגמה</h4>
+  <p>חשבו את השטח שמתחת לעקומה הסטנדרטית בין <span class="f">z₁ = −1.2</span> ל־<span class="f">z₂ = 0.75</span>.</p>
+  <h4>פתרון</h4>
+  <p>מהטבלה: השטח שמשמאל ל־<span class="f">0.75</span> הוא 0.7734, והשטח שמשמאל ל־<span class="f">−1.2</span> הוא 0.1151. השטח המבוקש הוא <span class="f">0.7734 − 0.1151 = 0.6583</span>.</p>
+  <h4>הערה: סימטריה</h4>
+  <p>השטח שמימין ל־<span class="f">z</span> שווה לשטח שמשמאל ל־<span class="f">−z</span>. למשל השטח מימין ל־1.3 שווה לשטח משמאל ל־<span class="f">−1.3</span>, ושניהם 0.0968.</p>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 3: בחרו סוג שטח</div>
+  <div class="seg" role="group" aria-label="סוג שטח" id="l3k">
+   <button data-k="L" aria-pressed="false">משמאל ל־z₁</button>
+   <button data-k="R" aria-pressed="false">מימין ל־z₁</button>
+   <button data-k="B" aria-pressed="true">בין z₁ ל־z₂</button>
+   <button data-k="O" aria-pressed="false">מחוץ לתחום</button>
+  </div>
+  <div class="ctl">
+   <label><span><span class="f">z₁</span> = <output id="l3ao">-1.20</output></span><input type="range" id="l3a" min="-3.49" max="3.49" step="0.01" value="-1.2"></label>
+   <label id="l3bl"><span><span class="f">z₂</span> = <output id="l3bo">0.75</output></span><input type="range" id="l3b" min="-3.49" max="3.49" step="0.01" value="0.75"></label>
+  </div>
+  <svg class="plot" id="l3p" height="230"></svg>
+  <div class="read" id="l3r"></div>
+ </div>
+
+ <div class="exh"><h3>תרגילי הבנה</h3><span class="prog" data-set="c3"></span></div>
+ <div id="c3"></div>
+ <div class="exh"><h3>תרגילים</h3><span class="prog" data-set="e3"></span></div>
+ <div id="e3"></div>
+ <div class="gen"><b>עוד תרגול:</b> <button class="pri" data-gen="g3">שאלה חדשה</button><div id="g3"></div></div>
+</div></section>
+
+<!-- ============ CH4 ============ -->
+<section class="ch" id="ch4"><div class="w">
+ <div class="kicker">פרק 4 · הרעיון המרכזי</div>
+ <h2>ציון תקן: הקשר בין התפלגות נורמלית לבין הסטנדרטית</h2>
+ <p class="lead">יש טבלה רק לעקומה הסטנדרטית. אז איך מחשבים שטחים בהתפלגות של גבהים עם ממוצע 168 וסטיית תקן 8? <b>מתרגמים</b> כל ערך <span class="f">x</span> לערך <span class="f">z</span> שלו, וקוראים את השטח בטבלה.</p>
+
+ <div class="theory">
+  <h4>ציון התקן</h4>
+  <p>ציון התקן של ערך <span class="f">x</span> אומר <b>בכמה סטיות תקן</b> הערך רחוק מהממוצע, ולאיזה כיוון:</p>
+  <p class="fb">z = (x − x̄) / S</p>
+  <ul>
+   <li><span class="f">z</span> חיובי: הערך מעל הממוצע. <span class="f">z</span> שלילי: מתחת לממוצע. הממוצע עצמו מקבל <span class="f">z = 0</span>.</li>
+   <li><span class="f">z = 1.5</span> פירושו "סטיית תקן וחצי מעל הממוצע".</li>
+  </ul>
+  <h4>למה זה עובד?</h4>
+  <p>החישוב <span class="f">x − x̄</span> <b>מזיז</b> את העקומה כך שהמרכז שלה יהיה ב־0. החלוקה ב־<span class="f">S</span> <b>מכווצת או מותחת</b> אותה כך שסטיית התקן תהיה 1. בשני הצעדים הצורה לא משתנה, ולכן החלק היחסי של השטח לא משתנה:</p>
+  <div class="rule">השטח שמשמאל ל־<span class="f">x</span> בהתפלגות המקורית <b>שווה</b> לשטח שמשמאל ל־<span class="f">z</span> בהתפלגות הסטנדרטית.</div>
+  <h4>דוגמה</h4>
+  <p>משקל התפוחים במטע מתפלג נורמלית עם ממוצע 180 גרם וסטיית תקן 20 גרם. בוחרים באקראי תפוח.</p>
+  <p>א. מהי ההסתברות שמשקלו יותר מ־210 גרם?&nbsp; ב. במשלוח 500 תפוחים מהמטע, בכמה תפוחים יש לצפות שמשקלם יותר מ־210 גרם?</p>
+  <h4>פתרון</h4>
+  <p>א. ציון התקן של 210: <span class="f">z = (210 − 180) / 20 = 1.5</span>. מהטבלה, השטח שמשמאל ל־1.5 הוא 0.9332, ולכן השטח מימין: <span class="f">1 − 0.9332 = 0.0668</span>. ההסתברות היא 0.0668 (כ־6.68%).</p>
+  <p>ב. <span class="f">500 · 0.0668 = 33.4</span>, כלומר בערך <b>33 תפוחים</b>.</p>
+  <h4>הערה</h4>
+  <p>שלוש שאלות שונות, חישוב אחד: "מהי ההסתברות" עונים בשבר (0.0668), "איזה אחוז" עונים באחוזים (6.68%), ו"כמה" מכפילים בגודל הקבוצה.</p>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 4א: אותה עקומה, שני סרגלים</div>
+  <p>בחרו התפלגות וערך <span class="f">x</span>. הסרגל העליון הוא בערכים המקוריים, התחתון בציוני תקן. הצבע מראה את השטח שמשמאל ל־<span class="f">x</span>, והוא אותו שטח בשני הסרגלים.</p>
+  <div class="ctl">
+   <label>ממוצע <span class="f">x̄</span> = <output id="l4mo">180</output><input type="range" id="l4m" min="20" max="300" value="180"></label>
+   <label>סטיית תקן <span class="f">S</span> = <output id="l4so">20</output><input type="range" id="l4s" min="2" max="40" value="20"></label>
+   <label>ערך <span class="f">x</span> = <output id="l4xo">210</output><input type="range" id="l4x" min="0" max="400" value="210"></label>
+  </div>
+  <svg class="plot" id="l4p" height="270"></svg>
+  <div class="read" id="l4r"></div>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 4ב: צפו בתקנון קורה</div>
+  <p>לחצו "תקננו" וצפו בשני הצעדים: קודם הזזה למרכז 0, אחר כך כיווץ או מתיחה לסטיית תקן 1. השטח הצבוע לא משתנה לאורך כל הדרך.</p>
+  <div class="ctl">
+   <label>ממוצע <span class="f">x̄</span> = <output id="l5mo">5</output><input type="range" id="l5m" min="-2" max="8" step="0.5" value="5"></label>
+   <label>סטיית תקן <span class="f">S</span> = <output id="l5so">2</output><input type="range" id="l5s" min="0.5" max="2.5" step="0.1" value="2"></label>
+   <label>ערך <span class="f">x</span> = <output id="l5xo">6</output><input type="range" id="l5x" min="-5" max="12" step="0.1" value="6"></label>
+  </div>
+  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="l5go">תקננו</button><button id="l5back">חזרה להתחלה</button></div>
+  <svg class="plot" id="l5p" height="250"></svg>
+  <div class="read" id="l5r"></div>
+ </div>
+
+ <div class="exh"><h3>תרגילי הבנה</h3><span class="prog" data-set="c4"></span></div>
+ <div id="c4"></div>
+ <div class="exh"><h3>תרגילים</h3><span class="prog" data-set="e4"></span></div>
+ <div id="e4"></div>
+ <div class="gen"><b>עוד תרגול:</b> <button class="pri" data-gen="g4">שאלה חדשה</button><div id="g4"></div></div>
+</div></section>
+
+<!-- ============ CH5 ============ -->
+<section class="ch" id="ch5"><div class="w">
+ <div class="kicker">פרק 5</div>
+ <h2>מהשטח אל הערך: מציאת z ומציאת x</h2>
+ <p class="lead">עד עכשיו ידענו ערך ומצאנו שטח. בפרק הזה הולכים הפוך: יודעים שטח (אחוז, הסתברות) ומחפשים את הערך. משתמשים באותה טבלה, רק קוראים אותה מבפנים החוצה.</p>
+ <div class="theory">
+  <h4>הדרך</h4>
+  <ol>
+   <li>מתרגמים את הנתון ל<b>שטח שמשמאל</b>. אם נתון שטח מימין, מחשבים <span class="f">1 − שטח</span>.</li>
+   <li>מחפשים <b>בתוך</b> הטבלה את השטח הקרוב ביותר, וקוראים את ה־<span class="f">z</span> שלו מהשורה ומהעמודה.</li>
+   <li>חוזרים לערך המקורי בעזרת הנוסחה ההפוכה:</li>
+  </ol>
+  <p class="fb">x = x̄ + z · S</p>
+  <h4>דוגמה</h4>
+  <p>משקל הכבשים באזור מסוים מתפלג נורמלית עם ממוצע 72 ק״ג וסטיית תקן 10 ק״ג. מהו המשקל ש־70.5% מהכבשים שוקלים פחות ממנו?</p>
+  <h4>פתרון</h4>
+  <p>השטח שמשמאל הוא 0.705. בטבלה הערך הקרוב ביותר הוא 0.7054, ב־<span class="f">z = 0.54</span>. לכן <span class="f">x = 72 + 0.54 · 10 = 77.4</span> ק״ג.</p>
+  <h4>הערות</h4>
+  <ol>
+   <li>אם השטח שמשמאל קטן מ־0.5, ה־<span class="f">z</span> שלילי והערך מתחת לממוצע.</li>
+   <li>ערכים שימושיים: שטח 0.90 משמאל ↔ <span class="f">z ≈ 1.28</span>; שטח 0.95 ↔ <span class="f">z ≈ 1.645</span>; שטח 0.975 ↔ <span class="f">z ≈ 1.96</span>.</li>
+  </ol>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 5: בחרו שטח, קבלו z ו־x</div>
+  <div class="seg" role="group" aria-label="כיוון" id="l6k">
+   <button data-k="L" aria-pressed="true">השטח שמשמאל</button>
+   <button data-k="R" aria-pressed="false">השטח שמימין</button>
+  </div>
+  <div class="ctl">
+   <label>שטח = <output id="l6ao">0.705</output><input type="range" id="l6a" min="0.01" max="0.99" step="0.005" value="0.705"></label>
+   <label>ממוצע <span class="f">x̄</span> = <output id="l6mo">72</output><input type="range" id="l6m" min="0" max="200" value="72"></label>
+   <label>סטיית תקן <span class="f">S</span> = <output id="l6so">10</output><input type="range" id="l6s" min="1" max="40" value="10"></label>
+  </div>
+  <svg class="plot" id="l6p" height="250"></svg>
+  <div class="read" id="l6r"></div>
+ </div>
+
+ <div class="exh"><h3>תרגילי הבנה</h3><span class="prog" data-set="c5"></span></div>
+ <div id="c5"></div>
+ <div class="exh"><h3>תרגילים</h3><span class="prog" data-set="e5"></span></div>
+ <div id="e5"></div>
+ <div class="gen"><b>עוד תרגול:</b> <button class="pri" data-gen="g5">שאלה חדשה</button><div id="g5"></div></div>
+</div></section>
+
+<!-- ============ CH6 ============ -->
+<section class="ch" id="ch6"><div class="w">
+ <div class="kicker">פרק 6</div>
+ <h2>תרגול מסכם</h2>
+ <p class="lead">שאלות מכל הפרקים, ברמת הבגרות. בכל שאלה עם כמה סעיפים, כל סעיף נבדק בנפרד.</p>
+ <div class="exh"><h3>תרגילים</h3><span class="prog" data-set="e6"></span></div>
+ <div id="e6"></div>
+ <div class="gen"><b>מכונת שאלות:</b> שאלה מעורבת מכל הנושאים. <button class="pri" data-gen="g6">שאלה חדשה</button><div id="g6"></div></div>
+</div></section>
+
+<!-- ============ TABLE ============ -->
+<section class="ch" id="table"><div class="w">
+ <h2>טבלת ההתפלגות הנורמלית הסטנדרטית</h2>
+ <p class="lead">בכל תא: השטח שמשמאל ל־<span class="f">z</span>. השורה היא <span class="f">z</span> עם ספרה אחת אחרי הנקודה, והעמודה מוסיפה את הספרה השנייה (בשורות השליליות היא מורידה, למשל שורה <span class="f">−1.2</span> ועמודה <span class="f">0.04</span> היא <span class="f">−1.24</span>).</p>
+ <div class="tblwrap" id="tbl"></div>
+</div></section>
+</main>
+<footer><div class="w">ספר אינטראקטיבי על התפלגות נורמלית, נכתב לפי המבנה והרמה של חוברת הלימוד: עיוני, דוגמה, פתרון, הערה, תרגילים ותשובות. ערכי הטבלה מחושבים במדויק ומעוגלים ל־4 ספרות. ההתקדמות שלכם נשמרת בדפדפן הזה בלבד. <button id="reset" style="margin-inline-start:8px">איפוס התקדמות</button></div></footer>
+
+<script>
+{
+/* ---------- math ---------- */
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y};
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+const pdf=(x,m=0,s=1)=>Math.exp(-(((x-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI));
+const r2=z=>Math.round(z*100)/100;
+const r4=v=>Math.round(v*1e4)/1e4;
+const T=z=>{z=r2(z);if(z>3.49)return 1;if(z<-3.49)return 0;return r4(Phi(z))};
+const invT=p=>{let best=0,bd=9;for(let i=-349;i<=349;i++){const z=i/100,d=Math.abs(T(z)-p);if(d<bd-1e-12){bd=d;best=z}}return best};
+const fz=z=>(Math.abs(z)<.005?0:z).toFixed(2);
+const f4=v=>v.toFixed(4);
+const fx=v=>{const r=Math.round(v*100)/100;return Number.isInteger(r)?String(r):String(r)};
+const F=s=>`<span class="f">${s}</span>`;
+const fmtN=n=>n.toLocaleString('en-US');
+
+/* ---------- plotting ---------- */
+const plots={};
+function plot(id,o){plots[id]=o;draw(id)}
+function draw(id){
+ const svg=document.getElementById(id),o=plots[id];if(!svg||!o)return;
+ const W=svg.clientWidth||600,H=+svg.getAttribute('height')||220;
+ const m=o.m??0,s=o.s??1,lo=o.lo??m-3.8*s,hi=o.hi??m+3.8*s;
+ const axes=o.axes||[{t:'x'}];const pb=axes.length*30+8,pt=14,pl=14,pr=14;
+ const ym=o.ym??pdf(m,m,s)*1.08;
+ const X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),Y=v=>H-pb-v/ym*(H-pb-pt);
+ const curve=(mm,ss,a=lo,b=hi,n=160)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(pdf(x,mm,ss)).toFixed(1)}return d};
+ const area=(a,b,cls)=>{a=Math.max(a,lo);b=Math.min(b,hi);if(b<=a)return'';return`<path class="${cls||'sh'}" d="M${X(a)} ${Y(0)} ${curve(m,s,a,b,90).replace('M','L')} L${X(b)} ${Y(0)}Z"/>`};
+ let g='';
+ (o.shade||[]).forEach(r=>g+=area(r[0],r[1],r[2]));
+ if(o.ghost)g+=`<path class="gh" d="${curve(o.ghost.m,o.ghost.s)}"/>`;
+ g+=`<path class="cv" d="${curve(m,s)}"/>`;
+ (o.vl||[]).forEach(v=>{if(v.x<lo||v.x>hi)return;g+=`<line class="${v.c||'vl'}" x1="${X(v.x)}" x2="${X(v.x)}" y1="${Y(0)}" y2="${v.top?pt:Y(pdf(v.x,m,s))}"/>`;if(v.lab)g+=`<text class="h" x="${X(v.x)}" y="${(v.top?pt:Y(pdf(v.x,m,s)))-6}" text-anchor="middle">${v.lab}</text>`});
+ (o.labels||[]).forEach(t=>g+=`<text class="h" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="middle" style="font-size:15px">${t.t}</text>`);
+ axes.forEach((ax,i)=>{
+  const y=H-pb+i*30;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
+  const map=ax.map||(v=>v),ticks=ax.ticks||[];
+  ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+5}"/><text class="${ax.cls||''}" x="${xp}" y="${y+19}" text-anchor="middle">${t.l}</text>`});
+  g+=`<text class="${ax.cls||''}" x="${pl}" y="${y-5}" text-anchor="start" style="font-weight:700">${ax.t}</text>`;
+ });
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+const ro=new ResizeObserver(()=>{for(const k in plots)draw(k)});
+const obs=id=>ro.observe(document.getElementById(id));
+const sdTicks=(m,s,k=3,lab=v=>fx(v))=>{const r=[];for(let i=-k;i<=k;i++)r.push({at:m+i*s,l:lab(m+i*s)});return r};
+const zAxis=(m,s,k=3)=>({t:'z',cls:'z',ticks:Array.from({length:2*k+1},(_,i)=>({at:m+(i-k)*s,l:String(i-k)}))});
+
+/* ---------- storage ---------- */
+let done={};try{done=JSON.parse(localStorage.getItem('nb-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('nb-done',JSON.stringify(done))}catch(e){}};
+
+/* ---------- hero ---------- */
+const hx=document.getElementById('hx');
+function hero(){const x=+hx.value,m=72,s=10,z=(x-m)/s;
+ plot('heroP',{m,s,lo:m-3.6*s,hi:m+3.6*s,shade:[[-1e9,x]],vl:[{x,lab:`x = ${x}`}],
+ labels:[{x:m-1.6*s,y:.012,t:(T(z)*100).toFixed(1)+'%'}],
+ axes:[{t:'ציון x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:`z = ${fz(z)}`}]})}
+hx.addEventListener('input',hero);obs('heroP');hero();
+
+/* ---------- lab 1 ---------- */
+let l1k=0;const l1m=document.getElementById('l1m'),l1s=document.getElementById('l1s');
+function lab1(){const m=+l1m.value,s=+l1s.value;l1mo.value=m;l1so.value=s;
+ const pct={1:'68.27%',2:'95.45%',3:'99.73%'};
+ plot('l1p',{m,s,lo:0,hi:200,ym:pdf(0,0,8)*1.05,ghost:{m:100,s:15},
+ shade:l1k?[[m-l1k*s,m+l1k*s]]:[],vl:[{x:m,c:'ml',top:1}],
+ axes:[{t:'x',ticks:[0,20,40,60,80,100,120,140,160,180,200].map(v=>({at:v,l:v}))}]});
+ l1r.innerHTML=`<span>ממוצע ${F(m)}, סטיית תקן ${F(s)}</span>`+(l1k?`<span>בין ${F(fx(m-l1k*s))} ל־${F(fx(m+l1k*s))}: <b>${pct[l1k]}</b> מהערכים</span>`:'<span>בחרו הצללה כדי לראות את כלל האצבע</span>')}
+[l1m,l1s].forEach(e=>e.addEventListener('input',lab1));
+document.querySelectorAll('#ch1 .seg button').forEach(b=>b.addEventListener('click',()=>{l1k=+b.dataset.k;document.querySelectorAll('#ch1 .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));lab1()}));
+obs('l1p');lab1();
+
+/* ---------- lab 2 ---------- */
+const l2z=document.getElementById('l2z');
+function lab2(){const z=+l2z.value;l2zo.value=fz(z);
+ plot('l2p',{shade:[[-9,z]],vl:[{x:z,lab:`z = ${fz(z)}`}],labels:[{x:Math.max(-2.6,Math.min(z-0.9,1.8)),y:.06,t:f4(T(z))}],axes:[{...zAxis(0,1),t:'z'}]});
+ const row=(z<0?'-':'')+(Math.floor(Math.abs(z)*10+1e-9)/10).toFixed(1),col='0.0'+Math.round(Math.abs(z)*100)%10;
+ l2r.innerHTML=`<span>השטח שמשמאל ל־${F('z = '+fz(z))}: <b>${f4(T(z))}</b></span><span>בטבלה: שורה ${F(row)}, עמודה ${F(col)}</span><span>מימין: ${F(f4(1-T(z)))}</span>`}
+l2z.addEventListener('input',lab2);obs('l2p');lab2();
+document.getElementById('l2t').addEventListener('click',()=>showInTable(+l2z.value));
+
+/* ---------- lab 3 ---------- */
+let l3k='B';const l3a=document.getElementById('l3a'),l3b=document.getElementById('l3b');
+function lab3(){let a=+l3a.value,b=+l3b.value;l3ao.value=fz(a);l3bo.value=fz(b);
+ const two=l3k==='B'||l3k==='O';l3bl.style.visibility=two?'visible':'hidden';
+ if(two&&a>b)[a,b]=[b,a];
+ const A=T(a),B=T(b);let sh,txt,val;
+ if(l3k==='L'){sh=[[-9,a]];val=A;txt=`P(Z < ${fz(a)}) = ${f4(A)}`}
+ else if(l3k==='R'){sh=[[a,9]];val=1-A;txt=`P(Z > ${fz(a)}) = 1 − ${f4(A)} = ${f4(1-A)}`}
+ else if(l3k==='B'){sh=[[a,b]];val=B-A;txt=`P(${fz(a)} < Z < ${fz(b)}) = ${f4(B)} − ${f4(A)} = ${f4(B-A)}`}
+ else{sh=[[-9,a],[b,9]];val=1-(B-A);txt=`1 − (${f4(B)} − ${f4(A)}) = ${f4(1-B+A)}`}
+ const v=[{x:a,lab:fz(a)}];if(two)v.push({x:b,lab:fz(b)});
+ plot('l3p',{shade:sh,vl:v,axes:[{...zAxis(0,1),t:'z'}]});
+ l3r.innerHTML=`<span>השטח הצבוע: <b>${f4(val)}</b></span><span>${F(txt)}</span>`}
+[l3a,l3b].forEach(e=>e.addEventListener('input',lab3));
+document.querySelectorAll('#l3k button').forEach(b=>b.addEventListener('click',()=>{l3k=b.dataset.k;document.querySelectorAll('#l3k button').forEach(x=>x.setAttribute('aria-pressed',x===b));lab3()}));
+obs('l3p');lab3();
+
+/* ---------- lab 4a ---------- */
+const l4m=document.getElementById('l4m'),l4s=document.getElementById('l4s'),l4x=document.getElementById('l4x');
+function lab4(){const m=+l4m.value,s=+l4s.value;
+ l4x.min=Math.round(m-3.6*s);l4x.max=Math.round(m+3.6*s);
+ const x=+l4x.value;l4mo.value=m;l4so.value=s;l4xo.value=x;const z=(x-m)/s;
+ plot('l4p',{m,s,shade:[[-1e9,x]],vl:[{x,lab:'x = '+x}],
+ axes:[{t:'x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]});
+ l4r.innerHTML=`<span>${F(`z = (${x} − ${m}) / ${s} = ${fx(z)}`)}</span><span>${F(`≈ ${fz(z)}`)}</span><span>השטח שמשמאל ל־${F('x = '+x)} = השטח שמשמאל ל־${F('z = '+fz(z))} = <b>${f4(T(z))}</b></span>`}
+[l4m,l4s,l4x].forEach(e=>e.addEventListener('input',lab4));obs('l4p');lab4();
+
+/* ---------- lab 4b: morph ---------- */
+const l5m=document.getElementById('l5m'),l5s=document.getElementById('l5s'),l5x=document.getElementById('l5x');
+let t5=0,raf=0;
+function lab5(){const M=+l5m.value,S=+l5s.value,x0=+l5x.value;l5mo.value=M;l5so.value=S;l5xo.value=x0;
+ const m=t5<1?M*(1-t5):0,s=t5<1?S:S+(1-S)*(t5-1);
+ const x=m+(x0-M)/S*s,z=(x0-M)/S;
+ const ticks=[];for(let i=-5;i<=12;i++)ticks.push({at:i,l:i});
+ plot('l5p',{m,s,lo:-5,hi:12,ym:.85,shade:[[-99,x]],ghost:t5>0?{m:0,s:1}:null,vl:[{x,lab:t5>=2?'z = '+fz(z):'x'},{x:m,c:'ml',top:1}],axes:[{t:'',ticks}]});
+ const st=t5===0?'ההתפלגות המקורית':t5<1?'צעד 1: מזיזים (מחסירים את הממוצע)':t5<2?'צעד 2: מכווצים או מותחים (מחלקים ב־S)':'ההתפלגות הנורמלית הסטנדרטית';
+ l5r.innerHTML=`<span><b style="color:var(--blue)">${st}</b></span><span>ממוצע ${F(fx(m))}, סטיית תקן ${F(s.toFixed(2))}</span><span>השטח הצבוע: <b>${f4(T(z))}</b> (לא משתנה)</span>`}
+[l5m,l5s,l5x].forEach(e=>e.addEventListener('input',()=>{cancelAnimationFrame(raf);t5=0;lab5()}));
+document.getElementById('l5go').addEventListener('click',()=>{cancelAnimationFrame(raf);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){t5=2;lab5();return}
+ t5=0;let st=null;const step=ts=>{st??=ts;t5=Math.min(2,(ts-st)/1400);lab5();if(t5<2)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)});
+document.getElementById('l5back').addEventListener('click',()=>{cancelAnimationFrame(raf);t5=0;lab5()});
+obs('l5p');lab5();
+
+/* ---------- lab 5 (inverse) ---------- */
+let l6k='L';const l6a=document.getElementById('l6a'),l6m=document.getElementById('l6m'),l6s=document.getElementById('l6s');
+function lab6(){const a=+l6a.value,m=+l6m.value,s=+l6s.value;l6ao.value=a.toFixed(3);l6mo.value=m;l6so.value=s;
+ const left=l6k==='L'?a:1-a,z=invT(left),x=m+z*s;
+ plot('l6p',{m,s,shade:l6k==='L'?[[-1e9,x]]:[[x,1e9]],vl:[{x,lab:'x = '+fx(x)}],axes:[{t:'x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]});
+ l6r.innerHTML=(l6k==='R'?`<span>שטח משמאל: ${F(`1 − ${a.toFixed(3)} = ${left.toFixed(3)}`)}</span>`:'')+`<span>בטבלה הכי קרוב: ${F(f4(T(z)))} ⇐ ${F('z = '+fz(z))}</span><span>${F(`x = ${m} + ${fz(z)} · ${s} = ${fx(x)}`)}</span>`}
+[l6a,l6m,l6s].forEach(e=>e.addEventListener('input',lab6));
+document.querySelectorAll('#l6k button').forEach(b=>b.addEventListener('click',()=>{l6k=b.dataset.k;document.querySelectorAll('#l6k button').forEach(x=>x.setAttribute('aria-pressed',x===b));lab6()}));
+obs('l6p');lab6();
+
+/* ---------- table ---------- */
+function buildTable(){let h='<table><thead><tr><th>z</th>'+[0,1,2,3,4,5,6,7,8,9].map(c=>`<th data-c="${c}">0.0${c}</th>`).join('')+'</tr></thead><tbody>';
+ const rows=[];for(let r=34;r>=0;r--)rows.push(-r);for(let r=0;r<=34;r++)rows.push(r);
+ rows.forEach((r,i)=>{const neg=i<35;const lab=(neg?'-':'')+(Math.abs(r)/10).toFixed(1);
+  h+=`<tr><th data-r="${lab}">${lab}</th>`+[0,1,2,3,4,5,6,7,8,9].map(c=>{const z=(neg?-1:1)*(Math.abs(r)/10+c/100);return`<td id="t${lab}_${c}">${f4(T(z))}</td>`}).join('')+'</tr>'});
+ document.getElementById('tbl').innerHTML=h+'</tbody></table>'}
+buildTable();
+function showInTable(z){z=r2(z);const neg=z<0||Object.is(z,-0);const az=Math.abs(z);const row=Math.floor(az*10+1e-9)/10,c=Math.round(az*100)%10;
+ const lab=(neg&&az>0?'-':'')+row.toFixed(1);
+ document.querySelectorAll('#tbl .hl,#tbl .hr').forEach(e=>e.classList.remove('hl','hr'));
+ const cell=document.getElementById(`t${lab}_${c}`);if(!cell)return;
+ cell.classList.add('hl');cell.parentElement.querySelectorAll('td,th').forEach(e=>e!==cell&&e.classList.add('hr'));
+ document.getElementById('table').scrollIntoView();
+ const w=document.querySelector('.tblwrap');w.scrollTop=cell.offsetTop-w.clientHeight/2}
+
+/* ---------- exercises engine ---------- */
+const sets={};
+function parseAns(v,unit){v=(v||'').trim().replace(/,/g,'.').replace(/\s/g,'');if(!v)return NaN;let pct=false;if(v.endsWith('%')){pct=true;v=v.slice(0,-1)}
+ if(/^[-+]?\d*\.?\d+\/\d+$/.test(v)){const[a,b]=v.split('/');return+a/+b}
+ let n=parseFloat(v);if(isNaN(n))return NaN;if(unit==='p'&&(pct||n>1))n/=100;return n}
+function exHTML(e,n){
+ if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}</div></div></div>`;
+ const parts=e.parts||[e];
+ return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||170}"></svg>`:''}`+parts.map((p,i)=>`<div class="sub" data-p="${i}">${e.parts?`<div>${p.sq}</div>`:''}<div class="row"><input type="text" inputmode="decimal" aria-label="תשובה" placeholder="${p.unit==='p'?'0.0000':'תשובה'}"><button class="pri" data-a="chk">בדיקה</button><button data-a="hint">רמז</button><button data-a="sol">פתרון מלא</button><span class="fbk"></span></div><div class="hint" hidden>${p.hint}</div><div class="sol" hidden><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.sfig?`<svg class="plot qfig" id="${e.id}s${i}" height="170"></svg>`:''}</div></div>`).join('')+`</div></div>`}
+function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e.fig),obs(e.id+'f');
+ if(done[e.id])el.classList.add('done');
+ if(e.opts){el.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,ok=i===e.ans;b.classList.add(ok?'right':'wrong');const fb=el.querySelector('.fbk');fb.className='fbk '+(ok?'ok':'no');fb.textContent=ok?'נכון!':'לא בדיוק. נסו שוב, או קראו את ההסבר.';el.querySelector('.sol').hidden=false;if(ok){done[e.id]=1;save();el.classList.add('done');prog()}}));return}
+ const parts=e.parts||[e];
+ el.querySelectorAll('.sub').forEach(sub=>{const p=parts[+sub.dataset.p],idx=+sub.dataset.p;
+  const inp=sub.querySelector('input'),fb=sub.querySelector('.fbk');
+  const check=()=>{const v=parseAns(inp.value,p.unit);if(isNaN(v)){fb.className='fbk no';fb.textContent='כתבו מספר';return}
+   const ok=Math.abs(v-p.a)<=p.tol;fb.className='fbk '+(ok?'ok':'no');
+   fb.textContent=ok?'נכון!':(p.near&&Math.abs(v-p.near.v)<=p.tol?p.near.t:'לא נכון. נסו שוב או פתחו רמז.');
+   if(ok){done[e.id+'_'+idx]=1;if(parts.every((_,j)=>done[e.id+'_'+j])){done[e.id]=1;el.classList.add('done')}save();prog()}};
+  sub.querySelector('[data-a=chk]').addEventListener('click',check);
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')check()});
+  sub.querySelector('[data-a=hint]').addEventListener('click',()=>{const h=sub.querySelector('.hint');h.hidden=!h.hidden});
+  sub.querySelector('[data-a=sol]').addEventListener('click',()=>{const s=sub.querySelector('.sol');s.hidden=!s.hidden;if(!s.hidden&&p.sfig){plot(e.id+'s'+idx,p.sfig);obs(e.id+'s'+idx)}});
+ })}
+function render(set,list){sets[set]=list;const c=document.getElementById(set);
+ const ansHTML=list.filter(e=>!e.opts).map((e,i)=>{const n=list.indexOf(e)+1;const parts=e.parts||[e];return`<b>${n}.</b> `+parts.map((p,j)=>(e.parts?['א','ב','ג','ד','ה','ו'][j]+'. ':'')+(p.show??fmtAns(p))).join('&nbsp; ')}).join('&emsp; ');
+ c.innerHTML=list.map((e,i)=>exHTML(e,i+1)).join('')+(ansHTML?`<details class="ans"><summary>תשובות</summary><p>${ansHTML}</p></details>`:'');
+ list.forEach(wire);prog()}
+const fmtAns=p=>p.unit==='p'?f4(p.a):fx(p.a);
+function prog(){document.querySelectorAll('.prog').forEach(el=>{const l=sets[el.dataset.set];if(!l)return;const k=l.filter(e=>done[e.id]).length;el.textContent=`${k} מתוך ${l.length} פתורים`})}
+let gid=0;
+function addGen(box,e){e.id='gen'+(gid++);const d=document.createElement('div');d.innerHTML=exHTML(e,'★');const c=document.getElementById(box);c.prepend(d.firstElementChild);wire(e)}
+
+/* ---------- builders ---------- */
+const stdFig=(shade,vls,h)=>({h,shade,vl:vls.map(z=>({x:z,lab:fz(z)})),axes:[{...zAxis(0,1),t:'z'}]});
+const P=(a,tol=.0015)=>({a,tol,unit:'p'});
+function leftZ(z,fig){const zr=r2(z),p=T(zr);return{...P(p),q:`מצאו את השטח שמשמאל ל־${F('z = '+z)}.`,fig:fig?stdFig([[-9,zr]],[zr]):null,
+ hint:`הטבלה נותנת ישירות את השטח שמשמאל. ${zr!==z?'קודם עגלו את z לשתי ספרות אחרי הנקודה.':''}`,
+ steps:[...(zr!==z?[`מעגלים: ${F(z+' ≈ '+fz(zr))}`]:[]),`בטבלה, בשורה ${F((zr<0?'-':'')+(Math.floor(Math.abs(zr)*10+1e-9)/10).toFixed(1))} ובעמודה ${F('0.0'+Math.round(Math.abs(zr)*100)%10)}: ${F(f4(p))}`,`השטח שמשמאל הוא <b>${f4(p)}</b>`],sfig:stdFig([[-9,zr]],[zr])}}
+function rightZ(z,fig){const zr=r2(z),L=T(zr),p=r4(1-L);return{...P(p),q:`מצאו את השטח שמימין ל־${F('z = '+z)}.`,fig:fig?stdFig([[zr,9]],[zr]):null,
+ hint:'השטח הכולל הוא 1. מצאו בטבלה את השטח שמשמאל והחסירו אותו מ־1.',near:{v:L,t:'זה השטח שמשמאל. השאלה שואלת על השטח שמימין.'},
+ steps:[`מהטבלה: השטח שמשמאל ל־${F(fz(zr))} הוא ${F(f4(L))}`,`השטח שמימין: ${F(`1 − ${f4(L)} = ${f4(p)}`)}`],sfig:stdFig([[zr,9]],[zr])}}
+function betweenZ(a,b,fig){const A=T(a),B=T(b),p=r4(B-A);return{...P(p),q:`מצאו את השטח שבין ${F('z = '+a)} ל־${F('z = '+b)}.`,fig:fig?stdFig([[a,b]],[a,b]):null,
+ hint:'מחסירים: השטח שמשמאל ל־z הגדול פחות השטח שמשמאל ל־z הקטן.',
+ steps:[`שטח משמאל ל־${F(fz(b))}: ${F(f4(B))}`,`שטח משמאל ל־${F(fz(a))}: ${F(f4(A))}`,`השטח שביניהם: ${F(`${f4(B)} − ${f4(A)} = ${f4(p)}`)}`],sfig:stdFig([[a,b]],[a,b])}}
+function invZ(p,side){const left=side==='R'?r4(1-p):p,z=invT(left);return{a:z,tol:.015,q:`מצאו את ערכו של ${F('z')}, אם ידוע שהשטח ש${side==='R'?'מימין':'משמאל'} לו הוא ${F(p)}.`,
+ hint:side==='R'?'קודם הפכו לשטח שמשמאל: 1 פחות השטח שמימין. אחר כך חפשו אותו בתוך הטבלה.':'חפשו את המספר בתוך הטבלה (לא בשורות ובעמודות), וקראו את z שלו.',
+ steps:[...(side==='R'?[`השטח שמשמאל: ${F(`1 − ${p} = ${left}`)}`]:[]),`הערך הקרוב ביותר בטבלה: ${F(f4(T(z)))}`,`לכן ${F('z ≈ '+fz(z))}`],sfig:stdFig(side==='R'?[[z,9]]:[[-9,z]],[z]),show:fz(z)}}
+const ctxFig=(m,s,shade,xs)=>({m,s,shade,vl:xs.map(x=>({x,lab:fx(x)})),axes:[{t:'x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]});
+function zStep(x,m,s){const z=(x-m)/s;return[`${F(`z = (${x} − ${m}) / ${s} = ${fx(z)}`)}${r2(z)!==Math.round(z*1e6)/1e6?' ≈ '+F(fz(z)):''}`,r2(z)]}
+function probBelow(m,s,x,extra){const[t,z]=zStep(x,m,s),p=T(z);return{...P(p),hint:'חשבו את ציון התקן של הערך, ואז קראו בטבלה את השטח שמשמאל.',steps:[`ציון התקן: ${t}`,`מהטבלה: השטח שמשמאל ל־${F(fz(z))} הוא <b>${f4(p)}</b>`,...(extra||[])],sfig:ctxFig(m,s,[[-1e9,x]],[x])}}
+function probAbove(m,s,x){const[t,z]=zStep(x,m,s),L=T(z),p=r4(1-L);return{...P(p),near:{v:L,t:'זה השטח שמשמאל. כאן צריך את מה שמעל.'},hint:'"יותר מ־" או "נמוך מ־" הוא שטח מימין: 1 פחות השטח שבטבלה.',steps:[`ציון התקן: ${t}`,`מהטבלה: שטח משמאל ${F(f4(L))}`,`שטח מימין: ${F(`1 − ${f4(L)} = ${f4(p)}`)}`],sfig:ctxFig(m,s,[[x,1e9]],[x])}}
+function probBetween(m,s,a,b){const[ta,za]=zStep(a,m,s),[tb,zb]=zStep(b,m,s),A=T(za),B=T(zb),p=r4(B-A);return{...P(p),hint:'מחשבים שני ציוני תקן, ומחסירים את השטחים שמשמאל להם.',steps:[`ציון תקן של ${a}: ${ta}`,`ציון תקן של ${b}: ${tb}`,`${F(`${f4(B)} − ${f4(A)} = ${f4(p)}`)}`],sfig:ctxFig(m,s,[[a,b]],[a,b])}}
+function xFromLeft(m,s,left,unitTxt){const z=invT(left),x=m+z*s;return{a:x,tol:Math.max(.3,s*.02),show:fx(x),hint:'מצאו בתוך הטבלה את השטח שמשמאל, קראו את z, והציבו ב־x = x̄ + z·S.',steps:[`השטח שמשמאל לערך המבוקש: ${F(left)}`,`בטבלה: ${F(f4(T(z)))} ⇐ ${F('z ≈ '+fz(z))}`,`${F(`x = ${m} + (${fz(z)}) · ${s} = ${fx(x)}`)} ${unitTxt||''}`],sfig:ctxFig(m,s,[[-1e9,x]],[x])}}
+
+/* ---------- chapter 1: comprehension ---------- */
+render('c1',[
+ {id:'c1a',q:'לשתי ההתפלגויות שבציור אותו ממוצע. לאיזו מהן סטיית תקן גדולה יותר?',fig:{h:150,m:50,s:6,lo:20,hi:80,ym:.075,ghost:{m:50,s:12},axes:[{t:'x',ticks:[20,35,50,65,80].map(v=>({at:v,l:v}))}]},opts:['לעקומה הגבוהה והצרה (הקו הרציף)','לעקומה הנמוכה והרחבה (הקו המקווקו)','לשתיהן אותה סטיית תקן, כי הממוצע שווה'],ans:1,why:'סטיית תקן גדולה פירושה פיזור גדול: הערכים מתרחקים יותר מהממוצע, ולכן העקומה רחבה. כיוון שהשטח חייב להישאר 1, היא גם נמוכה יותר.'},
+ {id:'c1b',q:`ציוני מבחן מתפלגים נורמלית עם ממוצע 70. איזה אחוז מהתלמידים קיבלו יותר מ־70?`,opts:['בערך 34%','בדיוק 50%','בערך 68%','אי אפשר לדעת בלי סטיית התקן'],ans:1,why:'העקומה סימטרית סביב הממוצע, ולכן חצי מהשטח (50%) נמצא מימין לו. בשביל זה לא צריך את סטיית התקן.'},
+ {id:'c1c',q:'נכון או לא נכון: כשמגדילים את סטיית התקן, העקומה זזה ימינה.',opts:['נכון','לא נכון'],ans:1,why:'את המיקום קובע רק הממוצע. הגדלת סטיית התקן משאירה את המרכז במקום, ורק מרחיבה ומנמיכה את העקומה. נסו במעבדה 1.'},
+ {id:'c1d',q:`גובה עצים בחורשה מתפלג נורמלית עם ממוצע 12 מ׳ וסטיית תקן 2 מ׳. בערך איזה אחוז מהעצים גובהם בין 10 ל־14 מטר?`,opts:['בערך 50%','בערך 68%','בערך 95%','בערך 99.7%'],ans:1,why:'10 ו־14 הם בדיוק סטיית תקן אחת מתחת ומעל לממוצע. לפי כלל האצבע, בטווח הזה נמצאים כ־68% מהערכים.'},
+ {id:'c1e',q:'שתי עקומות זהות בצורתן. השיא של אחת ב־50 ושל השנייה ב־60. מה שונה ביניהן?',opts:['הממוצע','סטיית התקן','גם הממוצע וגם סטיית התקן','השטח הכולל מתחת לעקומה'],ans:0,why:'צורה זהה פירושה אותה סטיית תקן. מיקום השיא הוא הממוצע, והוא שונה. השטח הכולל תמיד 1.'},
+ {id:'c1f',q:'מה גודל השטח הכולל שמתחת לכל עקומה נורמלית?',opts:['תלוי בסטיית התקן','תלוי בממוצע','תמיד 1','תמיד 0.5'],ans:2,why:'השטח מייצג את כל התצפיות, כלומר 100% = 1. זה נכון לכל ממוצע ולכל סטיית תקן.'}
+]);
+
+/* ---------- chapter 2 ---------- */
+render('c2',[
+ {id:'c2a',q:`מהו השטח שמשמאל ל־${F('z = 0')}?`,opts:['0','0.5','1','תלוי בטבלה'],ans:1,why:'0 הוא הממוצע של ההתפלגות הסטנדרטית, והעקומה סימטרית סביבו. לכן משני צדיו חצי מהשטח.'},
+ {id:'c2b',q:`איזה שטח גדול יותר: השטח שמשמאל ל־${F('z = −1')} או השטח שמשמאל ל־${F('z = 1')}?`,opts:[`שמשמאל ל־${F('−1')}`,`שמשמאל ל־${F('1')}`,'הם שווים'],ans:1,why:'ככל שה־z גדל, הקו זז ימינה ונכנס יותר שטח משמאלו. השטח שמשמאל ל־1 הוא 0.8413, ושמשמאל ל־<span class="f">−1</span> הוא רק 0.1587.'},
+ {id:'c2c',q:`השטח שמשמאל ל־${F('z')} הוא 0.3. מה אפשר לומר על ${F('z')}?`,opts:['z חיובי','z שלילי','z = 0.3','z = 0'],ans:1,why:'שטח קטן מ־0.5 פירושו שהקו נמצא משמאל לאמצע (משמאל ל־0), ולכן z שלילי.'},
+ {id:'c2d',q:`כמה זה ${F('P(Z<−1.5) + P(Z<1.5)')}?`,opts:['0','0.5','1','2'],ans:2,why:'מסימטריה, השטח שמשמאל ל־<span class="f">−1.5</span> שווה לשטח שמימין ל־1.5. יחד עם השטח שמשמאל ל־1.5 מקבלים את כל השטח: 1. בדקו: 0.0668 + 0.9332 = 1.'}
+]);
+render('e2',[
+ {id:'e2a',...leftZ(0.47,1),q:'הגרף מתאר את העקומה הנורמלית הסטנדרטית. מצאו בעזרת הטבלה את השטח המסומן.'},
+ {id:'e2b',...leftZ(-1.35,1),q:'הגרף מתאר את העקומה הנורמלית הסטנדרטית. מצאו בעזרת הטבלה את השטח המסומן.'},
+ {id:'e2c',...leftZ(2.08)},
+ {id:'e2d',...leftZ(-0.62)},
+ {id:'e2e',...leftZ(1.236)},
+ {id:'e2f',...leftZ(-2.417)},
+ {id:'e2g',...leftZ(0.051)},
+ {id:'e2h',...P(0.9998),q:`מצאו את השטח שמשמאל ל־${F('z = 3.6')}.`,hint:'3.6 גדול מהערך הגדול ביותר בטבלה. מה קורה לשטח כשהולכים כל כך ימינה?',steps:['3.6 גדול מ־3.49, ולכן הוא לא בטבלה.','כמעט כל השטח נמצא משמאלו: השטח הוא בערך <b>1</b> (במדויק 0.9998).'],show:'≈ 1',tol:.0005}
+]);
+
+/* ---------- chapter 3 ---------- */
+render('c3',[
+ {id:'c3a',q:`מהו השטח שמימין ל־${F('z = 0')}?`,opts:['0','0.5','1'],ans:1,why:'בדיוק כמו משמאל: חצי מהשטח מכל צד של הממוצע.'},
+ {id:'c3b',q:`השטח שמשמאל ל־${F('z = 0.8')} הוא 0.7881. מהו השטח שמימין ל־${F('z = −0.8')}?`,opts:['0.2119','0.7881','0.5','אי אפשר לדעת בלי הטבלה'],ans:1,why:'מסימטריה: השטח מימין ל־<span class="f">−0.8</span> הוא תמונת המראה של השטח משמאל ל־0.8. לכן גם הוא 0.7881.'},
+ {id:'c3c',q:'איזה שטח גדול יותר?',fig:{h:150,shade:[[-1,1]],axes:[{...zAxis(0,1),t:'z'}]},opts:['השטח בין −1 ל־1 (בציור)','השטח בין 0 ל־2','הם שווים'],ans:0,why:'שני התחומים ברוחב 2, אבל התחום בין −1 ל־1 נמצא סביב השיא, שם העקומה גבוהה. 0.6826 לעומת 0.4772.'},
+ {id:'c3d',q:`רוצים את השטח בין ${F('z = 0.5')} ל־${F('z = 1.5')}. מה החישוב הנכון?`,opts:['P(Z<1.5) + P(Z<0.5)','P(Z<1.5) − P(Z<0.5)','P(Z<0.5) − P(Z<1.5)','1 − P(Z<1.5)'],ans:1,why:'השטח שמשמאל ל־1.5 כולל גם את מה שמשמאל ל־0.5. כשמחסירים אותו, נשאר רק מה שביניהם.'}
+]);
+render('e3',[
+ {id:'e3a',...rightZ(1.3,1),q:'הגרף מתאר את העקומה הנורמלית הסטנדרטית. מצאו את השטח המסומן.'},
+ {id:'e3b',...rightZ(-1.84,1),q:'הגרף מתאר את העקומה הנורמלית הסטנדרטית. מצאו את השטח המסומן.'},
+ {id:'e3c',...rightZ(0.79)},
+ {id:'e3d',...rightZ(-2.3)},
+ {id:'e3e',...betweenZ(-0.91,1.82,1),q:'הגרף מתאר את העקומה הנורמלית הסטנדרטית. מצאו את השטח המסומן.'},
+ {id:'e3f',...betweenZ(0.3,2.4)},
+ {id:'e3g',...betweenZ(-1.72,-1)},
+ {id:'e3h',...betweenZ(-1.96,1.96)},
+ {id:'e3i',...(()=>{const A=T(-1.5),B=T(1.5),p=r4(1-(B-A));return{...P(p),q:`מצאו את השטח ${'<b>מחוץ</b>'} לתחום שבין ${F('z = −1.5')} ל־${F('z = 1.5')}.`,hint:'מצאו את השטח שבתוך התחום והחסירו מ־1. או: השתמשו בסימטריה, שני הזנבות שווים.',steps:[`השטח בתוך התחום: ${F(`${f4(B)} − ${f4(A)} = ${f4(B-A)}`)}`,`השטח מחוץ לתחום: ${F(`1 − ${f4(B-A)} = ${f4(p)}`)}`,`דרך קצרה: ${F(`2 · ${f4(A)} = ${f4(2*A)}`)}`],sfig:stdFig([[-9,-1.5],[1.5,9]],[-1.5,1.5])}})()}
+]);
+
+/* ---------- chapter 4 ---------- */
+render('c4',[
+ {id:'c4a',q:`בהתפלגות עם ממוצע 50 וסטיית תקן 5, מהו ציון התקן של ${F('x = 60')}?`,opts:['10','2',F('−2'),'12'],ans:1,why:'z = (60 − 50) / 5 = 2. כלומר 60 נמצא שתי סטיות תקן מעל הממוצע.'},
+ {id:'c4b',q:`ציון התקן של ערך מסוים הוא ${F('z = −0.5')}. מה זה אומר?`,opts:['הערך שלילי','הערך חצי סטיית תקן מתחת לממוצע','הערך חצי סטיית תקן מעל הממוצע','חצי מהערכים נמוכים ממנו'],ans:1,why:'הסימן אומר את הכיוון (מינוס = מתחת לממוצע), והמספר אומר בכמה סטיות תקן. הערך עצמו יכול להיות חיובי לגמרי.'},
+ {id:'c4c',q:'מהו ציון התקן של הממוצע עצמו, בכל התפלגות?',opts:['1','0','תלוי בסטיית התקן'],ans:1,why:'z = (x̄ − x̄) / S = 0. לכן הממוצע של כל התפלגות "עובר" ל־0 של ההתפלגות הסטנדרטית.'},
+ {id:'c4d',q:'טל קיבלה 85 במתמטיקה (ממוצע הכיתה 75, סטיית תקן 5) ו־80 באנגלית (ממוצע 70, סטיית תקן 4). באיזה מקצוע ההישג היחסי שלה טוב יותר?',opts:['במתמטיקה, כי 85 גדול מ־80','באנגלית','שניהם אותו דבר, כי בשניהם היא 10 מעל הממוצע'],ans:1,why:'משווים ציוני תקן: במתמטיקה z = (85−75)/5 = 2, באנגלית z = (80−70)/4 = 2.5. באנגלית היא רחוקה יותר מעל הממוצע, ביחס לפיזור.'},
+ {id:'c4e',q:'למה מותר לקרוא בטבלה הסטנדרטית שטח של התפלגות עם ממוצע 180 וסטיית תקן 20?',opts:['כי כל ההתפלגויות הנורמליות שוות','כי התקנון רק מזיז ומכווץ את העקומה, והחלק היחסי של השטח לא משתנה','כי 180 ו־20 הם מספרים עגולים'],ans:1,why:'החסרת הממוצע מזיזה את העקומה, והחלוקה ב־S משנה את קנה המידה. הצורה נשמרת, ולכן השטח שמשמאל ל־x שווה לשטח שמשמאל ל־z. נסו במעבדה 4ב.'}
+]);
+render('e4',[
+ {id:'e4a',q:'המשקל הממוצע של זאבים באזור מסוים הוא 60 ק״ג, וסטיית התקן 8 ק״ג. התפלגות המשקל נורמלית.',fig:ctxFig(60,8,[[-1e9,70]],[70]),parts:[
+  {sq:'א. חשבו את ציון התקן של משקל 70 ק״ג.',a:1.25,tol:.005,show:'1.25',hint:'z = (x − x̄) / S',steps:[F('z = (70 − 60) / 8 = 1.25'),'ציון חיובי, כי 70 מעל הממוצע.']},
+  {sq:'ב. בוחרים באקראי זאב. מהי ההסתברות שמשקלו נמוך מ־70 ק״ג?',...probBelow(60,8,70)},
+  {sq:'ג. כמה אחוזים מהזאבים הם בעלי משקל הנמוך מ־70 ק״ג? (כתבו באחוזים)',...P(T(1.25),.0015),show:(T(1.25)*100).toFixed(2)+'%',hint:'זה אותו שטח כמו בסעיף ב, רק באחוזים.',steps:[`${F(f4(T(1.25))+' · 100 = '+(T(1.25)*100).toFixed(2)+'%')}`]}]},
+ {id:'e4b',q:'ציוני מבחן קבלה לאוניברסיטה מתפלגים נורמלית עם ממוצע 500 וסטיית תקן 100.',parts:[
+  {sq:'א. חשבו את ציון התקן של ציון 560.',a:.6,tol:.005,show:'0.6',hint:'z = (x − x̄) / S',steps:[F('z = (560 − 500) / 100 = 0.6')]},
+  {sq:'ב. בוחרים באקראי תלמיד. מהי ההסתברות שקיבל ציון נמוך מ־560?',...probBelow(500,100,560)}]},
+ {id:'e4c',q:'הגובה הממוצע של קנגורו אפור באזור מסוים הוא 172 ס״מ וסטיית התקן 6 ס״מ. התפלגות הגבהים נורמלית.',parts:[
+  {sq:'א. מהי ההסתברות שגובהו של קנגורו שנבחר באקראי יהיה מתחת ל־184 ס״מ?',...probBelow(172,6,184)},
+  {sq:'ב. מהו אחוז הקנגורואים שגובהם 163 ס״מ לכל היותר? (באחוזים)',...probBelow(172,6,163),show:(T(-1.5)*100).toFixed(2)+'%'},
+  {sq:'ג. מהו אחוז הקנגורואים שגובהם מתחת לגובה השכיח? (ענו בלי חישוב)',...P(.5,.001),show:'50%',hint:'בהתפלגות נורמלית, איפה נמצא השכיח?',steps:['בהתפלגות נורמלית השכיח (השיא) שווה לממוצע.','מסימטריה, מתחתיו בדיוק <b>50%</b>.']}]},
+ {id:'e4d',q:'ציוני מבחן בבית ספר גדול מתפלגים נורמלית עם ממוצע 72 וסטיית תקן 10.',parts:[
+  {sq:'א. מהי ההסתברות שתלמיד שנבחר באקראי קיבל יותר מ־85?',...probAbove(72,10,85)},
+  {sq:'ב. מהי ההסתברות שתלמיד קיבל בין 60 ל־85?',...probBetween(72,10,60,85)},
+  {sq:'ג. בבית הספר 1,200 תלמידים. כמה מהם קיבלו יותר מ־85? (עגלו למספר שלם)',a:Math.round(1200*(1-T(1.3))),tol:1.01,show:String(Math.round(1200*(1-T(1.3)))),hint:'מכפילים את ההסתברות מסעיף א במספר התלמידים.',steps:[`${F(`1200 · ${f4(1-T(1.3))} = ${(1200*(1-T(1.3))).toFixed(1)}`)}`,`בערך <b>${Math.round(1200*(1-T(1.3)))}</b> תלמידים.`]}]},
+ {id:'e4e',q:'משקלם של תפוזים מתפלג נורמלית עם ממוצע 250 גרם וסטיית תקן 40 גרם.',parts:[
+  {sq:'א. מהי ההסתברות שמשקלו של תפוז שנבחר באקראי יהיה מעל 200 גרם?',...probAbove(250,40,200)},
+  {sq:'ב. מהו אחוז התפוזים שמשקלם גבוה מ־250 גרם? (בלי חישוב)',...P(.5,.001),show:'50%',hint:'250 הוא בדיוק הממוצע.',steps:['250 הוא הממוצע, ומעליו חצי מהשטח: <b>50%</b>.']},
+  {sq:'ג. מהו אחוז התפוזים שמשקלם לפחות 300 גרם?',...probAbove(250,40,300)}]},
+ {id:'e4f',q:'אורך החיים של סוללה מסוג מסוים מתפלג נורמלית עם ממוצע 400 שעות וסטיית תקן 50 שעות. מהי ההסתברות שסוללה שנבחרה באקראי תפעל בין 350 ל־480 שעות?',...probBetween(400,50,350,480)},
+ {id:'e4g',q:'<span class="tag">אתגר</span> משקלם של תפוזים מתפלג נורמלית עם ממוצע 250 גרם וסטיית תקן 40 גרם. בעקבות שינויים באקלים, משקלו של כל תפוז עלה ב־6%.',parts:[
+  {sq:'א. מהו הממוצע החדש?',a:265,tol:.05,show:'265',hint:'כשכל ערך מוכפל ב־1.06, גם הממוצע מוכפל ב־1.06.',steps:[F('250 · 1.06 = 265')]},
+  {sq:'ב. מהי סטיית התקן החדשה?',a:42.4,tol:.05,show:'42.4',hint:'הכפלה באותו מספר מגדילה גם את הפיזור באותו יחס.',steps:[F('40 · 1.06 = 42.4'),'שימו לב: הוספה של קבוע לא משנה את סטיית התקן, אבל הכפלה כן.']},
+  {sq:'ג. מהי ההסתברות שמשקלו של תפוז אחרי השינויים יהיה מעל 250 גרם?',...probAbove(265,42.4,250)}]}
+]);
+
+/* ---------- chapter 5 ---------- */
+render('c5',[
+ {id:'c5a',q:'ידוע שהשטח שמשמאל ל־z הוא 0.15. האם z חיובי או שלילי?',opts:['חיובי','שלילי','אפס'],ans:1,why:'שטח קטן מ־0.5 משמאל פירושו שהקו משמאל לאמצע, ולכן z שלילי.'},
+ {id:'c5b',q:'"ל־10% מהתלמידים יש ציון גבוה מ־X". איזה שטח מחפשים בטבלה?',opts:['0.10','0.90','0.50'],ans:1,why:'הטבלה עובדת עם שטח משמאל. אם 10% מעל X, אז 90% מתחתיו, ומחפשים 0.90 (ומקבלים z ≈ 1.28).'},
+ {id:'c5c',q:'השטח שמשמאל ל־z הוא 0.5. מהו z?',opts:['0.5','0','1'],ans:1,why:'חצי מהשטח משמאל פירושו שהקו בדיוק באמצע, ב־0.'}
+]);
+render('e5',[
+ {id:'e5a',...invZ(.864,'L')},
+ {id:'e5b',...invZ(.115,'L')},
+ {id:'e5c',...invZ(.0359,'L')},
+ {id:'e5d',...invZ(.345,'R')},
+ {id:'e5e',...invZ(.0057,'R')},
+ {id:'e5f',...(()=>{const z=invT(.8);return{a:z,tol:.015,show:fz(z),q:`מצאו את ${F('z')}, אם ידוע שהשטח שמשמאלו מהווה 80% מהשטח שמתחת לעקומה.`,hint:'80% זה 0.8.',steps:[`מחפשים בטבלה 0.8. הקרוב ביותר: ${F(f4(T(z)))}`,`${F('z ≈ '+fz(z))}`],sfig:stdFig([[-9,z]],[z])}})()},
+ {id:'e5g',...(()=>{const z=invT(.5+.242);return{a:z,tol:.015,show:fz(z),q:`מצאו את ערכו של ${F('z')} (חיובי), אם ידוע שהשטח בינו לבין ${F('z = 0')} הוא 0.242.`,hint:'משמאל ל־0 יש כבר 0.5. כמה שטח יש משמאל ל־z?',steps:[`השטח שמשמאל ל־z: ${F('0.5 + 0.242 = 0.742')}`,`בטבלה: ${F(f4(T(z)))} ⇐ ${F('z ≈ '+fz(z))}`],sfig:stdFig([[0,z]],[0,z])}})()},
+ {id:'e5h',q:'בכבשים: המשקל מתפלג נורמלית עם ממוצע 72 ק״ג וסטיית תקן 10 ק״ג.',fig:{m:72,s:10,shade:[[-1e9,77.4]],labels:[{x:66,y:.012,t:'70.5%'}],vl:[{x:77.4,lab:'?'}],axes:[{t:'x',ticks:sdTicks(72,10)}]},parts:[
+  {sq:'א. מצאו ציון תקן z שהשטח שמשמאלו הוא 70.5%.',...invZ(.705,'L')},
+  {sq:'ב. חשבו את המשקל ש־70.5% מהכבשים שוקלים פחות ממנו (בק״ג).',...xFromLeft(72,10,.705,'ק״ג')}]},
+ {id:'e5i',q:'זמן הטיסה של מטוס בקו קבוע מתפלג נורמלית. הזמן הממוצע 180 דקות וסטיית התקן 15 דקות.',parts:[
+  {sq:'א. מהו זמן הטיסה (בדקות) ש־46% מהטיסות לוקחות פחות ממנו?',...xFromLeft(180,15,.46,'דקות')},
+  {sq:'ב. מהו זמן הטיסה (בדקות) ש־⅕ מהטיסות לוקחות פחות ממנו?',...xFromLeft(180,15,.2,'דקות')}]},
+ {id:'e5j',q:'בבית חרושת גיל העובדים מתפלג נורמלית עם ממוצע 40 שנה וסטיית תקן 4 שנים. בגרף מסומן ש־16% מהעובדים מבוגרים מהגיל החסר. השלימו את הגיל החסר.',fig:{m:40,s:4,shade:[[44,1e9]],labels:[{x:47,y:.02,t:'16%'}],vl:[{x:44,lab:'?'}],axes:[{t:'גיל',ticks:sdTicks(40,4)}]},...xFromLeft(40,4,.84,'שנים')},
+ {id:'e5k',q:'שכר העובדים במפעל מתפלג נורמלית עם ממוצע 6,000 ₪ וסטיית תקן 1,500 ₪. מצאו את השכר שההסתברות להרוויח יותר ממנו היא 0.86.',...xFromLeft(6000,1500,.14,'₪'),tol:20}
+]);
+
+/* ---------- chapter 6 ---------- */
+render('e6',[
+ {id:'e6a',q:'במבחן קבלה לקורס הציון הממוצע הוא 87 וסטיית התקן 5. התפלגות הציונים נורמלית. בוחרים באקראי באחד הנבחנים.',fig:ctxFig(87,5,[[90,96]],[90,96]),parts:[
+  {sq:'א. מהי ההסתברות שציונו יהיה נמוך מ־90?',...probBelow(87,5,90)},
+  {sq:'ב. מהי ההסתברות שציונו יהיה נמוך מ־96?',...probBelow(87,5,96)},
+  {sq:'ג. מהי ההסתברות שציונו יהיה בין 90 ל־96?',...probBetween(87,5,90,96)}]},
+ {id:'e6b',q:'במחקר נמצא שמספר שעות השינה של מבוגרים בלילה מתפלג נורמלית עם ממוצע 8 שעות וסטיית תקן של שעתיים.',parts:[
+  {sq:'א. מהו אחוז המבוגרים שישנים בין 4.8 ל־8 שעות?',...probBetween(8,2,4.8,8)},
+  {sq:'ב. מהו אחוז המבוגרים שישנים לפחות 6 שעות, אך לכל היותר 10?',...probBetween(8,2,6,10)}]},
+ {id:'e6c',q:'הקוטר של עגבניות שרי מתפלג נורמלית עם ממוצע 2 ס״מ וסטיית תקן 0.4 ס״מ. במשלוח 30,000 עגבניות.',parts:[
+  {sq:'א. איזה חלק מהעגבניות קוטרן קטן או שווה ל־1.7 ס״מ?',...probBelow(2,.4,1.7)},
+  {sq:'ב. כמה עגבניות במשלוח קוטרן גדול מ־1.7 ס״מ? (עגלו למספר שלם)',a:Math.round(30000*(1-T(-.75))),tol:30,show:fmtN(Math.round(30000*(1-T(-.75)))),hint:'1 פחות התשובה של סעיף א, כפול 30,000.',steps:[`${F(`1 − ${f4(T(-.75))} = ${f4(1-T(-.75))}`)}`,`${F(`30000 · ${f4(1-T(-.75))} = ${fmtN(Math.round(30000*(1-T(-.75))))}`)}`]}]},
+ {id:'e6d',q:'ציוני בחינה בבית ספר גדול מתפלגים נורמלית עם ממוצע 75 וסטיית תקן 8. מספר התלמידים שקיבלו בין 67 ל־83 הוא 850. בערך כמה תלמידים ניגשו לבחינה?',...(()=>{const p=r4(T(1)-T(-1)),n=850/p;return{a:n,tol:6,show:'≈ '+Math.round(n),hint:'קודם מצאו איזה חלק מהתלמידים נמצא בין 67 ל־83. החלק הזה שווה ל־850 תלמידים.',steps:[`67 ו־83 הם ${F('z = −1')} ו־${F('z = 1')}`,`החלק ביניהם: ${F(`${f4(T(1))} − ${f4(T(-1))} = ${f4(p)}`)}`,`${F(`${f4(p)} · N = 850`)} ⇐ ${F(`N = 850 / ${f4(p)} ≈ ${Math.round(n)}`)}`],sfig:ctxFig(75,8,[[67,83]],[67,83])}})()},
+ {id:'e6e',q:'אורך החיים של סוללה מתפלג נורמלית עם ממוצע 220 שעות וסטיית תקן 37 שעות.',parts:[
+  {sq:'א. מהו אורך החיים (בשעות) אם 17.6% מהסוללות פועלות יותר ממנו?',...xFromLeft(220,37,r4(1-.176),'שעות')},
+  {sq:'ב. מהו אורך החיים (בשעות) אם 0.933 מהסוללות פועלות יותר ממנו?',...xFromLeft(220,37,r4(1-.933),'שעות')}]},
+ {id:'e6f',q:'<span class="tag">אתגר</span> אורך חיים של נורה מתפלג נורמלית עם ממוצע 600 שעות וסטיית תקן 80 שעות. יצאתי לחופשה של 28 ימים ושכחתי נורה חדשה דולקת. מה הסיכוי שהנורה עדיין דולקת כשאחזור?',...(()=>{const e=probAbove(600,80,672);e.hint='28 ימים זה כמה שעות? אחר כך: הנורה עדיין דולקת אם אורך החיים שלה גדול מזה.';e.steps=[F('28 · 24 = 672')+' שעות',...e.steps];return e})()}
+]);
+
+/* ---------- generators ---------- */
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const ctxs=[{t:'גובה תלמידי י״א בעיר מסוימת',u:'ס״מ',m:168,s:8,w:'גובהו של תלמיד'},{t:'ציוני מבחן ארצי',u:'נקודות',m:72,s:10,w:'ציונו של נבחן'},{t:'משקל תפוחים במטע',u:'גרם',m:180,s:20,w:'משקלו של תפוח'},{t:'זמן הנסיעה לעבודה',u:'דקות',m:35,s:6,w:'זמן הנסיעה של עובד'},{t:'אורך חיים של מנורות',u:'שעות',m:900,s:60,w:'אורך החיים של מנורה'},{t:'תנובת חלב יומית של פרות',u:'ליטר',m:25,s:3,w:'התנובה של פרה'},{t:'לחץ דם של מבוגרים',u:'מ״מ כספית',m:120,s:12,w:'לחץ הדם של מבוגר'}];
+const gens={
+ g2:()=>{const z=r2(rnd(-2.8,2.8));const k=Math.random();return k<.6?leftZ(z,Math.random()<.4):leftZ(Math.round(rnd(-2.8,2.8)*1000)/1000)},
+ g3:()=>{const k=Math.random();if(k<.45)return rightZ(r2(rnd(-2.5,2.5)),Math.random()<.5);let a=r2(rnd(-2.5,1.5)),b=r2(a+rnd(.3,2.5));return betweenZ(a,b,Math.random()<.5)},
+ g4:()=>{const c=pick(ctxs);const kx=()=>Math.round(rnd(-2.2,2.2)*10)/10;const X=k=>Math.round((c.m+k*c.s)*10)/10;const head=`${c.t} מתפלג נורמלית עם ממוצע ${fmtN(c.m)} ${c.u} וסטיית תקן ${c.s} ${c.u}. `;const t=Math.random();
+  if(t<.35){const x=X(kx());return{...probBelow(c.m,c.s,x),q:head+`מהי ההסתברות ש${c.w} שנבחר באקראי יהיה נמוך מ־${x} ${c.u}?`}}
+  if(t<.7){const x=X(kx());return{...probAbove(c.m,c.s,x),q:head+`מהי ההסתברות ש${c.w} שנבחר באקראי יהיה גבוה מ־${x} ${c.u}?`}}
+  let a=kx(),b=kx();if(a===b)b=a+.5;if(a>b)[a,b]=[b,a];return{...probBetween(c.m,c.s,X(a),X(b)),q:head+`מהי ההסתברות ש${c.w} שנבחר באקראי יהיה בין ${X(a)} ל־${X(b)} ${c.u}?`}},
+ g5:()=>{const t=Math.random();if(t<.4){const p=r4(T(r2(rnd(-2.3,2.3))));return invZ(+p.toFixed(3),Math.random()<.5?'L':'R')}
+  const c=pick(ctxs);const pct=Math.round(rnd(3,97));const above=Math.random()<.5;const left=above?r4(1-pct/100):pct/100;
+  return{...xFromLeft(c.m,c.s,left,c.u),q:`${c.t} מתפלג נורמלית עם ממוצע ${fmtN(c.m)} ${c.u} וסטיית תקן ${c.s} ${c.u}. מצאו את הערך ש־${pct}% מהערכים ${above?'גבוהים':'נמוכים'} ממנו.`}},
+};
+gens.g6=()=>pick([gens.g3,gens.g4,gens.g4,gens.g5,gens.g5])();
+document.querySelectorAll('[data-gen]').forEach(b=>b.addEventListener('click',()=>addGen(b.dataset.gen,gens[b.dataset.gen]())));
+document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.ex.done').forEach(e=>e.classList.remove('done'));prog()});
+}
+</script>
+</body>
+</html>
