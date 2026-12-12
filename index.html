@@ -13,7 +13,7 @@
 --blue:light-dark(#2340c8,#7d93ff);--band:light-dark(#2340c8,#18235e);--bandink:#fff;
 --hot:light-dark(#ff5a36,#ff7a5c);--hotf:light-dark(rgba(255,90,54,.38),rgba(255,122,92,.42));
 --pale:light-dark(#eef1ff,#161b36);--box:light-dark(#e9e9ee,#1b1f33);--line:light-dark(#cfd3e3,#2d3354);
---ok:light-dark(#0b7a44,#4ad295);--bad:light-dark(#c0262d,#ff7b81)}
+--ink2:light-dark(#14205a,#e3e8ff);--ok:light-dark(#0b7a44,#4ad295);--bad:light-dark(#c0262d,#ff7b81)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
@@ -53,9 +53,9 @@ section.ch{padding:44px 0 24px;border-bottom:6px solid var(--pale)}
 .ctl output{font-weight:700;color:var(--blue)}
 input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);direction:ltr}
 .read{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:18px;margin-top:6px}
-.read b{color:var(--hot)}
+.read b{color:var(--ink2)}
 .plot{width:100%;display:block;direction:ltr}
-.plot text{fill:var(--ink);font:13px Assistant,sans-serif}
+.plot text{fill:var(--ink);font:600 13px Assistant,sans-serif}
 .plot .ax{stroke:var(--ink);stroke-width:1.2}
 .plot .cv{fill:none;stroke:var(--blue);stroke-width:2.6}
 .plot .gh{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:5 5}
@@ -63,8 +63,8 @@ input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);
 .plot .sh2{fill:light-dark(rgba(35,64,200,.18),rgba(125,147,255,.25))}
 .plot .vl{stroke:var(--hot);stroke-width:2}
 .plot .ml{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}
-.plot .zt text,.plot text.z{fill:var(--blue);font-weight:700}
-.plot text.h{fill:var(--hot);font-weight:700}.plot text.b{fill:var(--blue);font-weight:700}.plot .b1{fill:light-dark(rgba(35,64,200,.6),rgba(125,147,255,.65))}.plot .b2{fill:light-dark(rgba(35,64,200,.33),rgba(125,147,255,.38))}.plot .b3{fill:light-dark(rgba(35,64,200,.15),rgba(125,147,255,.18))}.plot text.lw{fill:#fff;font-weight:700}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
+.plot .zt text,.plot text.z{fill:var(--ink2);font-weight:700}
+.plot text.h{fill:var(--ink2);font-weight:800}.plot text.b{fill:var(--ink2);font-weight:800}.plot .b1{fill:light-dark(rgba(35,64,200,.42),rgba(125,147,255,.5))}.plot .b2{fill:light-dark(rgba(35,64,200,.24),rgba(125,147,255,.3))}.plot .b3{fill:light-dark(rgba(35,64,200,.11),rgba(125,147,255,.15))}.plot text.lw{fill:var(--ink2);font-weight:800}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
 button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
 button.pri{background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -113,7 +113,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 .tch span{display:block;font-size:14px;color:var(--blue);font-family:Assistant,sans-serif;font-weight:700}
 .tc ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
 .tc li{margin:3px 0}.tc a{color:var(--ink)}#toc a{text-underline-offset:3px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;direction:ltr;justify-content:flex-end}.chips span{min-width:44px;text-align:center;padding:4px 6px;border-radius:8px;border:1.5px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}.chips span.in{background:var(--hot);border-color:var(--hot);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;direction:ltr;justify-content:flex-end}.chips span{min-width:44px;text-align:center;padding:4px 6px;border-radius:8px;border:1.5px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}.chips span.in{background:var(--hot);border-color:var(--hot);color:#14205a}
 .backb{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}#backFloat{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:10px 20px}#backTop{margin:8px 0}.flash{animation:fl 2s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--hot)}100%{box-shadow:0 0 0 0 transparent}}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--hot)}}.tlink{font-size:15px;font-weight:600;color:var(--blue)}
 </style>
 </head>
@@ -274,7 +274,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 
  <div class="lab">
   <div class="lt">מעבדה 1: הזיזו את הממוצע ואת סטיית התקן</div>
-  <p>הקו המקווקו האפור הוא עקומה קבועה להשוואה (ממוצע 100, סטיית תקן 15). שימו לב: הממוצע רק מזיז, וסטיית התקן משנה את הרוחב ואת הגובה.</p><p>מתחת לעקומה מסומנות סטיות התקן: בשורה הכחולה הערך האמיתי, ובשורה הכתומה כמה סטיות תקן הוא מהממוצע (<span class="f">x̄ − 1S</span>, <span class="f">x̄ + 2S</span> וכן הלאה). השורה האחרונה היא סרגל קבוע, כדי לראות איך הכול זז.</p>
+  <p>הקו המקווקו האפור הוא עקומה קבועה להשוואה (ממוצע 100, סטיית תקן 15). שימו לב: הממוצע רק מזיז, וסטיית התקן משנה את הרוחב ואת הגובה.</p><p>מתחת לעקומה מסומנות סטיות התקן: בשורה הראשונה הערך האמיתי, ובשורה השנייה כמה סטיות תקן הוא מהממוצע (<span class="f">x̄ − 1S</span>, <span class="f">x̄ + 2S</span> וכן הלאה). השורה האחרונה היא סרגל קבוע, כדי לראות איך הכול זז.</p>
   <div class="ctl">
    <label>ממוצע <span class="f">x̄</span> = <output id="l1mo">100</output><input type="range" id="l1m" min="40" max="160" value="100"></label>
    <label>סטיית תקן <span class="f">S</span> = <output id="l1so">15</output><input type="range" id="l1s" min="8" max="30" value="15"></label>
@@ -441,13 +441,13 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <p>טל ניגשה לשני מבחנים. בכל מבחן ממוצע אחר וסטיית תקן אחרת. שנו את המספרים וגלו באיזה מבחן היא הצליחה יותר <b>ביחס לשאר הכיתה</b>.</p>
   <div class="two">
    <div class="ctl" style="grid-template-columns:1fr">
-    <b style="color:var(--blue)">מבחן במתמטיקה</b>
+    <b style="color:var(--ink2)">מבחן במתמטיקה</b>
     <label>ממוצע = <output id="cAmo">75</output><input type="range" id="cAm" min="40" max="95" value="75"></label>
     <label>סטיית תקן = <output id="cAso">5</output><input type="range" id="cAs" min="2" max="20" value="5"></label>
     <label>הציון של טל = <output id="cAxo">85</output><input type="range" id="cAx" min="0" max="100" value="85"></label>
    </div>
    <div class="ctl" style="grid-template-columns:1fr">
-    <b style="color:var(--hot)">מבחן באנגלית</b>
+    <b style="color:var(--ink2)">מבחן באנגלית</b>
     <label>ממוצע = <output id="cBmo">70</output><input type="range" id="cBm" min="40" max="95" value="70"></label>
     <label>סטיית תקן = <output id="cBso">4</output><input type="range" id="cBs" min="2" max="20" value="4"></label>
     <label>הציון של טל = <output id="cBxo">80</output><input type="range" id="cBx" min="0" max="100" value="80"></label>
