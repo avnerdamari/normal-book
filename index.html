@@ -64,7 +64,7 @@ input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);
 .plot .vl{stroke:var(--hot);stroke-width:2}
 .plot .ml{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}
 .plot .zt text,.plot text.z{fill:var(--ink2);font-weight:700}
-.plot text.h{fill:var(--ink2);font-weight:800}.plot text.b{fill:var(--ink2);font-weight:800}.plot .b1{fill:light-dark(rgba(35,64,200,.42),rgba(125,147,255,.5))}.plot .b2{fill:light-dark(rgba(35,64,200,.24),rgba(125,147,255,.3))}.plot .b3{fill:light-dark(rgba(35,64,200,.11),rgba(125,147,255,.15))}.plot text.cap{fill:var(--ink);font-size:15px;font-weight:600}.plot text.axt{fill:var(--ink2);font-size:19px;font-weight:800;font-style:italic}.plot text.lw{fill:var(--ink2);font-weight:800}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
+.plot text.h{fill:var(--ink2);font-weight:800}.plot text.b{fill:var(--ink2);font-weight:800}.plot .b1{fill:light-dark(rgba(35,64,200,.42),rgba(125,147,255,.5))}.plot .b2{fill:light-dark(rgba(35,64,200,.24),rgba(125,147,255,.3))}.plot .b3{fill:light-dark(rgba(35,64,200,.11),rgba(125,147,255,.15))}.plot text.cap{fill:var(--ink);font-size:15px;font-weight:600}.plot text.axt{fill:var(--ink2);font-size:19px;font-weight:800;font-style:italic}.plot tspan.sv{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-size:1.3em;font-weight:700}.plot text.lw{fill:var(--ink2);font-weight:800}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
 button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
 button.pri{background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -575,22 +575,23 @@ function draw(id){
  (o.bars||[]).forEach(b=>{g+=`<rect class="${b[3]?'sh':'sh2'}" x="${X(b[0])}" width="${X(b[1])-X(b[0])}" y="${Y(b[2])}" height="${Y(0)-Y(b[2])}"/>`;if(b[4])g+=`<text x="${(X(b[0])+X(b[1]))/2}" y="${Y(b[2])-4}" text-anchor="middle" style="font-size:12px;font-weight:700">${b[4]}</text>`});
  if(!o.nocurve)g+=`<path class="cv" d="${curve(m,s)}"/>`;
  const vlp=[];(o.vl||[]).forEach(v=>{if(v.x<lo||v.x>hi)return;g+=`<line class="${v.c||'vl'}" x1="${X(v.x)}" x2="${X(v.x)}" y1="${Y(0)}" y2="${v.top?pt:Y(pdf(v.x,m,s))}"/>`;if(v.lab){const lw=v.lab.length*(v.big?9:7.5),tx=Math.min(W-4-lw/2,Math.max(4+lw/2,X(v.x))),by=(v.top?pt:Y(pdf(v.x,m,s)))-6;let r=0;while(vlp.some(q=>Math.abs(q.x-tx)<(q.w+lw)/2+4&&Math.abs(q.y-(by-r*22))<18))r++;vlp.push({x:tx,w:lw,y:by-r*22});g+=`<text class="${v.tc||'h'}" x="${tx}" y="${by-r*22}" text-anchor="middle"${v.big?' style="font-size:17px"':''}>${v.lab}</text>`}});
- (o.spans||[]).forEach((sp,i)=>{const x1=X(sp.a),x2=X(sp.b),yy=Y(0)-14-(sp.r||0)*26,mid=(x1+x2)/2;g+=`<line x1="${x1+1}" x2="${x2-1}" y1="${yy}" y2="${yy}" stroke="var(--blue)" stroke-width="2"/><path d="M${x1+7} ${yy-4}L${x1+1} ${yy}L${x1+7} ${yy+4}M${x2-7} ${yy-4}L${x2-1} ${yy}L${x2-7} ${yy+4}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;if(sp.t&&(x2-x1>=String(sp.t).length*6.5||i===0))g+=`<text class="b" x="${mid}" y="${yy-6}" text-anchor="middle" style="font-size:12px">${sp.t}</text>`});
+ (o.spans||[]).forEach((sp,i)=>{const x1=X(sp.a),x2=X(sp.b),yy=Y(0)-14-(sp.r||0)*26,mid=(x1+x2)/2;g+=`<line x1="${x1+1}" x2="${x2-1}" y1="${yy}" y2="${yy}" stroke="var(--blue)" stroke-width="2"/><path d="M${x1+7} ${yy-4}L${x1+1} ${yy}L${x1+7} ${yy+4}M${x2-7} ${yy-4}L${x2-1} ${yy}L${x2-7} ${yy+4}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;if(sp.t&&(x2-x1>=String(sp.t).replace(/<[^>]*>/g,'').length*6.5||i===0))g+=`<text class="b" x="${mid}" y="${yy-6}" text-anchor="middle" style="font-size:12px">${sp.t}</text>`});
  (o.brk||[]).forEach(k=>{const x1=X(k.a),x2=X(k.b),yy=Y(k.y);g+=`<line x1="${x1}" x2="${x1}" y1="${yy}" y2="${Y(0)}" stroke="var(--ink2)" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="${x2}" x2="${x2}" y1="${yy}" y2="${Y(0)}" stroke="var(--ink2)" stroke-width="1.3" stroke-dasharray="5 4"/>`;g+=`<path d="M${x1} ${yy+6}V${yy}H${x2}V${yy+6}" fill="none" stroke="var(--blue)" stroke-width="2"/><text class="b" x="${(x1+x2)/2}" y="${yy-5}" text-anchor="middle" style="font-size:13px">${k.t}</text>`});
  (o.labels||[]).forEach(t=>{if(t.min&&W<t.min)return;g+=`<text class="${t.c||'h'}" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="middle" style="font-size:${W<500?12:15}px">${t.t}</text>`});
  axes.forEach((ax,i)=>{
   const y=H-pb+i*RH;if(ax.cap)g+=`<text class="cap" x="${W-pr}" y="${y+41}" text-anchor="start" direction="rtl" unicode-bidi="embed">${ax.cap}</text>`;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
   const map=ax.map||(v=>v),ticks=ax.ticks||[];
   if(ax.mid!==false)for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=90,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:14px;opacity:.8">${fx(v)}</text>`:'')}
-  const placed=[],gap=Math.min(...ticks.slice(1).map((t,j)=>Math.abs(X(t.at)-X(ticks[j].at))),1e9),small=gap<Math.max(0,...ticks.map(t=>String(t.l).length))*7.4+6;
+  const placed=[],gap=Math.min(...ticks.slice(1).map((t,j)=>Math.abs(X(t.at)-X(ticks[j].at))),1e9),small=gap<Math.max(0,...ticks.map(t=>String(t.l).replace(/<[^>]*>/g,'').length))*7.4+6;
   ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+(ax.big?8:5)}"/>`});
-  [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=ax.big?17:16,w=n*8.8+4;if(!fit(w))return;placed.push({x:xp,w});g+=`<text class="${ax.cls||''}" x="${xp}" y="${y+22}" text-anchor="middle" style="font-size:${fs}px;font-weight:700">${t.l}</text>`});
+  [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).replace(/<[^>]*>/g,'').length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=ax.big?17:16,w=n*8.8+4;if(!fit(w))return;placed.push({x:xp,w});g+=`<text class="${ax.cls||''}" x="${xp}" y="${y+22}" text-anchor="middle" style="font-size:${fs}px;font-weight:700">${t.l}</text>`});
 g+=`<text class="axt" x="${W-2}" y="${y+6}" text-anchor="end">${ax.t}</text>`;
  });
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 const ro=new ResizeObserver(()=>{for(const k in plots)draw(k)});
 const obs=id=>ro.observe(document.getElementById(id));
+const SK=k=>k?(k>0?'+':'−')+Math.abs(k)+'\u2009<tspan class="sv">S</tspan>':'x̄';
 const sdTicks=(m,s,k=3,lab=v=>fx(v))=>{const r=[];for(let i=-k;i<=k;i++)r.push({at:m+i*s,l:lab(m+i*s),p:Math.abs(i)});return r};
 const zAxis=(m,s,k=3)=>({t:'z',cls:'z',ticks:Array.from({length:2*k+1},(_,i)=>({at:m+(i-k)*s,l:String(i-k),p:Math.abs(i-k)}))});
 
@@ -613,15 +614,15 @@ function ruleFig(m,s){const P=pdf(m,m,s),u=k=>m+k*s;
  vl:[{x:u(0),c:'ml'}],
  brk:[{a:u(-1),b:u(1),y:P*1.1,t:'68.27%'},{a:u(-2),b:u(2),y:P*1.3,t:'95.45%'},{a:u(-3),b:u(3),y:P*1.5,t:'99.73%'}],
  labels:[L2(u(-.5),P*.45,'34.1%','lw'),L2(u(.5),P*.45,'34.1%','lw'),L2(u(-1.5),P*.12,'13.6%'),L2(u(1.5),P*.12,'13.6%'),L2(u(-2.5),P*.2,'2.1%'),L2(u(2.5),P*.2,'2.1%'),{...L2(u(-3.45),P*.06,'0.1%'),min:500},{...L2(u(3.45),P*.06,'0.1%'),min:500}],
- rowH:50,axes:[{t:'',cap:'↑ ערך ה־x',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cap:'↑ כמה סטיות תקן מהממוצע',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:u(k),l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))}]})}
+ rowH:50,axes:[{t:'',cap:'↑ ערך ה־x',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cap:'↑ כמה סטיות תקן מהממוצע',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:u(k),l:SK(k),p:Math.abs(k)}))}]})}
 const L2=(x,y,t,c)=>({x,y,t,c});
 obs('rule');
 let l1k=0;const l1m=document.getElementById('l1m'),l1s=document.getElementById('l1s');
 function lab1(){const m=+l1m.value,s=+l1s.value;l1mo.value=m;l1so.value=s;
  const pct={1:'68.27%',2:'95.45%',3:'99.73%'};
  plot('l1p',{m,s,lo:0,hi:200,narrow:[Math.max(0,m-3.3*s),Math.min(200,m+3.3*s)],ym:pdf(0,0,8)*1.05,ghost:{m:100,s:15},
- spans:(()=>{const r=[],K=Math.max(1,l1k);for(let k=1;k<=K;k++){r.push({a:m+(k-1)*s,b:m+k*s,t:'S = '+s});r.push({a:m-k*s,b:m-(k-1)*s,t:'S = '+s})}return r})(),shade:l1k?[[m-l1k*s,m+l1k*s]]:[],vl:[-3,-2,-1,0,1,2,3].map(k=>({x:m+k*s,c:k?'ml':'vl2'})),
- rowH:50,axes:[{t:'',cap:'↑ ערך ה־x בכל צעד של סטיית תקן',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cap:'↑ כמה סטיות תקן מהממוצע',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))},{t:'',cap:'↑ ציר x רגיל (סרגל קבוע להשוואה)',ticks:[0,20,40,60,80,100,120,140,160,180,200].map(v=>({at:v,l:v,p:v%40?1:0})),mid:false}]});
+ spans:(()=>{const r=[],K=Math.max(1,l1k);for(let k=1;k<=K;k++){r.push({a:m+(k-1)*s,b:m+k*s,t:'<tspan class="sv">S</tspan> = '+s});r.push({a:m-k*s,b:m-(k-1)*s,t:'<tspan class="sv">S</tspan> = '+s})}return r})(),shade:l1k?[[m-l1k*s,m+l1k*s]]:[],vl:[-3,-2,-1,0,1,2,3].map(k=>({x:m+k*s,c:k?'ml':'vl2'})),
+ rowH:50,axes:[{t:'',cap:'↑ ערך ה־x בכל צעד של סטיית תקן',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cap:'↑ כמה סטיות תקן מהממוצע',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:SK(k),p:Math.abs(k)}))},{t:'',cap:'↑ ציר x רגיל (סרגל קבוע להשוואה)',ticks:[0,20,40,60,80,100,120,140,160,180,200].map(v=>({at:v,l:v,p:v%40?1:0})),mid:false}]});
  ruleFig(m,s);
  l1r.innerHTML=`<span>ממוצע ${F(m)}, סטיית תקן ${F(s)}: כל צעד על הציר הוא ${F(s)} יחידות</span><span>${F(`${m} − ${s} = ${fx(m-s)}`)}</span><span>${F(`${m} + ${s} = ${fx(m+s)}`)}</span>`+(l1k?`<span>בין ${F(fx(m-l1k*s))} ל־${F(fx(m+l1k*s))}: <b>${pct[l1k]}</b> מהערכים</span>`:'<span>בחרו הצללה כדי לראות את כלל האצבע</span>')}
 [l1m,l1s].forEach(e=>e.addEventListener('input',lab1));
@@ -763,7 +764,7 @@ function probBetween(m,s,a,b){const[ta,za]=zStep(a,m,s),[tb,zb]=zStep(b,m,s),A=T
 function xFromLeft(m,s,left,unitTxt){const z=invT(left),x=m+z*s;return{a:x,tol:Math.max(.3,s*.02),show:fx(x),hint:'מצאו בתוך הטבלה את השטח שמשמאל, קראו את z, והציבו ב־x = x̄ + z·S.',steps:[`השטח שמשמאל לערך המבוקש: ${F(left)}`,`בטבלה: ${F(f4(T(z)))} ⇐ ${F('z ≈ '+fz(z))}`,`${F(`x = ${m} + (${fz(z)}) · ${s} = ${fx(x)}`)} ${unitTxt||''}`],sfig:ctxFig(m,s,[[-1e9,x]],[x])}}
 
 /* ---------- figures for comprehension questions ---------- */
-const sdAx=(m,s,lab='x')=>[{t:lab,cls:'z',mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))}];
+const sdAx=(m,s,lab='x')=>[{t:lab,cls:'z',mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:SK(k),p:Math.abs(k)}))}];
 const nF=(m,s,o={})=>({m,s,h:o.h||190,axes:o.axes||sdAx(m,s,o.t),...o});
 const zF=(o={})=>({h:o.h||170,axes:[{...zAxis(0,1),t:'z'}],...o});
 const L=(x,y,t)=>({x,y,t});
@@ -781,7 +782,7 @@ const FIGS={
  c0q10:{fig:nF(140,6.5,{t:'ס״מ',shade:[[136,144]]}),afig:nF(140,6.5,{t:'ס״מ',shade:[[136,144]],labels:[L(140,.025,'שטח = חלק מהילדים'),L(152,.04,'כל השטח = 100%')]})},
  c0q11:{fig:dieF(0),afig:dieF(1)},
  c0q14:{fig:twoF(0),afig:twoF(1)},
- c1a:{afig:{h:170,m:50,s:6,lo:20,hi:80,ym:.075,ghost:{m:50,s:12},labels:[L(50,.072,'S = 6'),L(67,.022,'S = 12 (רחבה)')],axes:[{t:'x',ticks:[20,35,50,65,80].map(v=>({at:v,l:v}))}]}},
+ c1a:{afig:{h:170,m:50,s:6,lo:20,hi:80,ym:.075,ghost:{m:50,s:12},labels:[L(50,.072,'<tspan class="sv">S</tspan> = 6'),L(67,.022,'<tspan class="sv">S</tspan> = 12 (רחבה)')],axes:[{t:'x',ticks:[20,35,50,65,80].map(v=>({at:v,l:v}))}]}},
  c1b:{fig:nF(70,10,{vl:[{x:70,c:'vl2',top:1}]}),afig:nF(70,10,{shade:[[70,1e9]],labels:[L(78,.015,'50%')],vl:[{x:70,c:'vl2',top:1}]})},
  c1c:{fig:{h:170,m:50,s:5,lo:20,hi:80,ym:.085,ghost:{m:50,s:10},axes:[{t:'x',ticks:[20,30,40,50,60,70,80].map(v=>({at:v,l:v}))}]},afig:{h:170,m:50,s:5,lo:20,hi:80,ym:.085,ghost:{m:50,s:10},vl:[{x:50,c:'vl2',top:1,lab:'הממוצע לא זז',tc:'b'}],axes:[{t:'x',ticks:[20,30,40,50,60,70,80].map(v=>({at:v,l:v}))}]}},
  c1d:{fig:nF(12,2,{t:'מ׳',vl:[{x:10,lab:'10'},{x:14,lab:'14'}]}),afig:nF(12,2,{t:'מ׳',shade:[[10,14]],labels:[L(12,.08,'≈ 68%')]})},
