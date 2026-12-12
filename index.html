@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>התפלגות נורמלית: ספר אינטראקטיבי</title>
-<meta name="claude:search" content="ספר לימוד אינטראקטיבי בעברית על ההתפלגות הנורמלית והקשר שלה להתפלגות הנורמלית הסטנדרטית. כולל עיוני, דוגמאות פתורות, מעבדות עם סליידרים ועקומת פעמון חיה, טבלת z, תרגילי הבנה ותרגילים עם בדיקת תשובה, רמזים ופתרון מלא. דומה לחוברת סטטיסטיקה לבגרות.">
+<meta name="claude:search" content="ספר לימוד אינטראקטיבי בעברית שמתחיל בהסבר פשוט מהי התפלגות (גובה ילדים בכיתה, קוביות) וממשיך להתפלגות הנורמלית והקשר שלה להתפלגות הנורמלית הסטנדרטית. כולל עיוני, דוגמאות פתורות, מעבדות עם סליידרים ועקומת פעמון חיה, טבלת z, תרגילי הבנה ותרגילים עם בדיקת תשובה, רמזים ופתרון מלא. דומה לחוברת סטטיסטיקה לבגרות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);
 .plot .vl{stroke:var(--hot);stroke-width:2}
 .plot .ml{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}
 .plot .zt text,.plot text.z{fill:var(--blue);font-weight:700}
-.plot text.h{fill:var(--hot);font-weight:700}
+.plot text.h{fill:var(--hot);font-weight:700}.plot text.b{fill:var(--blue);font-weight:700}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
 button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
 button.pri{background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -106,6 +106,13 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 .tag{display:inline-block;background:var(--hot);color:#fff;border-radius:6px;padding:0 8px;font-weight:700;font-size:14px}
 .note{font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#toc{padding:36px 0 28px;background:var(--pale)}
+.tocg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.tc{background:var(--bg);border-radius:12px;padding:12px 16px;border:1px solid var(--line)}
+.tch{display:block;font-family:Rubik,sans-serif;font-weight:600;font-size:19px;color:var(--ink);text-decoration:none;line-height:1.25;min-height:44px}
+.tch span{display:block;font-size:14px;color:var(--blue);font-family:Assistant,sans-serif;font-weight:700}
+.tc ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
+.tc li{margin:3px 0}.tc a{color:var(--ink)}#toc a{text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -122,6 +129,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
  </div>
 </header>
 <nav aria-label="פרקים"><div class="w">
+ <a href="#toc">תוכן עניינים</a>
+ <a href="#ch0"><b>0</b> מהי התפלגות?</a>
  <a href="#ch1"><b>1</b> מהי התפלגות נורמלית</a>
  <a href="#ch2"><b>2</b> ההתפלגות הסטנדרטית והטבלה</a>
  <a href="#ch3"><b>3</b> שטח מימין ושטח בין</a>
@@ -132,11 +141,117 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 </div></nav>
 
 <main>
+<section id="toc"><div class="w">
+ <h2>תוכן עניינים</h2>
+ <p class="lead">כל פרק בנוי מעיוני, מעבדה שאפשר לשחק בה, תרגילי הבנה ותרגילים. אפשר לקפוץ ישר לכל סעיף.</p>
+ <div id="tocList" class="tocg"></div>
+ <p><a href="#table">טבלת ההתפלגות הנורמלית הסטנדרטית</a></p>
+</div></section>
+<!-- ============ CH0 ============ -->
+<section class="ch" id="ch0"><div class="w">
+ <div class="kicker">פרק 0 · מתחילים מהתחלה</div>
+ <h2>מהי בכלל התפלגות?</h2>
+ <p class="lead">לפני שמדברים על "התפלגות נורמלית", צריך להבין מה זו <b>התפלגות</b>. המילה באה מהמילה <b>פיזור</b>: התפלגות מספרת לנו <b>איך המספרים מתפזרים</b>. איפה יש הרבה, איפה יש מעט, ואיפה אין בכלל.</p>
+
+ <div class="theory">
+  <h4>דוגמה 1: הגובה של הילדים בכיתה</h4>
+  <p>בכיתה ד׳ יש 20 ילדים. מדדנו את הגובה של כל אחד מהם בסנטימטרים. כשהם עומדים סתם ככה, קשה להבין משהו. אבל אם <b>מסדרים</b> אותם, מתחילים לראות דברים מעניינים.</p>
+  <p>לחצו על הכפתורים לפי הסדר, וצפו מה קורה:</p>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 0: 20 ילדים, ציר אחד</div>
+  <div class="seg" role="group" aria-label="סידור הילדים" id="k0">
+   <button data-k="mix" aria-pressed="true">1. ערבוב</button>
+   <button data-k="sort" aria-pressed="false">2. סדרו לפי גובה</button>
+   <button data-k="axis" aria-pressed="false">3. שימו על ציר הגובה</button>
+   <button data-k="bars" aria-pressed="false">4. הפכו לעמודות</button>
+  </div>
+  <svg id="kids" viewBox="0 0 600 250" style="width:100%;display:block;direction:ltr" role="img" aria-label="ילדים לפי גובה"></svg>
+  <div class="read" id="k0r"></div>
+ </div>
+ <div class="theory" style="background:var(--pale)">
+  <h4>מה ראינו?</h4>
+  <ul>
+   <li>בשלב 3 כל ילד הפך לנקודה. שמנו אותו מעל <b>ציר הגובה</b> (ציר ה־x), בתוך "תא" ברוחב 5 ס״מ. ילדים באותו תא עומדים אחד על השני, כמו קוביות לגו.</li>
+   <li>רואים מייד: <b>רוב הילדים באמצע</b>, בסביבות 140 ס״מ. מעט מאוד ילדים נמוכים מאוד, ומעט מאוד גבוהים מאוד.</li>
+   <li>בשלב 4 הנקודות הפכו לעמודות. ציור כזה נקרא <b>היסטוגרמה</b>. העמודה הכי גבוהה מראה איפה יש הכי הרבה ילדים.</li>
+  </ul>
+  <div class="rule">ההתפלגות היא <b>התמונה הזו</b>: איפה על הציר נמצאים הערכים, וכמה יש בכל מקום.</div>
+ </div>
+
+ <div class="exh"><h3>שאלות על הכיתה</h3><span class="prog" data-set="c0a"></span></div>
+ <div id="c0a"></div>
+
+ <div class="theory">
+  <h4>דוגמה 2: מה קורה כשיש הרבה יותר ילדים?</h4>
+  <p>20 ילדים זה מעט, והעמודות קצת "קופצות". מה יקרה אם נמדוד את כל הילדים בכיתות ד׳ בעיר? ובכל הארץ? בואו ננסה. הפעם התאים צרים יותר (2 ס״מ), כי יש מספיק ילדים למלא אותם.</p>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 0ב: עוד ועוד ילדים</div>
+  <div class="seg" role="group" aria-label="מספר ילדים" id="k1n">
+   <button data-n="20" aria-pressed="true">20 ילדים</button>
+   <button data-n="100" aria-pressed="false">100</button>
+   <button data-n="1000" aria-pressed="false">1,000</button>
+   <button data-n="10000" aria-pressed="false">10,000</button>
+  </div>
+  <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600"><input type="checkbox" id="k1c" style="width:22px;height:22px"> הראו את הקו החלק (עקומת הפעמון)</label>
+  <svg class="plot" id="k1p" height="240"></svg>
+  <div class="ctl">
+   <label>מ־<output id="k1ao">136</output> ס״מ<input type="range" id="k1a" min="116" max="164" step="2" value="136"></label>
+   <label>עד <output id="k1bo">144</output> ס״מ<input type="range" id="k1b" min="116" max="164" step="2" value="144"></label>
+  </div>
+  <div class="read" id="k1r"></div>
+ </div>
+ <div class="theory" style="background:var(--pale)">
+  <h4>מה ראינו?</h4>
+  <ul>
+   <li>ככל שיש יותר ילדים, העמודות מסתדרות לצורה חלקה ויפה: גבוהה באמצע ויורדת לאט לשני הצדדים, כמו <b>פעמון</b>.</li>
+   <li>את הצורה הזו אפשר לצייר בקו אחד חלק. הקו הזה הוא <b>עקומת ההתפלגות הנורמלית</b>.</li>
+   <li>כשצובעים חלק מהעמודות, החלק הצבוע מראה <b>איזה חלק מהילדים</b> נמצא בטווח הזה. אצל העקומה זה <b>השטח שמתחתיה</b>. זה הרעיון הכי חשוב בכל הספר: <b>שטח = חלק מהקבוצה</b>.</li>
+  </ul>
+ </div>
+
+ <div class="exh"><h3>שאלות על הרבה ילדים</h3><span class="prog" data-set="c0b"></span></div>
+ <div id="c0b"></div>
+
+ <div class="theory">
+  <h4>דוגמה 3: לא כל התפלגות היא פעמון</h4>
+  <p>כדי להבין מה מיוחד בפעמון, נסתכל על משהו אחר: <b>הטלת קובייה</b>. בכל הטלה יוצא מספר מ־1 עד 6. נטיל הרבה פעמים ונספור כמה פעמים יצא כל מספר. אחר כך נטיל <b>שתי קוביות</b> ונחבר את המספרים.</p>
+ </div>
+
+ <div class="lab">
+  <div class="lt">מעבדה 0ג: קוביות</div>
+  <div class="seg" role="group" aria-label="סוג ניסוי" id="k2m">
+   <button data-m="1" aria-pressed="true">קובייה אחת</button>
+   <button data-m="2" aria-pressed="false">סכום של שתי קוביות</button>
+  </div>
+  <div class="seg">
+   <button class="pri" data-r="1">הטילו פעם אחת</button><button data-r="10">10 הטלות</button><button data-r="100">100 הטלות</button><button data-r="1000">1,000 הטלות</button><button data-r="0">התחילו מחדש</button>
+  </div>
+  <svg class="plot" id="k2p" height="220"></svg>
+  <div class="read" id="k2r"></div>
+ </div>
+ <div class="theory" style="background:var(--pale)">
+  <h4>מה ראינו?</h4>
+  <ul>
+   <li><b>קובייה אחת:</b> אחרי הרבה הטלות כל העמודות כמעט באותו גובה. לכל מספר יש אותו סיכוי. זו התפלגות "שטוחה", בלי פעמון.</li>
+   <li><b>שתי קוביות:</b> 7 יוצא הכי הרבה, ו־2 ו־12 כמעט לא יוצאים. למה? כי יש 6 דרכים לקבל 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), ורק דרך אחת לקבל 2 (1+1). הצורה כבר מתחילה להיות גבוהה באמצע.</li>
+   <li>גם הגובה של ילד נקבע מהרבה דברים קטנים שמתחברים (גנים, אוכל, שינה...). כשהרבה דברים קטנים מתחברים, כמעט תמיד מקבלים <b>פעמון</b>. לכן ההתפלגות הנורמלית מופיעה בכל מקום.</li>
+  </ul>
+ </div>
+
+ <div class="exh"><h3>שאלות על הקוביות</h3><span class="prog" data-set="c0c"></span></div>
+ <div id="c0c"></div>
+
+ <div class="rule" style="margin-top:28px"><b>לסיכום הפרק:</b> התפלגות היא התמונה של איך הערכים מתפזרים על הציר. לפעמים היא שטוחה, לפעמים משולש, ובהרבה מאוד מקרים בטבע היא פעמון. לפעמון הזה קוראים <b>התפלגות נורמלית</b>, ועליו כל שאר הספר. <a href="#ch1">לפרק 1 ←</a></div>
+</div></section>
 <!-- ============ CH1 ============ -->
 <section class="ch" id="ch1"><div class="w">
  <div class="kicker">פרק 1</div>
  <h2>מהי התפלגות נורמלית?</h2>
- <p class="lead">גובה של אנשים, משקל של תפוחים, ציונים במבחן גדול: ברוב התופעות האלה רוב הערכים מתרכזים סביב הממוצע, ככל שמתרחקים ממנו יש פחות ערכים, והתמונה נראית אותו דבר משני הצדדים. לצורה הזו קוראים <b>עקומת פעמון</b>, ולהתפלגות קוראים <b>התפלגות נורמלית</b>.</p>
+ <p class="lead">בפרק 0 ראינו שכשמודדים הרבה ילדים, מקבלים פעמון. עכשיו נכיר את הפעמון הזה לעומק. גובה של אנשים, משקל של תפוחים, ציונים במבחן גדול: ברוב התופעות האלה רוב הערכים מתרכזים סביב הממוצע, ככל שמתרחקים ממנו יש פחות ערכים, והתמונה נראית אותו דבר משני הצדדים. לצורה הזו קוראים <b>עקומת פעמון</b>, ולהתפלגות קוראים <b>התפלגות נורמלית</b>.</p>
 
  <div class="theory">
   <h4>תכונות עקומת ההתפלגות הנורמלית</h4>
@@ -305,6 +420,46 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <div class="read" id="l5r"></div>
  </div>
 
+ <div class="theory" id="why-std">
+  <h4>למה בכלל צריך את ההתפלגות הסטנדרטית? (הסבר פשוט)</h4>
+  <p>תחשבו על <b>מתרגם</b>. בעולם יש המון שפות, ואי אפשר לכתוב מילון לכל זוג שפות. אז מתרגמים הכול לשפה אחת משותפת. ההתפלגות הסטנדרטית היא ה"שפה המשותפת" של כל ההתפלגויות הנורמליות.</p>
+  <ol>
+   <li><b>טבלה אחת לכולם.</b> יש אינסוף התפלגויות נורמליות: גבהים, משקלים, ציונים, כל אחת עם ממוצע וסטיית תקן משלה. אי אפשר להדפיס טבלה לכל אחת. אבל אם מתרגמים כל ערך ל־<span class="f">z</span>, מספיקה <b>טבלה אחת</b>.</li>
+   <li><b>z הוא סרגל שמודד ב"צעדים".</b> <span class="f">z</span> לא מודד בסנטימטרים או בנקודות, אלא ב<b>סטיות תקן</b>. <span class="f">z = 2</span> פירושו "שני צעדים מעל הממוצע", לא משנה אם מדובר בגובה של ג׳ירפה או בציון במבחן.</li>
+   <li><b>אפשר להשוות דברים שונים.</b> 85 במתמטיקה ו־80 באנגלית, איזה טוב יותר? אי אפשר לדעת לפי המספרים, כי כל מבחן "קשה" אחרת. אחרי תרגום ל־<span class="f">z</span> שניהם על אותו סרגל, ואפשר להשוות.</li>
+   <li><b>זה מותר כי הצורה לא משתנה.</b> כל העקומות הנורמליות הן <b>אותו פעמון</b>, רק מוזז ומכווץ או מתוח. כמו תמונה שמגדילים בטלפון: הכול נהיה גדול יותר, אבל החלקים נשארים באותו יחס. לכן האחוז שמשמאל ל־<span class="f">x</span> שווה לאחוז שמשמאל ל־<span class="f">z</span>.</li>
+  </ol>
+ </div>
+
+ <div class="lab" id="lab-compare">
+  <div class="lt">מעבדה 4ג: מי הצליח יותר? השוואה בעזרת z</div>
+  <p>טל ניגשה לשני מבחנים. בכל מבחן ממוצע אחר וסטיית תקן אחרת. שנו את המספרים וגלו באיזה מבחן היא הצליחה יותר <b>ביחס לשאר הכיתה</b>.</p>
+  <div class="two">
+   <div class="ctl" style="grid-template-columns:1fr">
+    <b style="color:var(--blue)">מבחן במתמטיקה</b>
+    <label>ממוצע = <output id="cAmo">75</output><input type="range" id="cAm" min="40" max="95" value="75"></label>
+    <label>סטיית תקן = <output id="cAso">5</output><input type="range" id="cAs" min="2" max="20" value="5"></label>
+    <label>הציון של טל = <output id="cAxo">85</output><input type="range" id="cAx" min="0" max="100" value="85"></label>
+   </div>
+   <div class="ctl" style="grid-template-columns:1fr">
+    <b style="color:var(--hot)">מבחן באנגלית</b>
+    <label>ממוצע = <output id="cBmo">70</output><input type="range" id="cBm" min="40" max="95" value="70"></label>
+    <label>סטיית תקן = <output id="cBso">4</output><input type="range" id="cBs" min="2" max="20" value="4"></label>
+    <label>הציון של טל = <output id="cBxo">80</output><input type="range" id="cBx" min="0" max="100" value="80"></label>
+   </div>
+  </div>
+  <div class="two">
+   <svg class="plot" id="cAp" height="170"></svg>
+   <svg class="plot" id="cBp" height="170"></svg>
+  </div>
+  <p style="margin-top:14px"><b>אותם שני ציונים, מתורגמים לסרגל המשותף (z):</b></p>
+  <svg class="plot" id="cZp" height="200"></svg>
+  <div class="read" id="cR"></div>
+ </div>
+
+ <div class="exh"><h3>שאלות הבנה: למה מתקננים?</h3><span class="prog" data-set="c4w"></span></div>
+ <div id="c4w"></div>
+
  <div class="exh"><h3>תרגילי הבנה</h3><span class="prog" data-set="c4"></span></div>
  <div id="c4"></div>
  <div class="exh"><h3>תרגילים</h3><span class="prog" data-set="e4"></span></div>
@@ -363,6 +518,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
  <div class="kicker">פרק 6</div>
  <h2>תרגול מסכם</h2>
  <p class="lead">שאלות מכל הפרקים, ברמת הבגרות. בכל שאלה עם כמה סעיפים, כל סעיף נבדק בנפרד.</p>
+ <div class="exh"><h3>תרגילי הבנה</h3><span class="prog" data-set="c6"></span></div>
+ <div id="c6"></div>
  <div class="exh"><h3>תרגילים</h3><span class="prog" data-set="e6"></span></div>
  <div id="e6"></div>
  <div class="gen"><b>מכונת שאלות:</b> שאלה מעורבת מכל הנושאים. <button class="pri" data-gen="g6">שאלה חדשה</button><div id="g6"></div></div>
@@ -400,7 +557,7 @@ function draw(id){
  const svg=document.getElementById(id),o=plots[id];if(!svg||!o)return;
  const W=svg.clientWidth||600,H=+svg.getAttribute('height')||220;
  const m=o.m??0,s=o.s??1,lo=o.lo??m-3.8*s,hi=o.hi??m+3.8*s;
- const axes=o.axes||[{t:'x'}];const pb=axes.length*30+8,pt=14,pl=14,pr=14;
+ const axes=o.axes||[{t:'x'}];const pb=axes.length*30+8,pt=14,pl=axes.some(a=>a.t)?50:14,pr=14;
  const ym=o.ym??pdf(m,m,s)*1.08;
  const X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),Y=v=>H-pb-v/ym*(H-pb-pt);
  const curve=(mm,ss,a=lo,b=hi,n=160)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(pdf(x,mm,ss)).toFixed(1)}return d};
@@ -409,13 +566,13 @@ function draw(id){
  (o.shade||[]).forEach(r=>g+=area(r[0],r[1],r[2]));
  if(o.ghost)g+=`<path class="gh" d="${curve(o.ghost.m,o.ghost.s)}"/>`;
  g+=`<path class="cv" d="${curve(m,s)}"/>`;
- (o.vl||[]).forEach(v=>{if(v.x<lo||v.x>hi)return;g+=`<line class="${v.c||'vl'}" x1="${X(v.x)}" x2="${X(v.x)}" y1="${Y(0)}" y2="${v.top?pt:Y(pdf(v.x,m,s))}"/>`;if(v.lab)g+=`<text class="h" x="${X(v.x)}" y="${(v.top?pt:Y(pdf(v.x,m,s)))-6}" text-anchor="middle">${v.lab}</text>`});
+ (o.vl||[]).forEach(v=>{if(v.x<lo||v.x>hi)return;g+=`<line class="${v.c||'vl'}" x1="${X(v.x)}" x2="${X(v.x)}" y1="${Y(0)}" y2="${v.top?pt:Y(pdf(v.x,m,s))}"/>`;if(v.lab)g+=`<text class="${v.tc||'h'}" x="${X(v.x)}" y="${(v.top?pt:Y(pdf(v.x,m,s)))-6}" text-anchor="middle">${v.lab}</text>`});
  (o.labels||[]).forEach(t=>g+=`<text class="h" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="middle" style="font-size:15px">${t.t}</text>`);
  axes.forEach((ax,i)=>{
   const y=H-pb+i*30;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
   const map=ax.map||(v=>v),ticks=ax.ticks||[];
   ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+5}"/><text class="${ax.cls||''}" x="${xp}" y="${y+19}" text-anchor="middle">${t.l}</text>`});
-  g+=`<text class="${ax.cls||''}" x="${pl}" y="${y-5}" text-anchor="start" style="font-weight:700">${ax.t}</text>`;
+  g+=`<text class="${ax.cls||''}" x="2" y="${y+19}" text-anchor="start" style="font-weight:700">${ax.t}</text>`;
  });
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
@@ -433,7 +590,7 @@ const hx=document.getElementById('hx');
 function hero(){const x=+hx.value,m=72,s=10,z=(x-m)/s;
  plot('heroP',{m,s,lo:m-3.6*s,hi:m+3.6*s,shade:[[-1e9,x]],vl:[{x,lab:`x = ${x}`}],
  labels:[{x:m-1.6*s,y:.012,t:(T(z)*100).toFixed(1)+'%'}],
- axes:[{t:'ציון x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:`z = ${fz(z)}`}]})}
+ axes:[{t:'ציון',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]})}
 hx.addEventListener('input',hero);obs('heroP');hero();
 
 /* ---------- lab 1 ---------- */
@@ -705,6 +862,148 @@ render('e6',[
   {sq:'ב. מהו אורך החיים (בשעות) אם 0.933 מהסוללות פועלות יותר ממנו?',...xFromLeft(220,37,r4(1-.933),'שעות')}]},
  {id:'e6f',q:'<span class="tag">אתגר</span> אורך חיים של נורה מתפלג נורמלית עם ממוצע 600 שעות וסטיית תקן 80 שעות. יצאתי לחופשה של 28 ימים ושכחתי נורה חדשה דולקת. מה הסיכוי שהנורה עדיין דולקת כשאחזור?',...(()=>{const e=probAbove(600,80,672);e.hint='28 ימים זה כמה שעות? אחר כך: הנורה עדיין דולקת אם אורך החיים שלה גדול מזה.';e.steps=[F('28 · 24 = 672')+' שעות',...e.steps];return e})()}
 ]);
+
+/* ---------- chapter 0: what is a distribution ---------- */
+{
+const NS='http://www.w3.org/2000/svg';
+const H0=[138,151,128,142,145,135,140,148,133,143,139,153,141,137,146,140,149,142,144,138];
+const N0=['נועה','איתי','מאיה','יונתן','טל','אורי','שירה','עומר','ליה','דניאל','יעל','אריאל','תמר','נדב','רוני','אלון','הילה','גיא','מיכל','בן'];
+const cols=['#2340c8','#ff5a36','#0b7a44','#b4388a','#c78a00'];
+const svg=document.getElementById('kids');
+const bx=h=>Math.floor(h/5)*5, X0=125,X1=160, AX=v=>40+(v-X0)/(X1-X0)*520, BASE=215;
+let g='';
+for(let c=X0;c<X1;c+=5){const n=H0.filter(h=>bx(h)===c).length;g+=`<rect class="kb" x="${AX(c)+3}" width="${AX(c+5)-AX(c)-6}" y="${BASE-n*22}" height="${n*22}" rx="4" fill="var(--hotf)" opacity="0"/>`}
+g+=`<g class="kax" opacity="0"><line x1="30" x2="575" y1="${BASE}" y2="${BASE}" stroke="currentColor" stroke-width="1.5"/>`;
+for(let c=X0;c<=X1;c+=5)g+=`<line x1="${AX(c)}" x2="${AX(c)}" y1="${BASE}" y2="${BASE+6}" stroke="currentColor"/><text x="${AX(c)}" y="${BASE+21}" text-anchor="middle" font-size="13" fill="currentColor">${c}</text>`;
+g+=`<text x="575" y="20" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">ציר הגובה (ס״מ)</text></g>`;
+H0.forEach((h,i)=>{const px=(h-100)*2.6,c=cols[i%5];
+ g+=`<g class="kid" id="kid${i}"><title>${N0[i]}: ${h} ס״מ</title><g class="fig"><circle cx="0" cy="${-px+8}" r="8" fill="${c}"/><rect x="-7" y="${-px+18}" width="14" height="${px*.45}" rx="5" fill="${c}"/><rect x="-6" y="${-px+18+px*.45}" width="5" height="${px*.55-18}" fill="${c}"/><rect x="1" y="${-px+18+px*.45}" width="5" height="${px*.55-18}" fill="${c}"/><text y="14" text-anchor="middle" font-size="12" fill="currentColor">${h}</text></g><circle class="dot" r="9" cy="-11" fill="${c}" opacity="0"/></g>`});
+svg.innerHTML=g;svg.style.color='var(--ink)';
+const order=H0.map((_,i)=>i);const sorted=[...order].sort((a,b)=>H0[a]-H0[b]);
+const css=document.createElement('style');css.textContent='#kids .kid,#kids .fig,#kids .dot,#kids .kb,#kids .kax{transition:transform .9s ease,opacity .6s}@media(prefers-reduced-motion:reduce){#kids *{transition:none!important}}';document.head.append(css);
+function setMode(m){
+ const stack={};
+ H0.forEach((h,i)=>{const el=document.getElementById('kid'+i);let x,y=BASE-14;
+  if(m==='mix'){x=30+order.indexOf(i)*28;y=BASE+10}
+  else if(m==='sort'){x=30+sorted.indexOf(i)*28;y=BASE+10}
+  else{const c=bx(h);stack[c]=(stack[c]||0)+1;x=AX(c+2.5);y=BASE-(stack[c]-1)*22}
+  el.style.transform=`translate(${x}px,${y}px)`;
+  el.querySelector('.fig').style.opacity=(m==='mix'||m==='sort')?1:0;
+  el.querySelector('.dot').style.opacity=m==='axis'?1:m==='bars'?.55:0});
+ svg.querySelector('.kax').setAttribute('opacity',m==='axis'||m==='bars'?1:0);
+ svg.querySelectorAll('.kb').forEach(b=>b.setAttribute('opacity',m==='bars'?1:0));
+ const t={mix:'20 ילדים, כל אחד בגובה אחר. קשה לראות משהו. גבהים בסנטימטרים מתחת לכל ילד.',sort:'עכשיו מהנמוך לגבוה. הנמוכה ביותר 128 ס״מ, הגבוה ביותר 153 ס״מ. רוב הילדים בגבהים דומים, באמצע.',axis:'כל ילד הוא נקודה מעל הגובה שלו. בתא 140 עד 145 יש הכי הרבה ילדים: 7!',bars:'אותה תמונה כעמודות: היסטוגרמה. גבוה באמצע, נמוך בצדדים.'}[m];
+ document.getElementById('k0r').innerHTML=`<span>${t}</span>`}
+document.querySelectorAll('#k0 button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#k0 button').forEach(x=>x.setAttribute('aria-pressed',x===b));setMode(b.dataset.k)}));
+setMode('mix');
+
+/* crowd */
+let s=12345;const rng=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const M=140,SD=6.5,pool=[];for(let i=0;i<10000;i++){const u=rng()||1e-9,v=rng();pool.push(Math.round(M+SD*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)))}
+let N=20,showC=false;const k1a=document.getElementById('k1a'),k1b=document.getElementById('k1b');
+const BW=2,LO=116,HI=164;
+function crowd(){let a=+k1a.value,b=+k1b.value;if(a>b)[a,b]=[b,a];k1ao.value=+k1a.value;k1bo.value=+k1b.value;
+ const data=pool.slice(0,N),bins={};data.forEach(h=>{const c=Math.floor((h-LO)/BW);bins[c]=(bins[c]||0)+1});
+ const el=document.getElementById('k1p'),W=el.clientWidth||600,Hh=240,pb=36,pt=12,pl=12,pr=12;
+ const X=v=>pl+(v-LO)/(HI-LO)*(W-pl-pr);let dmax=pdf(M,M,SD);
+ Object.values(bins).forEach(c=>dmax=Math.max(dmax,c/N/BW));const Y=d=>Hh-pb-d/(dmax*1.08)*(Hh-pb-pt);
+ let o='',inside=0;
+ for(const k in bins){const x0=LO+k*BW,d=bins[k]/N/BW,on=x0>=a&&x0+BW<=b;if(on)inside+=bins[k];
+  o+=`<rect x="${X(x0)+.5}" width="${Math.max(1,X(x0+BW)-X(x0)-1)}" y="${Y(d)}" height="${Y(0)-Y(d)}" fill="${on?'var(--hot)':'light-dark(#b9c3f0,#3a4680)'}"/>`;
+  if(N<=100&&bins[k]>0)o+=`<text x="${(X(x0)+X(x0+BW))/2}" y="${Y(d)-4}" text-anchor="middle" font-size="11">${bins[k]}</text>`}
+ if(showC){let d='';for(let i=0;i<=160;i++){const x=LO+(HI-LO)*i/160;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(pdf(x,M,SD)).toFixed(1)}o+=`<path class="cv" d="${d}"/>`}
+ o+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+ for(let t=LO;t<=HI;t+=8)o+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${Y(0)}" y2="${Y(0)+5}"/><text x="${X(t)}" y="${Y(0)+19}" text-anchor="middle">${t}</text>`;
+ o+=`<text x="${pl}" y="${Y(0)-6}" style="font-weight:700">גובה (ס״מ)</text>`;
+ el.setAttribute('viewBox',`0 0 ${W} ${Hh}`);el.innerHTML=o;
+ const area=T((b-M)/SD)-T((a-M)/SD);
+ document.getElementById('k1r').innerHTML=`<span>בין ${a} ל־${b} ס״מ: <b>${fmtN(inside)}</b> ילדים מתוך ${fmtN(N)}, כלומר <b>${(inside/N*100).toFixed(1)}%</b></span>`+(showC?`<span>השטח מתחת לעקומה באותו טווח: ${(area*100).toFixed(1)}%</span>`:'')}
+document.querySelectorAll('#k1n button').forEach(b=>b.addEventListener('click',()=>{N=+b.dataset.n;document.querySelectorAll('#k1n button').forEach(x=>x.setAttribute('aria-pressed',x===b));crowd()}));
+document.getElementById('k1c').addEventListener('change',e=>{showC=e.target.checked;crowd()});
+[k1a,k1b].forEach(e=>e.addEventListener('input',crowd));
+new ResizeObserver(crowd).observe(document.getElementById('k1p'));crowd();
+
+/* dice */
+let dm=1,cnt={},rolls=0;
+function dice(){const el=document.getElementById('k2p'),W=el.clientWidth||600,Hh=220,pb=30,pt=22;
+ const ks=dm===1?[1,2,3,4,5,6]:[2,3,4,5,6,7,8,9,10,11,12];const mx=Math.max(1,...ks.map(k=>cnt[k]||0));
+ const bw=(W-24)/ks.length;let o='';
+ ks.forEach((k,i)=>{const c=cnt[k]||0,h=c/mx*(Hh-pb-pt),x=12+i*bw;
+  o+=`<rect x="${x+bw*.12}" width="${bw*.76}" y="${Hh-pb-h}" height="${h}" rx="3" fill="${dm===2&&k===7?'var(--hot)':'var(--blue)'}"/><text x="${x+bw/2}" y="${Hh-pb+18}" text-anchor="middle" style="font-weight:700">${k}</text>`;
+  if(rolls)o+=`<text x="${x+bw/2}" y="${Hh-pb-h-5}" text-anchor="middle" font-size="12">${c}</text>`});
+ o+=`<line class="ax" x1="8" x2="${W-8}" y1="${Hh-pb}" y2="${Hh-pb}"/>`;
+ el.setAttribute('viewBox',`0 0 ${W} ${Hh}`);el.innerHTML=o;
+ document.getElementById('k2r').innerHTML=`<span>מספר הטלות: <b>${fmtN(rolls)}</b></span><span>${rolls?(dm===1?'הכי הרבה יצא: '+ks.reduce((a,k)=>(cnt[k]||0)>(cnt[a]||0)?k:a):'הסכום הכי שכיח עד עכשיו: '+ks.reduce((a,k)=>(cnt[k]||0)>(cnt[a]||0)?k:a)):'לחצו "הטילו" כדי להתחיל'}</span>`}
+const d6=()=>1+Math.floor(Math.random()*6);
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{const r=+b.dataset.r;if(!r){cnt={};rolls=0}else for(let i=0;i<r;i++){const v=dm===1?d6():d6()+d6();cnt[v]=(cnt[v]||0)+1;rolls++}dice()}));
+document.querySelectorAll('#k2m button').forEach(b=>b.addEventListener('click',()=>{dm=+b.dataset.m;cnt={};rolls=0;document.querySelectorAll('#k2m button').forEach(x=>x.setAttribute('aria-pressed',x===b));dice()}));
+new ResizeObserver(dice).observe(document.getElementById('k2p'));dice();
+}
+
+/* chapter 0 questions */
+const num=(a,hint,steps,tol=.01)=>({a,tol,hint,steps});
+render('c0a',[
+ {id:'c0q1',q:'כמה ילדים בכיתה גובהם 140 ס״מ או יותר, אבל פחות מ־145 ס״מ?',...num(7,'הסתכלו על הנקודות בשלב 3, בתא שבין 140 ל־145. ספרו כמה נקודות עומדות שם אחת על השנייה.',['בתא 140 עד 145 עומדות 7 נקודות.','הגבהים שלהם: 140, 140, 141, 142, 142, 143, 144. סך הכול <b>7</b> ילדים.'])},
+ {id:'c0q2',q:'כמה ילדים נמוכים מ־135 ס״מ?',...num(2,'בשלב 2 הילדים מסודרים מהנמוך לגבוה. כמה ילדים מצד שמאל נמוכים מ־135?',['הילדים הנמוכים מ־135: 128 ו־133.','סך הכול <b>2</b> ילדים.'])},
+ {id:'c0q3',q:'באיזה תא נמצאים הכי הרבה ילדים?',opts:['135 עד 140','140 עד 145','145 עד 150','150 עד 155'],ans:1,why:'בתא 140 עד 145 יש 7 ילדים, יותר מכל תא אחר. זו העמודה הכי גבוהה בהיסטוגרמה.'},
+ {id:'c0q4',q:'איזה חלק מהכיתה גובהם 145 ס״מ ומעלה? כתבו באחוזים.',a:.3,tol:.001,unit:'p',show:'30%',hint:'ספרו את הילדים בשני התאים הימניים, וחלקו ב־20 (מספר הילדים בכיתה).',steps:['בתא 145 עד 150 יש 4 ילדים, ובתא 150 עד 155 יש 2.',`${F('4 + 2 = 6')} ילדים מתוך 20.`,`${F('6 / 20 = 0.3')}, כלומר <b>30%</b> מהכיתה.`]},
+ {id:'c0q5',q:'מה ההפרש בין הילד הכי גבוה לילדה הכי נמוכה בכיתה (בס״מ)?',...num(25,'בשלב 2 הנמוכה ביותר בצד אחד והגבוה ביותר בצד השני.',['הכי גבוה: 153 ס״מ. הכי נמוכה: 128 ס״מ.',`${F('153 − 128 = 25')} ס״מ. למרחק הזה קוראים <b>טווח</b>.`])},
+ {id:'c0q6',q:'מוסיפים לכיתה ילד חדש. איפה הכי סביר שהגובה שלו יהיה?',opts:['בסביבות 128 ס״מ','בסביבות 142 ס״מ','בסביבות 155 ס״מ','בכל מקום באותו סיכוי'],ans:1,why:'רוב הילדים נמצאים באמצע, ליד 140 עד 145. לכן ילד חדש כנראה יהיה גם הוא באזור הזה. הקצוות נדירים.'}
+]);
+render('c0b',[
+ {id:'c0q7',q:'לחצו על 10,000 ילדים. איזו צורה מקבלות העמודות?',opts:['קו ישר ושטוח','פעמון: גבוה באמצע ונמוך בצדדים','עולה כל הזמן מימין לשמאל','שתי גבעות נפרדות'],ans:1,why:'כשיש הרבה ילדים, העמודות מסתדרות לצורת פעמון. זו ההתפלגות הנורמלית.'},
+ {id:'c0q8',q:'במעבדה, עם 10,000 ילדים: בחרו "מ־136 עד 144". בערך איזה אחוז מהילדים נמצאים שם?',opts:['בערך 10%','בערך 25%','בערך 45%','בערך 90%'],ans:2,why:'החלק הצבוע הוא קצת פחות מחצי מכל העמודות: בערך 45%. ובאמת זה גם השטח מתחת לעקומה באותו טווח.'},
+ {id:'c0q9',q:'בכמה ילדים מתוך 10,000 מדובר, אם 45% מהם בטווח מסוים?',...num(4500,'45% פירושו 45 מכל 100.',[`${F('10000 · 0.45 = 4500')} ילדים.`])},
+ {id:'c0q10',q:'מה מייצג השטח מתחת לעקומה בין שני גבהים?',opts:['את הגובה של הילדים','את החלק (האחוז) של הילדים שבין שני הגבהים','את מספר הכיתות בעיר'],ans:1,why:'זה הרעיון החשוב ביותר: שטח מתחת לעקומה = חלק מהקבוצה. כל השטח ביחד = כל הילדים = 100%.'}
+]);
+render('c0c',[
+ {id:'c0q11',q:'מטילים קובייה אחת 600 פעמים. בערך כמה פעמים ייצא 6?',opts:['בערך 6','בערך 100','בערך 300','בערך 600'],ans:1,why:'לכל אחד מששת המספרים אותו סיכוי. 600 חלקי 6 זה 100. בדקו במעבדה: העמודות יוצאות כמעט שוות.'},
+ {id:'c0q12',q:'בסכום של שתי קוביות, איזה סכום יוצא הכי הרבה?',...num(7,'נסו 1,000 הטלות במצב "סכום של שתי קוביות" ובדקו איזו עמודה הכי גבוהה.',['העמודה הכי גבוהה היא של <b>7</b>.','יש 6 דרכים לקבל 7: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1. לאף סכום אחר אין כל כך הרבה דרכים.'])},
+ {id:'c0q13',q:'בכמה דרכים אפשר לקבל סכום 4 בשתי קוביות?',...num(3,'כתבו את כל הזוגות: מה יוצא בקובייה הראשונה ומה בשנייה.',['1+3, 2+2, 3+1.','סך הכול <b>3</b> דרכים. לכן 4 יוצא פחות מ־7.'])},
+ {id:'c0q14',q:'למה הגובה של ילדים יוצא פעמון, ולא שטוח כמו קובייה אחת?',opts:['כי ילדים אוהבים להיות בגובה ממוצע','כי הגובה נקבע מהרבה דברים קטנים שמתחברים, כמו סכום של הרבה קוביות','כי מודדים בסנטימטרים'],ans:1,why:'כשמחברים הרבה דברים קטנים ואקראיים, הערכים באמצע הרבה יותר שכיחים מהקצוות. כבר בשתי קוביות רואים את זה, ועם הרבה "קוביות" מקבלים פעמון.'}
+]);
+
+/* ---------- lab 4c: compare ---------- */
+{
+const ids=['cAm','cAs','cAx','cBm','cBs','cBx'],el={};ids.forEach(i=>el[i]=document.getElementById(i));
+function cmp(){ids.forEach(i=>document.getElementById(i+'o').value=el[i].value);
+ const A={m:+el.cAm.value,s:+el.cAs.value,x:+el.cAx.value,c:'vl2',tc:'b'},B={m:+el.cBm.value,s:+el.cBs.value,x:+el.cBx.value};
+ const zA=(A.x-A.m)/A.s,zB=(B.x-B.m)/B.s;
+ const one=(id,o,t)=>plot(id,{m:o.m,s:o.s,lo:o.m-4*o.s,hi:o.m+4*o.s,shade:[[-1e9,o.x]],vl:[{x:o.x,lab:t,c:o.c,tc:o.tc}],axes:[{t:'ציון',ticks:sdTicks(o.m,o.s,3,v=>fx(v))}]});
+ one('cAp',A,'מתמטיקה');one('cBp',B,'אנגלית');
+ const cl=v=>Math.max(-3.9,Math.min(3.9,v));
+ plot('cZp',{lo:-4,hi:4,vl:[{x:cl(zA),lab:'מתמטיקה',c:'vl2',tc:'b',top:1},{x:cl(zB),lab:'אנגלית',c:'vl'}],axes:[{...zAxis(0,1,4),t:'z'}]});
+ const pA=T(zA),pB=T(zB);
+ const v=Math.abs(zA-zB)<.005?'בשני המבחנים היא הצליחה בדיוק באותה מידה, ביחס לכיתה.':`ביחס לכיתה, טל הצליחה יותר <b>${zA>zB?'במתמטיקה':'באנגלית'}</b>.`;
+ document.getElementById('cR').innerHTML=`<span>מתמטיקה: ${F(`z = (${A.x} − ${A.m}) / ${A.s} = ${fz(zA)}`)}, היא טובה מ־${(pA*100).toFixed(1)}% מהכיתה</span><span>אנגלית: ${F(`z = (${B.x} − ${B.m}) / ${B.s} = ${fz(zB)}`)}, היא טובה מ־${(pB*100).toFixed(1)}% מהכיתה</span><span>${v}</span>`}
+ids.forEach(i=>el[i].addEventListener('input',cmp));['cAp','cBp','cZp'].forEach(obs);cmp();
+}
+render('c4w',[
+ {id:'c4w1',q:'למה מספיקה טבלה אחת (טבלת z) לכל ההתפלגויות הנורמליות?',opts:['כי כל ההתפלגויות הנורמליות הן אותו פעמון, רק מוזז ומכווץ או מתוח','כי לכל ההתפלגויות יש ממוצע 0','כי הטבלה ענקית ויש בה את כל המספרים'],ans:0,why:'הצורה תמיד זהה. אחרי שמזיזים ומכווצים לממוצע 0 וסטיית תקן 1, כל ההתפלגויות נראות בדיוק כמו הסטנדרטית, ולכן מספיקה טבלה אחת.'},
+ {id:'c4w2',q:`ג׳ירפה בגובה ${F('z = 2')} וילד בגובה ${F('z = 2')}. מה משותף להם?`,opts:['הם באותו גובה בסנטימטרים','שניהם שתי סטיות תקן מעל הממוצע של הקבוצה שלהם','שניהם בדיוק בממוצע'],ans:1,why:'z לא מודד בסנטימטרים אלא ב"צעדים" של סטיית תקן. שניהם גבוהים באותה מידה ביחס לקבוצה שלהם, וגם האחוז שנמוך מהם זהה: כ־97.7%.'},
+ {id:'c4w3',q:'דנה קיבלה 90 במבחן שהממוצע בו 80 וסטיית התקן 10. יוסי קיבל 70 במבחן שהממוצע בו 60 וסטיית התקן 5. מי הצליח יותר ביחס לכיתה שלו?',opts:['דנה, כי 90 גדול מ־70','יוסי','שניהם אותו דבר, כי שניהם 10 מעל הממוצע'],ans:1,why:'דנה: z = (90−80)/10 = 1. יוסי: z = (70−60)/5 = 2. יוסי רחוק יותר מעל הממוצע ביחס לפיזור בכיתה שלו. נסו את זה במעבדה 4ג.'},
+ {id:'c4w4',q:'אם 84% מהכיתה קיבלו פחות מטל במבחן אחד, מה אפשר להגיד על ה־z שלה במבחן?',opts:['z בערך 1','z בערך 0','z בערך 84','z שלילי'],ans:0,why:'בטבלה, השטח 0.8413 נמצא ליד z = 1. האחוז שמתחת לציון הוא בדיוק השטח שמשמאל ל־z.'},
+ {id:'c4w5',q:'מה עושה החלוקה ב־S בנוסחה z = (x − x̄) / S?',opts:['מזיזה את העקומה לאפס','משנה את "קנה המידה" כך שכל צעד יהיה סטיית תקן אחת','הופכת את כל המספרים לחיוביים'],ans:1,why:'החיסור של הממוצע מזיז את המרכז ל־0. החלוקה ב־S מכווצת או מותחת, כך שסטיית התקן תהיה 1. ככה מודדים ב"צעדים".'}
+]);
+render('c6',[
+ {id:'c6q1',q:'בשאלה כתוב "מהי ההסתברות שמשקלו לפחות 300 גרם". איזה שטח מחפשים?',opts:['שטח משמאל ל־300','שטח מימין ל־300','שטח בין 0 ל־300'],ans:1,why:'"לפחות 300" פירושו 300 ומעלה, כלומר מימין ל־300. מחשבים 1 פחות השטח שבטבלה.'},
+ {id:'c6q2',q:'קיבלתם בתרגיל הסתברות של 1.25. מה זה אומר?',opts:['שהמאורע בטוח מאוד','שיש טעות, כי הסתברות לא יכולה להיות גדולה מ־1','שצריך לכפול ב־100'],ans:1,why:'הסתברות (ושטח מתחת לעקומה) היא תמיד בין 0 ל־1. מספר כמו 1.25 הוא כנראה z ולא שטח, או טעות בחישוב.'},
+ {id:'c6q3',q:'ממוצע 60, סטיית תקן 8. בלי חישוב: ההסתברות לערך נמוך מ־52 גדולה מ־0.5 או קטנה מ־0.5?',opts:['גדולה מ־0.5','קטנה מ־0.5','שווה ל־0.5'],ans:1,why:'52 מתחת לממוצע, אז פחות מחצי מהערכים נמוכים ממנו. כדאי תמיד לבדוק אם התשובה הגיונית לפני ואחרי החישוב.'},
+ {id:'c6q4',q:'בשאלה "כמה תלמידים מתוך 1,200" יצאה הסתברות 0.0968. מה הצעד הבא?',opts:['לכתוב 0.0968 תלמידים','להכפיל: 1200 · 0.0968 ≈ 116 תלמידים','לחלק: 1200 / 0.0968'],ans:1,why:'הסתברות היא חלק מהקבוצה. כדי לדעת כמה זה בתלמידים, מכפילים בגודל הקבוצה.'},
+ {id:'c6q5',q:'"10% מהנבחנים קיבלו מעל X". איזה z מתאים ל־X?',opts:['z ≈ −1.28','z ≈ 1.28','z ≈ 0.10'],ans:1,why:'מעל X יש 10%, אז מתחתיו 90%. בטבלה 0.90 נמצא ליד z = 1.28, חיובי כי X מעל הממוצע.'}
+]);
+/* ---------- table of contents ---------- */
+{
+const box=document.getElementById('tocList');let h='',n=0;
+document.querySelectorAll('section.ch').forEach(sec=>{
+ const k=sec.querySelector('.kicker'),t=sec.querySelector('h2');if(!t)return;
+ const subs=[];sec.querySelectorAll('.theory h4, .lab .lt, .exh h3').forEach(e=>{const host=e.closest('.theory,.lab,.exh');if(!host.id)host.id=sec.id+'-s'+(++n);
+  if(e.matches('.theory h4')&&host.querySelector('h4')!==e)return;
+  subs.push(`<li><a href="#${host.id}">${e.textContent}</a></li>`)});
+ h+=`<div class="tc"><a class="tch" href="#${sec.id}"><span>${k?k.textContent:''}</span>${t.textContent}</a><ul>${subs.join('')}</ul></div>`});
+box.innerHTML=h;
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)}
+}
 
 /* ---------- generators ---------- */
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
