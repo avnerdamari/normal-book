@@ -64,7 +64,7 @@ input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);
 .plot .vl{stroke:var(--hot);stroke-width:2}
 .plot .ml{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}
 .plot .zt text,.plot text.z{fill:var(--blue);font-weight:700}
-.plot text.h{fill:var(--hot);font-weight:700}.plot text.b{fill:var(--blue);font-weight:700}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
+.plot text.h{fill:var(--hot);font-weight:700}.plot text.b{fill:var(--blue);font-weight:700}.plot .b1{fill:light-dark(rgba(35,64,200,.6),rgba(125,147,255,.65))}.plot .b2{fill:light-dark(rgba(35,64,200,.33),rgba(125,147,255,.38))}.plot .b3{fill:light-dark(rgba(35,64,200,.15),rgba(125,147,255,.18))}.plot text.lw{fill:#fff;font-weight:700}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
 button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
 button.pri{background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -113,6 +113,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 .tch span{display:block;font-size:14px;color:var(--blue);font-family:Assistant,sans-serif;font-weight:700}
 .tc ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
 .tc li{margin:3px 0}.tc a{color:var(--ink)}#toc a{text-underline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;direction:ltr;justify-content:flex-end}.chips span{min-width:44px;text-align:center;padding:4px 6px;border-radius:8px;border:1.5px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}.chips span.in{background:var(--hot);border-color:var(--hot);color:#fff}
 </style>
 </head>
 <body>
@@ -185,7 +186,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 
  <div class="theory">
   <h4>דוגמה 2: מה קורה כשיש הרבה יותר ילדים?</h4>
-  <p>20 ילדים זה מעט, והעמודות קצת "קופצות". מה יקרה אם נמדוד את כל הילדים בכיתות ד׳ בעיר? ובכל הארץ? בואו ננסה. הפעם התאים צרים יותר (2 ס״מ), כי יש מספיק ילדים למלא אותם.</p>
+  <p>20 ילדים זה מעט, והעמודות קצת "קופצות". מה יקרה אם נמדוד את כל הילדים בכיתות ד׳ בעיר? ובכל הארץ? בואו ננסה. הפעם כל עמודה ברוחב 2 ס״מ: למשל העמודה שבין 140 ל־142 סופרת את הילדים שגובהם 140 או 141. מתחילים מאותם 20 ילדים מהכיתה, ואז מוסיפים עוד ועוד.</p>
  </div>
 
  <div class="lab">
@@ -197,10 +198,11 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
    <button data-n="10000" aria-pressed="false">10,000</button>
   </div>
   <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600"><input type="checkbox" id="k1c" style="width:22px;height:22px"> הראו את הקו החלק (עקומת הפעמון)</label>
-  <svg class="plot" id="k1p" height="240"></svg>
+  <svg class="plot" id="k1p" height="310"></svg>
+  <div id="k1chips"></div>
   <div class="ctl">
-   <label>מ־<output id="k1ao">136</output> ס״מ<input type="range" id="k1a" min="116" max="164" step="2" value="136"></label>
-   <label>עד <output id="k1bo">144</output> ס״מ<input type="range" id="k1b" min="116" max="164" step="2" value="144"></label>
+   <label>מ־<output id="k1ao">136</output> ס״מ<input type="range" id="k1a" min="120" max="160" step="2" value="136"></label>
+   <label>עד <output id="k1bo">144</output> ס״מ<input type="range" id="k1b" min="120" max="160" step="2" value="144"></label>
   </div>
   <div class="read" id="k1r"></div>
  </div>
@@ -264,12 +266,14 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   </ol>
   <h4>כלל אצבע (68–95–99.7)</h4>
   <p>בכל התפלגות נורמלית, בערך <b>68%</b> מהערכים נמצאים במרחק של סטיית תקן אחת מהממוצע, בערך <b>95%</b> במרחק של שתי סטיות תקן, וכמעט כולם (<b>99.7%</b>) במרחק של שלוש.</p>
+  <p>בציור: כל צבע הוא "פס" ברוחב סטיית תקן אחת. המספר בתוך כל פס הוא אחוז הערכים שבו, והסוגריים למעלה מחברים את הפסים. הציור עוקב אחרי הסליידרים של מעבדה 1.</p>
+  <svg class="plot" id="rule" height="340" role="img" aria-label="כלל 68-95-99.7"></svg>
   <p class="note">על סימון: בספר הממוצע מסומן <span class="f">x̄</span> וסטיית התקן <span class="f">S</span>. בספרים אחרים תראו גם <span class="f">μ</span> ו־<span class="f">σ</span>. זה אותו דבר.</p>
  </div>
 
  <div class="lab">
   <div class="lt">מעבדה 1: הזיזו את הממוצע ואת סטיית התקן</div>
-  <p>הקו המקווקו הוא עקומה קבועה להשוואה (ממוצע 100, סטיית תקן 15). שימו לב: הממוצע רק מזיז, וסטיית התקן משנה את הרוחב ואת הגובה.</p>
+  <p>הקו המקווקו האפור הוא עקומה קבועה להשוואה (ממוצע 100, סטיית תקן 15). שימו לב: הממוצע רק מזיז, וסטיית התקן משנה את הרוחב ואת הגובה.</p><p>מתחת לעקומה מסומנות סטיות התקן: בשורה הכחולה הערך האמיתי, ובשורה הכתומה כמה סטיות תקן הוא מהממוצע (<span class="f">x̄ − 1S</span>, <span class="f">x̄ + 2S</span> וכן הלאה). השורה האחרונה היא סרגל קבוע, כדי לראות איך הכול זז.</p>
   <div class="ctl">
    <label>ממוצע <span class="f">x̄</span> = <output id="l1mo">100</output><input type="range" id="l1m" min="40" max="160" value="100"></label>
    <label>סטיית תקן <span class="f">S</span> = <output id="l1so">15</output><input type="range" id="l1s" min="8" max="30" value="15"></label>
@@ -280,7 +284,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
    <button data-k="2" aria-pressed="false">± שתי סטיות תקן</button>
    <button data-k="3" aria-pressed="false">± שלוש סטיות תקן</button>
   </div>
-  <svg class="plot" id="l1p" height="240"></svg>
+  <svg class="plot" id="l1p" height="320"></svg>
   <div class="read" id="l1r"></div>
  </div>
 
@@ -560,27 +564,32 @@ function draw(id){
  const axes=o.axes||[{t:'x'}];const pb=axes.length*30+8,pt=14,pl=axes.some(a=>a.t)?50:14,pr=14;
  const ym=o.ym??pdf(m,m,s)*1.08;
  const X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),Y=v=>H-pb-v/ym*(H-pb-pt);
- const curve=(mm,ss,a=lo,b=hi,n=160)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(pdf(x,mm,ss)).toFixed(1)}return d};
+ const K=o.k||1,curve=(mm,ss,a=lo,b=hi,n=160)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(K*pdf(x,mm,ss)).toFixed(1)}return d};
  const area=(a,b,cls)=>{a=Math.max(a,lo);b=Math.min(b,hi);if(b<=a)return'';return`<path class="${cls||'sh'}" d="M${X(a)} ${Y(0)} ${curve(m,s,a,b,90).replace('M','L')} L${X(b)} ${Y(0)}Z"/>`};
  let g='';
  (o.shade||[]).forEach(r=>g+=area(r[0],r[1],r[2]));
  if(o.ghost)g+=`<path class="gh" d="${curve(o.ghost.m,o.ghost.s)}"/>`;
- g+=`<path class="cv" d="${curve(m,s)}"/>`;
+ (o.bars||[]).forEach(b=>{g+=`<rect class="${b[3]?'sh':'sh2'}" x="${X(b[0])}" width="${X(b[1])-X(b[0])}" y="${Y(b[2])}" height="${Y(0)-Y(b[2])}"/>`;if(b[4])g+=`<text x="${(X(b[0])+X(b[1]))/2}" y="${Y(b[2])-4}" text-anchor="middle" style="font-size:12px;font-weight:700">${b[4]}</text>`});
+ if(!o.nocurve)g+=`<path class="cv" d="${curve(m,s)}"/>`;
  (o.vl||[]).forEach(v=>{if(v.x<lo||v.x>hi)return;g+=`<line class="${v.c||'vl'}" x1="${X(v.x)}" x2="${X(v.x)}" y1="${Y(0)}" y2="${v.top?pt:Y(pdf(v.x,m,s))}"/>`;if(v.lab)g+=`<text class="${v.tc||'h'}" x="${X(v.x)}" y="${(v.top?pt:Y(pdf(v.x,m,s)))-6}" text-anchor="middle">${v.lab}</text>`});
- (o.labels||[]).forEach(t=>g+=`<text class="h" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="middle" style="font-size:15px">${t.t}</text>`);
+ (o.spans||[]).forEach((sp,i)=>{const x1=X(sp.a),x2=X(sp.b),yy=Y(0)-14-(sp.r||0)*26,mid=(x1+x2)/2;g+=`<line x1="${x1+1}" x2="${x2-1}" y1="${yy}" y2="${yy}" stroke="var(--blue)" stroke-width="2"/><path d="M${x1+7} ${yy-4}L${x1+1} ${yy}L${x1+7} ${yy+4}M${x2-7} ${yy-4}L${x2-1} ${yy}L${x2-7} ${yy+4}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;if(sp.t&&(x2-x1>=String(sp.t).length*6.5||i===0))g+=`<text class="b" x="${mid}" y="${yy-6}" text-anchor="middle" style="font-size:12px">${sp.t}</text>`});
+ (o.brk||[]).forEach(k=>{const x1=X(k.a),x2=X(k.b),yy=Y(k.y);g+=`<path d="M${x1} ${yy+6}V${yy}H${x2}V${yy+6}" fill="none" stroke="var(--blue)" stroke-width="2"/><text class="b" x="${(x1+x2)/2}" y="${yy-5}" text-anchor="middle" style="font-size:13px">${k.t}</text>`});
+ (o.labels||[]).forEach(t=>{if(t.min&&W<t.min)return;g+=`<text class="${t.c||'h'}" x="${X(t.x)}" y="${Y(t.y)}" text-anchor="middle" style="font-size:${W<500?12:15}px">${t.t}</text>`});
  axes.forEach((ax,i)=>{
   const y=H-pb+i*30;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
   const map=ax.map||(v=>v),ticks=ax.ticks||[];
-  for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=72,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:11px;opacity:.75">${fx(v)}</text>`:'')}
-  ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+5}"/><text class="${ax.cls||''}" x="${xp}" y="${y+19}" text-anchor="middle">${t.l}</text>`});
-  g+=`<text class="${ax.cls||''}" x="2" y="${y+19}" text-anchor="start" style="font-weight:700">${ax.t}</text>`;
+  if(ax.mid!==false)for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=72,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:11px;opacity:.75">${fx(v)}</text>`:'')}
+  const placed=[],gap=Math.min(...ticks.slice(1).map((t,j)=>Math.abs(X(t.at)-X(ticks[j].at))),1e9),small=gap<Math.max(0,...ticks.map(t=>String(t.l).length))*7.4+6;
+  ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+(ax.big?8:5)}"/>`});
+  [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=small?10:13,w=small?n*5.6+2:n*7.4+6;if(!fit(w)){fs=10;w=n*5.6+2;if(!fit(w))return}placed.push({x:xp,w});g+=`<text class="${ax.cls||''}" x="${xp}" y="${y+19}" text-anchor="middle" style="font-size:${fs}px${ax.big?';font-weight:700':''}">${t.l}</text>`});
+g+=`<text class="${ax.cls||''}" x="2" y="${y+19}" text-anchor="start" style="font-weight:700">${ax.t}</text>`;
  });
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 const ro=new ResizeObserver(()=>{for(const k in plots)draw(k)});
 const obs=id=>ro.observe(document.getElementById(id));
-const sdTicks=(m,s,k=3,lab=v=>fx(v))=>{const r=[];for(let i=-k;i<=k;i++)r.push({at:m+i*s,l:lab(m+i*s)});return r};
-const zAxis=(m,s,k=3)=>({t:'z',cls:'z',ticks:Array.from({length:2*k+1},(_,i)=>({at:m+(i-k)*s,l:String(i-k)}))});
+const sdTicks=(m,s,k=3,lab=v=>fx(v))=>{const r=[];for(let i=-k;i<=k;i++)r.push({at:m+i*s,l:lab(m+i*s),p:Math.abs(i)});return r};
+const zAxis=(m,s,k=3)=>({t:'z',cls:'z',ticks:Array.from({length:2*k+1},(_,i)=>({at:m+(i-k)*s,l:String(i-k),p:Math.abs(i-k)}))});
 
 /* ---------- storage ---------- */
 let done={};try{done=JSON.parse(localStorage.getItem('nb-done')||'{}')}catch(e){}
@@ -595,13 +604,23 @@ function hero(){const x=+hx.value,m=72,s=10,z=(x-m)/s;
 hx.addEventListener('input',hero);obs('heroP');hero();
 
 /* ---------- lab 1 ---------- */
+function ruleFig(m,s){const P=pdf(m,m,s),u=k=>m+k*s;
+ plot('rule',{m,s,lo:m-3.7*s,hi:m+3.7*s,ym:P*1.62,
+ shade:[[u(-1),u(1),'b1'],[u(-2),u(-1),'b2'],[u(1),u(2),'b2'],[u(-3),u(-2),'b3'],[u(2),u(3),'b3']],
+ vl:[-3,-2,-1,0,1,2,3].map(k=>({x:u(k),c:'ml'})),
+ brk:[{a:u(-1),b:u(1),y:P*1.1,t:'68.27%'},{a:u(-2),b:u(2),y:P*1.3,t:'95.45%'},{a:u(-3),b:u(3),y:P*1.5,t:'99.73%'}],
+ labels:[L2(u(-.5),P*.45,'34.1%','lw'),L2(u(.5),P*.45,'34.1%','lw'),L2(u(-1.5),P*.12,'13.6%'),L2(u(1.5),P*.12,'13.6%'),L2(u(-2.5),P*.2,'2.1%'),L2(u(2.5),P*.2,'2.1%'),{...L2(u(-3.45),P*.06,'0.1%'),min:500},{...L2(u(3.45),P*.06,'0.1%'),min:500}],
+ axes:[{t:'',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:u(k),l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))}]})}
+const L2=(x,y,t,c)=>({x,y,t,c});
+obs('rule');
 let l1k=0;const l1m=document.getElementById('l1m'),l1s=document.getElementById('l1s');
 function lab1(){const m=+l1m.value,s=+l1s.value;l1mo.value=m;l1so.value=s;
  const pct={1:'68.27%',2:'95.45%',3:'99.73%'};
  plot('l1p',{m,s,lo:0,hi:200,ym:pdf(0,0,8)*1.05,ghost:{m:100,s:15},
- shade:l1k?[[m-l1k*s,m+l1k*s]]:[],vl:[{x:m,c:'ml',top:1}],
- axes:[{t:'x',ticks:[0,20,40,60,80,100,120,140,160,180,200].map(v=>({at:v,l:v}))}]});
- l1r.innerHTML=`<span>ממוצע ${F(m)}, סטיית תקן ${F(s)}</span>`+(l1k?`<span>בין ${F(fx(m-l1k*s))} ל־${F(fx(m+l1k*s))}: <b>${pct[l1k]}</b> מהערכים</span>`:'<span>בחרו הצללה כדי לראות את כלל האצבע</span>')}
+ spans:(()=>{const r=[],K=Math.max(1,l1k);for(let k=1;k<=K;k++){r.push({a:m+(k-1)*s,b:m+k*s,t:'S = '+s});r.push({a:m-k*s,b:m-(k-1)*s,t:'S = '+s})}return r})(),shade:l1k?[[m-l1k*s,m+l1k*s]]:[],vl:[-3,-2,-1,0,1,2,3].map(k=>({x:m+k*s,c:k?'ml':'vl2'})),
+ axes:[{t:'x',cls:'z',big:1,mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',big:1,mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))},{t:'סרגל',ticks:[0,20,40,60,80,100,120,140,160,180,200].map(v=>({at:v,l:v,p:v%40?1:0})),mid:false}]});
+ ruleFig(m,s);
+ l1r.innerHTML=`<span>ממוצע ${F(m)}, סטיית תקן ${F(s)}: כל צעד על הציר הוא ${F(s)} יחידות</span><span>${F(`${m} − ${s} = ${fx(m-s)}`)}</span><span>${F(`${m} + ${s} = ${fx(m+s)}`)}</span>`+(l1k?`<span>בין ${F(fx(m-l1k*s))} ל־${F(fx(m+l1k*s))}: <b>${pct[l1k]}</b> מהערכים</span>`:'<span>בחרו הצללה כדי לראות את כלל האצבע</span>')}
 [l1m,l1s].forEach(e=>e.addEventListener('input',lab1));
 document.querySelectorAll('#ch1 .seg button').forEach(b=>b.addEventListener('click',()=>{l1k=+b.dataset.k;document.querySelectorAll('#ch1 .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));lab1()}));
 obs('l1p');lab1();
@@ -637,7 +656,7 @@ const l4m=document.getElementById('l4m'),l4s=document.getElementById('l4s'),l4x=
 function lab4(){const m=+l4m.value,s=+l4s.value;
  l4x.min=Math.round(m-3.6*s);l4x.max=Math.round(m+3.6*s);
  const x=+l4x.value;l4mo.value=m;l4so.value=s;l4xo.value=x;const z=(x-m)/s;
- plot('l4p',{m,s,shade:[[-1e9,x]],vl:[{x,lab:'x = '+x}],
+ plot('l4p',{m,s,shade:[[-1e9,x]],vl:[...[-3,-2,-1,1,2,3].map(k=>({x:m+k*s,c:'ml'})),{x,lab:'x = '+x}],
  axes:[{t:'x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]});
  l4r.innerHTML=`<span>${F(`z = (${x} − ${m}) / ${s} = ${fx(z)}`)}</span><span>${F(`≈ ${fz(z)}`)}</span><span>השטח שמשמאל ל־${F('x = '+x)} = השטח שמשמאל ל־${F('z = '+fz(z))} = <b>${f4(T(z))}</b></span>`}
 [l4m,l4s,l4x].forEach(e=>e.addEventListener('input',lab4));obs('l4p');lab4();
@@ -663,7 +682,7 @@ obs('l5p');lab5();
 let l6k='L';const l6a=document.getElementById('l6a'),l6m=document.getElementById('l6m'),l6s=document.getElementById('l6s');
 function lab6(){const a=+l6a.value,m=+l6m.value,s=+l6s.value;l6ao.value=a.toFixed(3);l6mo.value=m;l6so.value=s;
  const left=l6k==='L'?a:1-a,z=invT(left),x=m+z*s;
- plot('l6p',{m,s,shade:l6k==='L'?[[-1e9,x]]:[[x,1e9]],vl:[{x,lab:'x = '+fx(x)}],axes:[{t:'x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]});
+ plot('l6p',{m,s,shade:l6k==='L'?[[-1e9,x]]:[[x,1e9]],vl:[...[-3,-2,-1,1,2,3].map(k=>({x:m+k*s,c:'ml'})),{x,lab:'x = '+fx(x)}],axes:[{t:'x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]});
  l6r.innerHTML=(l6k==='R'?`<span>שטח משמאל: ${F(`1 − ${a.toFixed(3)} = ${left.toFixed(3)}`)}</span>`:'')+`<span>בטבלה הכי קרוב: ${F(f4(T(z)))} ⇐ ${F('z = '+fz(z))}</span><span>${F(`x = ${m} + ${fz(z)} · ${s} = ${fx(x)}`)}</span>`}
 [l6a,l6m,l6s].forEach(e=>e.addEventListener('input',lab6));
 document.querySelectorAll('#l6k button').forEach(b=>b.addEventListener('click',()=>{l6k=b.dataset.k;document.querySelectorAll('#l6k button').forEach(x=>x.setAttribute('aria-pressed',x===b));lab6()}));
@@ -690,12 +709,12 @@ function parseAns(v,unit){v=(v||'').trim().replace(/,/g,'.').replace(/\s/g,'');i
  if(/^[-+]?\d*\.?\d+\/\d+$/.test(v)){const[a,b]=v.split('/');return+a/+b}
  let n=parseFloat(v);if(isNaN(n))return NaN;if(unit==='p'&&(pct||n>1))n/=100;return n}
 function exHTML(e,n){
- if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}</div></div></div>`;
+ if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}${e.afig?`<svg class="plot qfig" id="${e.id}a" height="${e.afig.h||170}"></svg>`:''}</div></div></div>`;
  const parts=e.parts||[e];
  return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||170}"></svg>`:''}`+parts.map((p,i)=>`<div class="sub" data-p="${i}">${e.parts?`<div>${p.sq}</div>`:''}<div class="row"><input type="text" inputmode="decimal" aria-label="תשובה" placeholder="${p.unit==='p'?'0.0000':'תשובה'}"><button class="pri" data-a="chk">בדיקה</button><button data-a="hint">רמז</button><button data-a="sol">פתרון מלא</button><span class="fbk"></span></div><div class="hint" hidden>${p.hint}</div><div class="sol" hidden><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.sfig?`<svg class="plot qfig" id="${e.id}s${i}" height="170"></svg>`:''}</div></div>`).join('')+`</div></div>`}
 function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e.fig),obs(e.id+'f');
  if(done[e.id])el.classList.add('done');
- if(e.opts){el.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,ok=i===e.ans;b.classList.add(ok?'right':'wrong');const fb=el.querySelector('.fbk');fb.className='fbk '+(ok?'ok':'no');fb.textContent=ok?'נכון!':'לא בדיוק. נסו שוב, או קראו את ההסבר.';el.querySelector('.sol').hidden=false;if(ok){done[e.id]=1;save();el.classList.add('done');prog()}}));return}
+ if(e.opts){el.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,ok=i===e.ans;b.classList.add(ok?'right':'wrong');const fb=el.querySelector('.fbk');fb.className='fbk '+(ok?'ok':'no');fb.textContent=ok?'נכון!':'לא בדיוק. נסו שוב, או קראו את ההסבר.';el.querySelector('.sol').hidden=false;if(e.afig&&!plots[e.id+'a']){plot(e.id+'a',e.afig);obs(e.id+'a')}if(ok){done[e.id]=1;save();el.classList.add('done');prog()}}));return}
  const parts=e.parts||[e];
  el.querySelectorAll('.sub').forEach(sub=>{const p=parts[+sub.dataset.p],idx=+sub.dataset.p;
   const inp=sub.querySelector('input'),fb=sub.querySelector('.fbk');
@@ -708,7 +727,7 @@ function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e
   sub.querySelector('[data-a=hint]').addEventListener('click',()=>{const h=sub.querySelector('.hint');h.hidden=!h.hidden});
   sub.querySelector('[data-a=sol]').addEventListener('click',()=>{const s=sub.querySelector('.sol');s.hidden=!s.hidden;if(!s.hidden&&p.sfig){plot(e.id+'s'+idx,p.sfig);obs(e.id+'s'+idx)}});
  })}
-function render(set,list){sets[set]=list;const c=document.getElementById(set);
+function render(set,list){list.forEach(e=>{const f=typeof FIGS!=='undefined'&&FIGS[e.id];if(f)Object.assign(e,f)});sets[set]=list;const c=document.getElementById(set);
  const ansHTML=list.filter(e=>!e.opts).map((e,i)=>{const n=list.indexOf(e)+1;const parts=e.parts||[e];return`<b>${n}.</b> `+parts.map((p,j)=>(e.parts?['א','ב','ג','ד','ה','ו'][j]+'. ':'')+(p.show??fmtAns(p))).join('&nbsp; ')}).join('&emsp; ');
  c.innerHTML=list.map((e,i)=>exHTML(e,i+1)).join('')+(ansHTML?`<details class="ans"><summary>תשובות</summary><p>${ansHTML}</p></details>`:'');
  list.forEach(wire);prog()}
@@ -739,6 +758,58 @@ function probAbove(m,s,x){const[t,z]=zStep(x,m,s),L=T(z),p=r4(1-L);return{...P(p
 function probBetween(m,s,a,b){const[ta,za]=zStep(a,m,s),[tb,zb]=zStep(b,m,s),A=T(za),B=T(zb),p=r4(B-A);return{...P(p),hint:'מחשבים שני ציוני תקן, ומחסירים את השטחים שמשמאל להם.',steps:[`ציון תקן של ${a}: ${ta}`,`ציון תקן של ${b}: ${tb}`,`${F(`${f4(B)} − ${f4(A)} = ${f4(p)}`)}`],sfig:ctxFig(m,s,[[a,b]],[a,b])}}
 function xFromLeft(m,s,left,unitTxt){const z=invT(left),x=m+z*s;return{a:x,tol:Math.max(.3,s*.02),show:fx(x),hint:'מצאו בתוך הטבלה את השטח שמשמאל, קראו את z, והציבו ב־x = x̄ + z·S.',steps:[`השטח שמשמאל לערך המבוקש: ${F(left)}`,`בטבלה: ${F(f4(T(z)))} ⇐ ${F('z ≈ '+fz(z))}`,`${F(`x = ${m} + (${fz(z)}) · ${s} = ${fx(x)}`)} ${unitTxt||''}`],sfig:ctxFig(m,s,[[-1e9,x]],[x])}}
 
+/* ---------- figures for comprehension questions ---------- */
+const sdAx=(m,s,lab='x')=>[{t:lab,cls:'z',mid:false,ticks:sdTicks(m,s)},{t:'',cls:'h',mid:false,ticks:[-3,-2,-1,0,1,2,3].map(k=>({at:m+k*s,l:k?(k>0?'+':'−')+Math.abs(k)+'S':'x̄',p:Math.abs(k)}))}];
+const nF=(m,s,o={})=>({m,s,h:o.h||190,axes:o.axes||sdAx(m,s,o.t),...o});
+const zF=(o={})=>({h:o.h||170,axes:[{...zAxis(0,1),t:'z'}],...o});
+const L=(x,y,t)=>({x,y,t});
+const KB={125:1,130:1,135:5,140:7,145:4,150:2};
+const kidF=(hot,extra={})=>({h:170,lo:123,hi:157,ym:8.6,nocurve:1,bars:Object.entries(KB).map(([a,c])=>[+a+.3,+a+4.7,c,+a===hot,String(c)]),axes:[{t:'ס״מ',mid:false,ticks:[125,130,135,140,145,150,155].map(v=>({at:v,l:v}))}],...extra});
+const dieF=(lab)=>({h:160,lo:.4,hi:6.6,ym:125,nocurve:1,bars:[1,2,3,4,5,6].map(k=>[k-.35,k+.35,100-(k%3)*3+(k%2)*4,0,lab?'≈100':'']),axes:[{t:'',mid:false,ticks:[1,2,3,4,5,6].map(v=>({at:v,l:v}))}]});
+const WAYS=[1,2,3,4,5,6,5,4,3,2,1];
+const twoF=(curve)=>({h:170,lo:1.4,hi:12.6,m:7,s:2.415,k:36,ym:7.4,nocurve:!curve,bars:WAYS.map((w,i)=>[i+2-.38,i+2+.38,w,i===5,String(w)]),axes:[{t:'',mid:false,ticks:WAYS.map((_,i)=>({at:i+2,l:i+2}))}]});
+const kidsBell=()=>{const b=[];for(let x=120;x<160;x+=2)b.push([x+.1,x+1.9,pdf(x+1,140,6.5),0,'']);return{h:170,m:140,s:6.5,bars:b,axes:sdAx(140,6.5,'ס״מ')}};
+const FIGS={
+ c0q3:{fig:kidF(0),afig:kidF(140,{labels:[L(142.5,8.1,'הכי הרבה')]})},
+ c0q6:{fig:kidF(0),afig:kidF(140,{labels:[L(142.5,8.1,'הכי סביר כאן')]})},
+ c0q7:{afig:kidsBell()},
+ c0q8:{fig:nF(140,6.5,{t:'ס״מ',shade:[[136,144]],vl:[{x:136,lab:'136'},{x:144,lab:'144'}]}),afig:nF(140,6.5,{t:'ס״מ',shade:[[136,144]],labels:[L(140,.025,'≈ 45%')]})},
+ c0q10:{fig:nF(140,6.5,{t:'ס״מ',shade:[[136,144]]}),afig:nF(140,6.5,{t:'ס״מ',shade:[[136,144]],labels:[L(140,.025,'שטח = חלק מהילדים'),L(152,.04,'כל השטח = 100%')]})},
+ c0q11:{fig:dieF(0),afig:dieF(1)},
+ c0q14:{fig:twoF(0),afig:twoF(1)},
+ c1a:{afig:{h:170,m:50,s:6,lo:20,hi:80,ym:.075,ghost:{m:50,s:12},labels:[L(50,.072,'S = 6'),L(67,.022,'S = 12 (רחבה)')],axes:[{t:'x',ticks:[20,35,50,65,80].map(v=>({at:v,l:v}))}]}},
+ c1b:{fig:nF(70,10,{vl:[{x:70,c:'vl2',top:1}]}),afig:nF(70,10,{shade:[[70,1e9]],labels:[L(78,.015,'50%')],vl:[{x:70,c:'vl2',top:1}]})},
+ c1c:{fig:{h:170,m:50,s:5,lo:20,hi:80,ym:.085,ghost:{m:50,s:10},axes:[{t:'x',ticks:[20,30,40,50,60,70,80].map(v=>({at:v,l:v}))}]},afig:{h:170,m:50,s:5,lo:20,hi:80,ym:.085,ghost:{m:50,s:10},vl:[{x:50,c:'vl2',top:1,lab:'הממוצע לא זז',tc:'b'}],axes:[{t:'x',ticks:[20,30,40,50,60,70,80].map(v=>({at:v,l:v}))}]}},
+ c1d:{fig:nF(12,2,{t:'מ׳',vl:[{x:10,lab:'10'},{x:14,lab:'14'}]}),afig:nF(12,2,{t:'מ׳',shade:[[10,14]],labels:[L(12,.08,'≈ 68%')]})},
+ c1e:{fig:{h:160,m:50,s:5,lo:30,hi:80,ghost:{m:60,s:5},axes:[{t:'x',ticks:[30,40,50,60,70,80].map(v=>({at:v,l:v}))}]},afig:{h:170,m:50,s:5,lo:30,hi:80,ghost:{m:60,s:5},vl:[{x:50,c:'vl2',top:1,lab:'x̄ = 50',tc:'b'},{x:60,top:1,lab:'x̄ = 60'}],axes:[{t:'x',ticks:[30,40,50,60,70,80].map(v=>({at:v,l:v}))}]}},
+ c1f:{fig:nF(0,1,{axes:[{...zAxis(0,1),t:''}]}),afig:nF(0,1,{axes:[{...zAxis(0,1),t:''}],shade:[[-9,9]],labels:[L(0,.15,'כל השטח = 1')]})},
+ c2a:{fig:zF({vl:[{x:0,lab:'z = 0'}]}),afig:zF({shade:[[-9,0]],labels:[L(-.9,.1,'0.5')],vl:[{x:0,lab:'z = 0'}]})},
+ c2b:{fig:zF({vl:[{x:-1,lab:'−1'},{x:1,lab:'1'}]}),afig:zF({shade:[[-9,1,'sh2'],[-9,-1]],labels:[L(-1.9,.07,'0.1587'),L(.1,.15,'0.8413')],vl:[{x:-1,lab:'−1'},{x:1,lab:'1'}]})},
+ c2c:{fig:zF({shade:[[-9,-.52]],labels:[L(-1.6,.1,'0.3')],vl:[{x:-.52,lab:'z = ?'}]}),afig:zF({shade:[[-9,-.52]],labels:[L(-1.6,.1,'0.3')],vl:[{x:-.52,lab:'z ≈ −0.52 < 0'},{x:0,c:'ml',top:1}]})},
+ c2d:{fig:zF({shade:[[-9,-1.5]],vl:[{x:-1.5,lab:'−1.5'},{x:1.5,lab:'1.5'}]}),afig:zF({shade:[[-9,1.5,'sh2'],[1.5,9]],labels:[L(0,.15,'0.9332'),L(2.3,.05,'0.0668')],vl:[{x:1.5,lab:'1.5'}]})},
+ c3a:{fig:zF({vl:[{x:0,lab:'0'}]}),afig:zF({shade:[[0,9]],labels:[L(.9,.1,'0.5')],vl:[{x:0,lab:'0'}]})},
+ c3b:{fig:zF({vl:[{x:-.8,lab:'−0.8'},{x:.8,lab:'0.8'}]}),afig:zF({shade:[[-.8,9]],labels:[L(.2,.15,'0.7881')],vl:[{x:-.8,lab:'−0.8'},{x:.8,c:'ml'}]})},
+ c3c:{afig:zF({shade:[[-1,1],[1,2,'sh2'],[0,1,'sh2']],labels:[L(-.5,.15,'0.6826'),L(1.3,.1,'0.4772')],vl:[{x:-1,lab:'−1'},{x:2,lab:'2'}]})},
+ c3d:{fig:zF({shade:[[.5,1.5]],vl:[{x:.5,lab:'0.5'},{x:1.5,lab:'1.5'}]}),afig:zF({shade:[[-9,.5,'sh2'],[.5,1.5]],labels:[L(-.6,.15,'P(Z<0.5)'),L(1,.12,'ההפרש')],vl:[{x:.5,lab:'0.5'},{x:1.5,lab:'1.5'}]})},
+ c4a:{fig:nF(50,5,{vl:[{x:60,lab:'60'}]}),afig:nF(50,5,{axes:[{t:'x',ticks:sdTicks(50,5)},{...zAxis(50,5),t:'z'}],vl:[{x:60,lab:'z = 2'}]})},
+ c4b:{afig:nF(70,10,{axes:[{t:'x',ticks:sdTicks(70,10)},{...zAxis(70,10),t:'z'}],shade:[[-1e9,65]],vl:[{x:65,lab:'חצי S מתחת'},{x:70,c:'vl2',top:1}]})},
+ c4c:{fig:nF(70,10,{vl:[{x:70,c:'vl2',top:1}]}),afig:nF(70,10,{axes:[{t:'x',ticks:sdTicks(70,10)},{...zAxis(70,10),t:'z'}],vl:[{x:70,lab:'z = 0'}]})},
+ c4d:{afig:zF({lo:-3.5,hi:3.5,vl:[{x:2,lab:'מתמטיקה z=2',c:'vl2',tc:'b',top:1},{x:2.5,lab:'אנגלית 2.5'}]})},
+ c4e:{fig:nF(180,20),afig:nF(180,20,{axes:[{t:'x',ticks:sdTicks(180,20)},{...zAxis(180,20),t:'z'}],shade:[[-1e9,210]],vl:[{x:210,lab:'x=210 ↔ z=1.5'}]})},
+ c4w1:{fig:{h:160,m:30,s:4,lo:0,hi:100,ym:.105,ghost:{m:70,s:9},axes:[{t:'x',mid:false,ticks:[0,20,40,60,80,100].map(v=>({at:v,l:v}))}]},afig:zF({labels:[L(0,.2,'אחרי תקנון: כולן כזו')]})},
+ c4w2:{afig:zF({shade:[[-9,2]],labels:[L(-.3,.15,'≈ 97.7%')],vl:[{x:2,lab:'z = 2'}]})},
+ c4w3:{afig:zF({vl:[{x:1,lab:'דנה 1',c:'vl2',tc:'b',top:1},{x:2,lab:'יוסי 2'}]})},
+ c4w4:{fig:zF({shade:[[-9,1]],labels:[L(-.5,.15,'84%')],vl:[{x:1,lab:'?'}]}),afig:zF({shade:[[-9,1]],labels:[L(-.5,.15,'84%')],vl:[{x:1,lab:'z ≈ 1'}]})},
+ c4w5:{fig:nF(60,10),afig:nF(60,10,{axes:[{t:'x',ticks:sdTicks(60,10)},{...zAxis(60,10),t:'z'}],labels:[L(60,.03,'כל צעד = S אחד')]})},
+ c5a:{fig:zF({shade:[[-9,-1.04]],labels:[L(-2.2,.06,'0.15')],vl:[{x:-1.04,lab:'?'}]}),afig:zF({shade:[[-9,-1.04]],labels:[L(-2.2,.06,'0.15')],vl:[{x:-1.04,lab:'z ≈ −1.04'},{x:0,c:'ml',top:1}]})},
+ c5b:{fig:nF(70,8,{shade:[[80.24,1e9]],labels:[L(86,.012,'10%')],vl:[{x:80.24,lab:'X'}]}),afig:zF({shade:[[-9,1.28,'sh2'],[1.28,9]],labels:[L(0,.15,'0.90'),L(2.2,.05,'0.10')],vl:[{x:1.28,lab:'z ≈ 1.28'}]})},
+ c5c:{fig:zF({shade:[[-9,0]],labels:[L(-.9,.1,'0.5')],vl:[{x:0,lab:'?'}]}),afig:zF({shade:[[-9,0]],labels:[L(-.9,.1,'0.5')],vl:[{x:0,lab:'z = 0'}]})},
+ c6q1:{fig:nF(250,40,{vl:[{x:300,lab:'300'}]}),afig:nF(250,40,{shade:[[300,1e9]],vl:[{x:300,lab:'לפחות 300 ←'}]})},
+ c6q2:{afig:zF({shade:[[-9,9]],labels:[L(0,.15,'מקסימום: 1')]})},
+ c6q3:{fig:nF(60,8,{vl:[{x:52,lab:'52'}]}),afig:nF(60,8,{shade:[[-1e9,52]],labels:[L(47,.012,'פחות מחצי')],vl:[{x:52,lab:'52'},{x:60,c:'vl2',top:1}]})},
+ c6q4:{afig:zF({shade:[[1.3,9]],labels:[L(2.2,.06,'0.0968')],vl:[{x:1.3,lab:'1.3'}]})},
+ c6q5:{fig:nF(70,8,{shade:[[80.24,1e9]],labels:[L(86,.012,'10%')],vl:[{x:80.24,lab:'X'}]}),afig:zF({shade:[[1.28,9]],labels:[L(2.2,.05,'0.10')],vl:[{x:1.28,lab:'z ≈ 1.28'}]})},
+};
 /* ---------- chapter 1: comprehension ---------- */
 render('c1',[
  {id:'c1a',q:'לשתי ההתפלגויות שבציור אותו ממוצע. לאיזו מהן סטיית תקן גדולה יותר?',fig:{h:150,m:50,s:6,lo:20,hi:80,ym:.075,ghost:{m:50,s:12},axes:[{t:'x',ticks:[20,35,50,65,80].map(v=>({at:v,l:v}))}]},opts:['לעקומה הגבוהה והצרה (הקו הרציף)','לעקומה הנמוכה והרחבה (הקו המקווקו)','לשתיהן אותה סטיית תקן, כי הממוצע שווה'],ans:1,why:'סטיית תקן גדולה פירושה פיזור גדול: הערכים מתרחקים יותר מהממוצע, ולכן העקומה רחבה. כיוון שהשטח חייב להישאר 1, היא גם נמוכה יותר.'},
@@ -903,23 +974,32 @@ setMode('mix');
 let s=12345;const rng=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const M=140,SD=6.5,pool=[];for(let i=0;i<10000;i++){const u=rng()||1e-9,v=rng();pool.push(Math.round(M+SD*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)))}
 let N=20,showC=false;const k1a=document.getElementById('k1a'),k1b=document.getElementById('k1b');
-const BW=2,LO=116,HI=164;
+const BW=2,LO=120,HI=160;
 function crowd(){let a=+k1a.value,b=+k1b.value;if(a>b)[a,b]=[b,a];k1ao.value=+k1a.value;k1bo.value=+k1b.value;
- const data=pool.slice(0,N),bins={};data.forEach(h=>{const c=Math.floor((h-LO)/BW);bins[c]=(bins[c]||0)+1});
- const el=document.getElementById('k1p'),W=el.clientWidth||600,Hh=240,pb=36,pt=12,pl=12,pr=12;
- const X=v=>pl+(v-LO)/(HI-LO)*(W-pl-pr);let dmax=pdf(M,M,SD);
- Object.values(bins).forEach(c=>dmax=Math.max(dmax,c/N/BW));const Y=d=>Hh-pb-d/(dmax*1.08)*(Hh-pb-pt);
+ const data=N===20?H0:pool.slice(0,N),bins={};data.forEach(h=>{const c=Math.floor((Math.min(HI-.01,Math.max(LO,h))-LO)/BW);bins[c]=(bins[c]||0)+1});
+ const el=document.getElementById('k1p'),W=el.clientWidth||600,Hh=310,pt=30,pl=14,pr=14,Y0=Hh-78;
+ const X=v=>pl+(v-LO)/(HI-LO)*(W-pl-pr),bwp=X(LO+BW)-X(LO);let dmax=showC?pdf(M,M,SD):0;
+ Object.values(bins).forEach(c=>dmax=Math.max(dmax,c/N/BW));const Y=d=>Y0-d/(dmax*1.05)*(Y0-pt);
  let o='',inside=0;
- for(const k in bins){const x0=LO+k*BW,d=bins[k]/N/BW,on=x0>=a&&x0+BW<=b;if(on)inside+=bins[k];
-  o+=`<rect x="${X(x0)+.5}" width="${Math.max(1,X(x0+BW)-X(x0)-1)}" y="${Y(d)}" height="${Y(0)-Y(d)}" fill="${on?'var(--hot)':'light-dark(#b9c3f0,#3a4680)'}"/>`;
-  if(N<=100&&bins[k]>0)o+=`<text x="${(X(x0)+X(x0+BW))/2}" y="${Y(d)-4}" text-anchor="middle" font-size="11">${bins[k]}</text>`}
+ o+=`<rect x="${X(a)}" y="${pt-8}" width="${X(b)-X(a)}" height="${Y0-pt+8}" fill="light-dark(rgba(255,90,54,.08),rgba(255,122,92,.12))"/>`;
+ for(const k in bins){const x0=LO+k*BW,c=bins[k],d=c/N/BW,on=x0>=a&&x0+BW<=b;if(on)inside+=c;
+  o+=`<rect x="${X(x0)+.5}" width="${Math.max(1,bwp-1)}" y="${Y(d)}" height="${Y0-Y(d)}" fill="${on?'var(--hot)':'light-dark(#b9c3f0,#3a4680)'}"/>`;
+  const lab=fmtN(c);if(bwp>=lab.length*7+3)o+=`<text x="${X(x0)+bwp/2}" y="${Y(d)-5}" text-anchor="middle" style="font-size:${bwp>=30?14:11}px;font-weight:700">${lab}</text>`}
  if(showC){let d='';for(let i=0;i<=160;i++){const x=LO+(HI-LO)*i/160;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(pdf(x,M,SD)).toFixed(1)}o+=`<path class="cv" d="${d}"/>`}
- o+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}"/>`;
- const lstep=(X(LO+4)-X(LO))>=30?4:8;for(let t=LO;t<=HI;t+=2){const L=(t-LO)%lstep===0;o+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${Y(0)}" y2="${Y(0)+(L?7:4)}"/>`+(L?`<text x="${X(t)}" y="${Y(0)+20}" text-anchor="middle">${t}</text>`:'')}
- o+=`<text x="${pl}" y="${Y(0)-6}" style="font-weight:700">גובה (ס״מ)</text>`;
- el.setAttribute('viewBox',`0 0 ${W} ${Hh}`);el.innerHTML=o;
+ o+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${Y0}" y2="${Y0}"/>`;
+ const step=bwp>=30?2:bwp>=13?4:8;
+ for(let t=LO;t<=HI;t+=2){const L=(t-LO)%step===0,sel=t===a||t===b;
+  o+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${Y0}" y2="${Y0+(L||sel?8:5)}"/>`;
+  if(L&&!sel&&Math.abs(X(t)-X(a))>=24&&Math.abs(X(t)-X(b))>=24)o+=`<text x="${X(t)}" y="${Y0+24}" text-anchor="middle" style="font-size:14px">${t}</text>`;}
+ [a,b].forEach(t=>o+=`<text x="${X(t)}" y="${Y0+24}" text-anchor="middle" class="h" style="font-size:15px">${t}</text>`);
+ const by=Y0+38;o+=`<path d="M${X(a)} ${by-6}V${by}H${X(b)}V${by-6}" fill="none" stroke="var(--hot)" stroke-width="2.5"/>`;
+ o+=`<text x="${(X(a)+X(b))/2}" y="${by+20}" text-anchor="middle" direction="rtl" unicode-bidi="embed" class="h" style="font-size:14px">העמודות מ־${a} עד ${b}</text>`;
+ o+=`<text x="${W-pr}" y="${pt-12}" text-anchor="start" direction="rtl" unicode-bidi="embed" style="font-weight:700;font-size:14px">${N===20?'המספר מעל כל עמודה: כמה ילדים בה':'גובה (ס״מ) על הציר, מספר הילדים מעל כל עמודה'}</text>`;
+ el.setAttribute('height',Hh);el.setAttribute('viewBox',`0 0 ${W} ${Hh}`);el.innerHTML=o;
  const area=T((b-M)/SD)-T((a-M)/SD);
- document.getElementById('k1r').innerHTML=`<span>בין ${a} ל־${b} ס״מ: <b>${fmtN(inside)}</b> ילדים מתוך ${fmtN(N)}, כלומר <b>${(inside/N*100).toFixed(1)}%</b></span>`+(showC?`<span>השטח מתחת לעקומה באותו טווח: ${(area*100).toFixed(1)}%</span>`:'')}
+ const ch=document.getElementById('k1chips');
+ ch.innerHTML=N===20?`<b>הגבהים של 20 הילדים מהכיתה (בס״מ):</b><div class="chips">${[...H0].sort((p,q)=>p-q).map(h=>`<span class="${h>=a&&h<b?'in':''}">${h}</span>`).join('')}</div>`:'';
+ document.getElementById('k1r').innerHTML=`<span>בעמודות הכתומות (מ־${a} ס״מ ועד מתחת ל־${b} ס״מ): <b>${fmtN(inside)}</b> ילדים מתוך ${fmtN(N)}, כלומר <b>${(inside/N*100).toFixed(1)}%</b></span>`+(showC?`<span>השטח מתחת לעקומה באותו טווח: ${(area*100).toFixed(1)}%</span>`:'')}
 document.querySelectorAll('#k1n button').forEach(b=>b.addEventListener('click',()=>{N=+b.dataset.n;document.querySelectorAll('#k1n button').forEach(x=>x.setAttribute('aria-pressed',x===b));crowd()}));
 document.getElementById('k1c').addEventListener('change',e=>{showC=e.target.checked;crowd()});
 [k1a,k1b].forEach(e=>e.addEventListener('input',crowd));
