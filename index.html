@@ -75,7 +75,7 @@ select{font:16px Assistant,sans-serif;min-height:44px;border-radius:10px;border:
 .exh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 4px}
 .exh h3{margin:0}
 .prog{color:var(--mut);font-weight:600}
-.ex{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.ex{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px;padding:14px 0;border-top:1px solid var(--line)}
 .ex .n{font-weight:700;font-size:18px}
 .ex.done .n{color:var(--ok)}
 .ex .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
@@ -835,9 +835,9 @@ function parseAns(v,unit){v=(v||'').trim().replace(/,/g,'.').replace(/\s/g,'');i
  if(/^[-+]?\d*\.?\d+\/\d+$/.test(v)){const[a,b]=v.split('/');return+a/+b}
  let n=parseFloat(v);if(isNaN(n))return NaN;if(unit==='p'&&(pct||n>1))n/=100;return n}
 function exHTML(e,n){
- if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}${e.fig2?`<svg class="plot qfig" id="${e.id}g" height="${e.fig2.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}${e.afig?`<svg class="plot qfig" id="${e.id}a" height="${e.afig.h||170}"></svg>`:''}</div></div></div>`;
+ if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n==='★'?n:String(n).replace(/\.$/,'')+'.'}</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}${e.fig2?`<svg class="plot qfig" id="${e.id}g" height="${e.fig2.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}${e.afig?`<svg class="plot qfig" id="${e.id}a" height="${e.afig.h||170}"></svg>`:''}</div></div></div>`;
  const parts=e.parts||[e];
- return`<div class="ex" id="${e.id}"><div class="n">${n}.</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||170}"></svg>`:''}`+parts.map((p,i)=>`<div class="sub" data-p="${i}">${e.parts?`<div>${p.sq}</div>`:''}<div class="row"><input type="text" inputmode="decimal" aria-label="תשובה" placeholder="${p.unit==='p'?'0.0000':'תשובה'}"><button class="pri" data-a="chk">בדיקה</button><button data-a="hint">רמז</button><button data-a="sol">פתרון מלא</button><span class="fbk"></span></div><div class="hint" hidden>${p.hint}</div><div class="sol" hidden><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.sfig?`<svg class="plot qfig" id="${e.id}s${i}" height="170"></svg>`:''}</div></div>`).join('')+`</div></div>`}
+ return`<div class="ex" id="${e.id}"><div class="n">${n==='★'?n:String(n).replace(/\.$/,'')+'.'}</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||170}"></svg>`:''}`+parts.map((p,i)=>`<div class="sub" data-p="${i}">${e.parts?`<div>${p.sq}</div>`:''}<div class="row"><input type="text" inputmode="decimal" aria-label="תשובה" placeholder="${p.unit==='p'?'0.0000':'תשובה'}"><button class="pri" data-a="chk">בדיקה</button><button data-a="hint">רמז</button><button data-a="sol">פתרון מלא</button><span class="fbk"></span></div><div class="hint" hidden>${p.hint}</div><div class="sol" hidden><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.sfig?`<svg class="plot qfig" id="${e.id}s${i}" height="170"></svg>`:''}</div></div>`).join('')+`</div></div>`}
 function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e.fig),obs(e.id+'f');if(e.fig2)plot(e.id+'g',e.fig2),obs(e.id+'g');
  if(done[e.id])el.classList.add('done');
  if(e.opts){el.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,ok=i===e.ans;b.classList.add(ok?'right':'wrong');const fb=el.querySelector('.fbk');fb.className='fbk '+(ok?'ok':'no');fb.textContent=ok?'נכון!':'לא בדיוק. נסו שוב, או קראו את ההסבר.';el.querySelector('.sol').hidden=false;if(e.afig&&!plots[e.id+'a']){plot(e.id+'a',e.afig);obs(e.id+'a')}if(ok){done[e.id]=1;save();el.classList.add('done');prog()}}));return}
@@ -853,9 +853,10 @@ function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e
   sub.querySelector('[data-a=hint]').addEventListener('click',()=>{const h=sub.querySelector('.hint');h.hidden=!h.hidden});
   sub.querySelector('[data-a=sol]').addEventListener('click',()=>{const s=sub.querySelector('.sol');s.hidden=!s.hidden;if(!s.hidden&&p.sfig){plot(e.id+'s'+idx,p.sfig);obs(e.id+'s'+idx)}});
  })}
+const NUMB={};const numOf=(set,i)=>NUMB[set]?NUMB[set](i):(i+1)+'.';
 function render(set,list){list.forEach(e=>{const f=typeof FIGS!=='undefined'&&FIGS[e.id];if(f)Object.assign(e,f)});sets[set]=list;const c=document.getElementById(set);
- const ansHTML=list.filter(e=>!e.opts).map((e,i)=>{const n=list.indexOf(e)+1;const parts=e.parts||[e];return`<b>${n}.</b> `+parts.map((p,j)=>(e.parts?['א','ב','ג','ד','ה','ו'][j]+'. ':'')+(p.show??fmtAns(p))).join('&nbsp; ')}).join('&emsp; ');
- c.innerHTML=list.map((e,i)=>exHTML(e,i+1)).join('')+(ansHTML?`<details class="ans"><summary>תשובות</summary><p>${ansHTML}</p></details>`:'');
+ const ansHTML=list.filter(e=>!e.opts).map((e,i)=>{const n=numOf(set,list.indexOf(e)).replace(/\.$/,'');const parts=e.parts||[e];return`<b>${n}.</b> `+parts.map((p,j)=>(e.parts?['א','ב','ג','ד','ה','ו'][j]+'. ':'')+(p.show??fmtAns(p))).join('&nbsp; ')}).join('&emsp; ');
+ c.innerHTML=list.map((e,i)=>exHTML(e,numOf(set,i))).join('')+(ansHTML?`<details class="ans"><summary>תשובות</summary><p>${ansHTML}</p></details>`:'');
  list.forEach(wire);prog()}
 const fmtAns=p=>p.unit==='p'?f4(p.a):fx(p.a);
 function prog(){document.querySelectorAll('.prog').forEach(el=>{const l=sets[el.dataset.set];if(!l)return;const k=l.filter(e=>done[e.id]).length;el.textContent=`${k} מתוך ${l.length} פתורים`})}
@@ -1219,6 +1220,8 @@ render('c6',[
  {id:'c6q4',q:'בשאלה "כמה תלמידים מתוך 1,200" יצאה הסתברות 0.0968. מה הצעד הבא?',opts:['לכתוב 0.0968 תלמידים','להכפיל: 1200 · 0.0968 ≈ 116 תלמידים','לחלק: 1200 / 0.0968'],ans:1,why:'הסתברות היא חלק מהקבוצה. כדי לדעת כמה זה בתלמידים, מכפילים בגודל הקבוצה.'},
  {id:'c6q5',q:'"10% מהנבחנים קיבלו מעל X". איזה z מתאים ל־X?',opts:['z ≈ −1.28','z ≈ 1.28','z ≈ 0.10'],ans:1,why:'מעל X יש 10%, אז מתחתיו 90%. בטבלה 0.90 נמצא ליד z = 1.28, חיובי כי X מעל הממוצע.'}
 ]);
+/* ---------- fixed numbering: one running number through the whole book, in page order ---------- */
+{let base=0;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
 /* ---------- table of contents ---------- */
 {
 const box=document.getElementById('tocList');let h='',n=0;
