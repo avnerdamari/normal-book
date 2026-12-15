@@ -1419,7 +1419,7 @@ render('e7',lb([
 const box=document.getElementById('exchips'),lab=document.querySelector('#exbar .exl'),groups=[];
 document.querySelectorAll('.exh').forEach(h=>{const pr=h.querySelector('.prog');if(!pr)return;const set=pr.dataset.set,l=sets[set];if(!l)return;
  const sec=h.closest('section.ch'),bk=h.classList.contains('bk'),k=sec&&sec.querySelector('.kicker'),num=(k&&k.textContent.match(/\d+/)||['?'])[0];
- const t=h.querySelector('h3').textContent,typ=bk?t.replace('עמוד','עמ׳'):/הבנה/.test(t)?'הבנה':/תרגילים/.test(t)?'תרגילים':'שאלות';
+ const t=h.querySelector('h3').textContent,typ=bk?t.replace('עמוד','עמ׳'):/הבנה/.test(t)?'הבנה':/תרגילים/.test(t)?'תרגילים':t.trim();
  if(!h.id)h.id='ex-'+set;groups.push({h,hid:h.id,sec,set,bk,num,typ,ex:l.map((e,i)=>({e,n:numOf(set,i).replace(/\.$/,'')}))})});
 const bkh=document.getElementById('booklet'),secs=[...document.querySelectorAll('section.ch')];
 let curSec=null,curG=null,showAll=false,btns=[];
@@ -1444,7 +1444,7 @@ function upd(){
  const as=box.querySelectorAll('a.eb');let cur=-1;
  btns.forEach((x,i)=>{const el=document.getElementById(x.e.id);if(el&&el.getBoundingClientRect().top<200)cur=i});
  btns.forEach((x,i)=>{const a=as[i];a.classList.toggle('full',!!done[x.e.id]);const el=document.getElementById(x.e.id);
-  const on=i===cur&&el.getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}})}
+  const on=i===cur&&el.getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on){const w=a.closest('.w'),ar=a.getBoundingClientRect(),wr=w.getBoundingClientRect();if(ar.left<wr.left||ar.right>wr.right)w.scrollLeft+=ar.left-wr.left-(wr.width-ar.width)/2}}})}
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;upd()})},{passive:true});document.addEventListener('click',()=>setTimeout(upd,50));upd();
 }
 /* ---------- side TOC + orientation map ---------- */
