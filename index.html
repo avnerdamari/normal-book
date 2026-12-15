@@ -497,19 +497,19 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 
  <div class="lab" id="lab-compare">
   <div class="lt">מעבדה 4ג: מי הצליח יותר? השוואה בעזרת z</div>
-  <p>טל ניגשה לשני מבחנים. בכל מבחן ממוצע אחר וסטיית תקן אחרת. שנו את המספרים וגלו באיזה מבחן היא הצליחה יותר <b>ביחס לשאר הכיתה</b>.</p>
+  <p>טל ניגשה לשני מבחנים. בכל מבחן ממוצע אחר וסטיית תקן אחרת. שנו את המספרים וגלו באיזה מבחן היא הצליחה יותר <b>ביחס לשאר הכיתה</b>. שני הגרפים מצוירים על אותו ציר ובאותו קנה מידה, ולכן רואים את ההבדל: באנגלית סטיית התקן קטנה, והעקומה <b>גבוהה וצרה</b> (רוב הכיתה קיבלה ציונים קרובים לממוצע). במתמטיקה סטיית התקן גדולה, והעקומה <b>נמוכה ורחבה</b> (הציונים מפוזרים).</p>
   <div class="two">
    <div class="ctl" style="grid-template-columns:1fr">
     <b style="color:var(--ink2)">מבחן במתמטיקה</b>
     <label>ממוצע = <output id="cAmo">75</output><input type="range" id="cAm" min="40" max="95" value="75"></label>
-    <label>סטיית תקן = <output id="cAso">5</output><input type="range" id="cAs" min="2" max="20" value="5"></label>
+    <label>סטיית תקן = <output id="cAso">10</output><input type="range" id="cAs" min="2" max="20" value="10"></label>
     <label>הציון של טל = <output id="cAxo">85</output><input type="range" id="cAx" min="0" max="100" value="85"></label>
    </div>
    <div class="ctl" style="grid-template-columns:1fr">
     <b style="color:var(--ink2)">מבחן באנגלית</b>
     <label>ממוצע = <output id="cBmo">70</output><input type="range" id="cBm" min="40" max="95" value="70"></label>
     <label>סטיית תקן = <output id="cBso">4</output><input type="range" id="cBs" min="2" max="20" value="4"></label>
-    <label>הציון של טל = <output id="cBxo">80</output><input type="range" id="cBx" min="0" max="100" value="80"></label>
+    <label>הציון של טל = <output id="cBxo">78</output><input type="range" id="cBx" min="0" max="100" value="78"></label>
    </div>
   </div>
   <div class="two">
@@ -1195,7 +1195,8 @@ const ids=['cAm','cAs','cAx','cBm','cBs','cBx'],el={};ids.forEach(i=>el[i]=docum
 function cmp(){ids.forEach(i=>document.getElementById(i+'o').value=el[i].value);
  const A={m:+el.cAm.value,s:+el.cAs.value,x:+el.cAx.value,c:'vl2',tc:'b'},B={m:+el.cBm.value,s:+el.cBs.value,x:+el.cBx.value};
  const zA=(A.x-A.m)/A.s,zB=(B.x-B.m)/B.s;
- const one=(id,o,t)=>plot(id,{m:o.m,s:o.s,lo:o.m-4*o.s,hi:o.m+4*o.s,shade:[[-1e9,o.x]],vl:[{x:o.x,lab:t,c:o.c,tc:o.tc}],axes:[{t:'ציון',ticks:sdTicks(o.m,o.s,3,v=>fx(v))}]});
+ const lo=Math.max(0,Math.min(A.m-3.6*A.s,B.m-3.6*B.s)),hi=Math.min(100,Math.max(A.m+3.6*A.s,B.m+3.6*B.s)),ym=Math.max(pdf(0,0,A.s),pdf(0,0,B.s))*1.08;
+ const one=(id,o,t)=>plot(id,{m:o.m,s:o.s,lo,hi,ym,shade:[[-1e9,o.x]],vl:[{x:o.x,lab:t,c:o.c,tc:o.tc}],axes:[{t:'ציון',ticks:sdTicks(o.m,o.s,3,v=>fx(v))}]});
  one('cAp',A,'מתמטיקה');one('cBp',B,'אנגלית');
  const cl=v=>Math.max(-3.9,Math.min(3.9,v));
  plot('cZp',{lo:-4,hi:4,vl:[{x:cl(zA),lab:'מתמטיקה',c:'vl2',tc:'b',top:1},{x:cl(zB),lab:'אנגלית',c:'vl'}],axes:[{...zAxis(0,1,4),t:'z'}]});
