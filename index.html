@@ -154,6 +154,9 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 #exchips a i{font-style:normal;font-size:12px;color:var(--ok);font-weight:700}
 #exchips a.on{border-color:var(--hot);background:var(--hotf)}
 #exchips a.full{border-color:var(--ok)}
+#exchips:not(.all) a:not(.bkchip) .pn{display:none}
+#exchips .none{flex:none;color:var(--mut);font-size:14px;padding:5px 4px}
+#exchips a.allchip{color:var(--ink2);border-style:dashed;font-weight:600}
 #exchips a.bkchip{border-color:var(--blue);background:var(--pale);font-weight:800}#exchips a.bkchip .pn{background:none;font-size:15px}
 .backb{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}#backFloat{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:10px 20px}#backTop{margin:8px 0}.flash{animation:fl 2s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--hot)}100%{box-shadow:0 0 0 0 transparent}}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--hot)}}.tlink{font-size:15px;font-weight:600;color:var(--blue)}
 .dr,.db{display:inline-block;min-width:1.6em;text-align:center;border-radius:5px;color:#fff;font-weight:700;padding:0 4px;line-height:1.5}.dr{background:#d62828}.db{background:#2340c8}.dt{border-collapse:collapse;margin:10px 0;direction:rtl;font-variant-numeric:tabular-nums}.dt th,.dt td{border:1px solid var(--line);padding:4px 10px;text-align:center}.dt .thr{background:#d62828;color:#fff}.dt .thb{background:#2340c8;color:#fff}.dt td.s7{background:var(--hotf);font-weight:800}
@@ -1346,19 +1349,37 @@ Object.entries(BK).forEach(([pg,list])=>{list.forEach(e=>e.parts.forEach(p=>{p.l
 }
 /* ---------- fixed numbering: one running number through the whole book, in page order ---------- */
 {let base=0;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
-/* ---------- exercises bar (top) ---------- */
+/* ---------- exercises bar (top): shows only the exercises of the current chapter ---------- */
 {
-const box=document.getElementById('exchips'),items=[];
-document.querySelectorAll('.exh:not(.bk)').forEach(h=>{const pr=h.querySelector('.prog');if(!pr)return;const set=pr.dataset.set,l=sets[set];if(!l)return;
- const sec=h.closest('section.ch'),k=sec&&sec.querySelector('.kicker'),num=(k&&k.textContent.match(/\d+/)||['?'])[0];
- if(!h.id)h.id='ex-'+set;const t=h.querySelector('h3').textContent,typ=/תרגילים/.test(t)&&!/הבנה/.test(t)?'תרגילים':/הבנה/.test(t)?'הבנה':'שאלות';
+const box=document.getElementById('exchips'),lab=document.querySelector('#exbar .exl'),items=[];
+document.querySelectorAll('.exh').forEach(h=>{const pr=h.querySelector('.prog');if(!pr)return;const set=pr.dataset.set,l=sets[set];if(!l)return;
+ const sec=h.closest('section.ch'),bk=h.classList.contains('bk'),k=sec&&sec.querySelector('.kicker'),num=(k&&k.textContent.match(/\d+/)||['?'])[0];
+ if(!h.id)h.id='ex-'+set;const t=h.querySelector('h3').textContent,typ=bk?t.replace('עמוד','עמ׳'):/תרגילים/.test(t)&&!/הבנה/.test(t)?'תרגילים':/הבנה/.test(t)?'הבנה':'שאלות';
  const a=NUMB[set]?NUMB[set](0):'1',b=NUMB[set]?NUMB[set](l.length-1):String(l.length);
- items.push({h,set,html:`<a href="#${h.id}" data-set="${set}" title="${t}"><span class="pn">${num}</span>${typ} <small dir="ltr">${a}–${b}</small><i></i></a>`})});
-{const bh=document.getElementById('booklet'),bs=Object.keys(sets).filter(k=>/^bk/.test(k));items.push({h:bh,sets:bs,html:`<a href="#booklet" class="bkchip" title="תרגילים מהחוברת"><span class="pn">📘</span>מהחוברת <i></i></a>`})}
-box.innerHTML=items.map(x=>x.html).join('');
-function upd(){let cur=-1;items.forEach((x,i)=>{if(x.h.getBoundingClientRect().top<160)cur=i});
- items.forEach((x,i)=>{const a=box.children[i],l=x.sets?x.sets.flatMap(k=>sets[k]):sets[x.set],d=l.filter(e=>done[e.id]).length;a.querySelector('i').textContent=d===l.length?'✓':d?d+'/'+l.length:'';a.classList.toggle('full',d===l.length);
-  const on=i===cur&&(x.sets?x.h:x.h.parentElement).getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}})}
+ items.push({h,sec,set,bk,html:`<a href="#${h.id}" data-set="${set}" title="${t}">${bk?'':`<span class="pn">${num}</span>`}${typ} <small dir="ltr">${a===b?a:a+'–'+b}</small><i></i></a>`})});
+const bkh=document.getElementById('booklet'),bkSets=items.filter(x=>x.bk).map(x=>x.set);
+const bkItem={h:bkh,sec:bkh,sets:bkSets,chip:true,html:`<a href="#booklet" class="bkchip" title="תרגילים מהחוברת"><span class="pn">📘</span>מהחוברת <i></i></a>`};
+const allItem={chip:true,html:`<a href="#" class="allchip" title="הצגת כל התרגילים בספר">הכל ▾</a>`};
+const secs=[...document.querySelectorAll('section.ch')];
+let curSec=null,showAll=false,shown=[];
+const lbl=sec=>{if(!sec)return'';if(sec.id==='booklet')return'החוברת';const k=sec.querySelector('.kicker');if(k)return k.textContent.split('·')[0].trim();const h=sec.querySelector('h2');return h?h.textContent.trim():''};
+function build(){
+ const inBk=curSec===bkh;
+ let mine=showAll?items.filter(x=>!x.bk):items.filter(x=>x.sec===curSec);
+ shown=[...mine];if(!inBk&&!showAll)shown.push(bkItem);if(showAll)shown.push(bkItem);shown.push(allItem);
+ box.classList.toggle('all',showAll);lab.textContent=showAll?'✎ כל התרגילים:':`✎ תרגילים · ${lbl(curSec)}:`;
+ box.innerHTML=(mine.length||showAll?'':'<span class="none">אין תרגילים בחלק הזה</span>')+shown.map(x=>x.html).join('');
+ box.querySelector('.allchip').textContent=showAll?'רק הפרק הזה ▴':'הכל ▾';
+ box.querySelector('.allchip').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showAll=!showAll;build();upd()});
+ box.querySelectorAll('a:not(.allchip)').forEach(a=>a.addEventListener('click',()=>{if(showAll){showAll=false;setTimeout(()=>{build();upd()},400)}}));
+}
+function upd(){
+ let s=secs[0];secs.forEach(x=>{if(x.getBoundingClientRect().top<160)s=x});
+ if(s!==curSec){curSec=s;if(!showAll)build();document.querySelector('#exbar .w').scrollLeft=0}
+ let cur=-1;shown.forEach((x,i)=>{if(x.h&&!x.chip&&x.h.getBoundingClientRect().top<160)cur=i});
+ const as=box.querySelectorAll('a');
+ shown.forEach((x,i)=>{const a=as[i];if(!x.h&&!x.sets)return;const l=x.sets?x.sets.flatMap(k=>sets[k]):sets[x.set],d=l.filter(e=>done[e.id]).length;a.querySelector('i').textContent=d===l.length?'✓':d?d+'/'+l.length:'';a.classList.toggle('full',d===l.length);
+  const on=i===cur&&x.h.parentElement.getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}})}
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;upd()})},{passive:true});document.addEventListener('click',()=>setTimeout(upd,50));upd();
 }
 /* ---------- side TOC + orientation map ---------- */
