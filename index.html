@@ -21,7 +21,7 @@ h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;margin:0}
 h2{font-size:clamp(28px,4vw,40px);margin:0 0 6px}
 h3{font-size:22px;margin:28px 0 10px}
 p{margin:8px 0}
-.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}html{scroll-padding-top:60px;scroll-behavior:smooth}
 .w{max-width:1100px;margin:0 auto;padding:0 18px}
 .ltr,.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
 .f{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.05em}
@@ -143,6 +143,17 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 #sideList ul a.on{background:var(--hotf);font-weight:700}
 #side .sd-f{margin-top:10px}
 @media print{#side,#sideTab{display:none}}
+#exbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+#exbar .w{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:thin}
+#exbar .exl{flex:none;color:var(--ink2);font-size:15px;margin-inline-end:4px}
+#exchips{display:flex;gap:6px}
+#exchips a{flex:none;display:flex;align-items:center;gap:5px;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+#exchips a:hover{background:var(--pale)}
+#exchips a .pn{background:var(--blue);color:#fff;border-radius:999px;min-width:20px;text-align:center;font-size:12px;padding:0 4px}
+#exchips a small{color:var(--mut);font-weight:600}
+#exchips a i{font-style:normal;font-size:12px;color:var(--ok);font-weight:700}
+#exchips a.on{border-color:var(--hot);background:var(--hotf)}
+#exchips a.full{border-color:var(--ok)}
 .backb{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}#backFloat{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:10px 20px}#backTop{margin:8px 0}.flash{animation:fl 2s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--hot)}100%{box-shadow:0 0 0 0 transparent}}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--hot)}}.tlink{font-size:15px;font-weight:600;color:var(--blue)}
 .dr,.db{display:inline-block;min-width:1.6em;text-align:center;border-radius:5px;color:#fff;font-weight:700;padding:0 4px;line-height:1.5}.dr{background:#d62828}.db{background:#2340c8}.dt{border-collapse:collapse;margin:10px 0;direction:rtl;font-variant-numeric:tabular-nums}.dt th,.dt td{border:1px solid var(--line);padding:4px 10px;text-align:center}.dt .thr{background:#d62828;color:#fff}.dt .thb{background:#2340c8;color:#fff}.dt td.s7{background:var(--hotf);font-weight:800}
 </style>
@@ -162,6 +173,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 </header>
 
 
+<nav id="exbar" aria-label="תרגילים"><div class="w"><b class="exl">✎ תרגילים:</b><span id="exchips"></span></div></nav>
 <main>
 
 <!-- ============ CH0 ============ -->
@@ -1242,13 +1254,27 @@ render('c6',[
 ]);
 /* ---------- fixed numbering: one running number through the whole book, in page order ---------- */
 {let base=0;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
+/* ---------- exercises bar (top) ---------- */
+{
+const box=document.getElementById('exchips'),items=[];
+document.querySelectorAll('.exh').forEach(h=>{const pr=h.querySelector('.prog');if(!pr)return;const set=pr.dataset.set,l=sets[set];if(!l)return;
+ const sec=h.closest('section.ch'),k=sec&&sec.querySelector('.kicker'),num=(k&&k.textContent.match(/\d+/)||['?'])[0];
+ if(!h.id)h.id='ex-'+set;const t=h.querySelector('h3').textContent,typ=/תרגילים/.test(t)&&!/הבנה/.test(t)?'תרגילים':/הבנה/.test(t)?'הבנה':'שאלות';
+ const a=NUMB[set]?NUMB[set](0):'1',b=NUMB[set]?NUMB[set](l.length-1):String(l.length);
+ items.push({h,set,html:`<a href="#${h.id}" data-set="${set}" title="${t}"><span class="pn">${num}</span>${typ} <small dir="ltr">${a}–${b}</small><i></i></a>`})});
+box.innerHTML=items.map(x=>x.html).join('');
+function upd(){let cur=-1;items.forEach((x,i)=>{if(x.h.getBoundingClientRect().top<160)cur=i});
+ items.forEach((x,i)=>{const a=box.children[i],l=sets[x.set],d=l.filter(e=>done[e.id]).length;a.querySelector('i').textContent=d===l.length?'✓':d?d+'/'+l.length:'';a.classList.toggle('full',d===l.length);
+  const on=i===cur&&x.h.parentElement.getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}})}
+let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;upd()})},{passive:true});document.addEventListener('click',()=>setTimeout(upd,50));upd();
+}
 /* ---------- side TOC + orientation map ---------- */
 {
 const side=document.getElementById('side'),tab=document.getElementById('sideTab'),list=document.getElementById('sideList'),map=document.getElementById('map');
 const chs=[];let n=0;
 document.querySelectorAll('section.ch').forEach(sec=>{
  const k=sec.querySelector('.kicker'),t=sec.querySelector('h2');if(!t)return;
- const subs=[];sec.querySelectorAll('.theory h4, .lab .lt, .exh h3').forEach(e=>{const host=e.closest('.theory,.lab,.exh');if(!host.id)host.id=sec.id+'-s'+(++n);
+ const subs=[];sec.querySelectorAll('.theory h4, .lab .lt').forEach(e=>{const host=e.closest('.theory,.lab,.exh');if(!host.id)host.id=sec.id+'-s'+(++n);
   if(e.matches('.theory h4')&&host.querySelector('h4')!==e)return;if(subs.some(x=>x.el===host))return;subs.push({el:host,t:e.textContent})});
  const setIds=[...sec.querySelectorAll('[id]')].map(e=>e.id).filter(id=>sets[id]);
  const num=(k&&k.textContent.match(/\d+/)||[''])[0];
