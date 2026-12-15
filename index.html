@@ -21,7 +21,7 @@ h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;margin:0}
 h2{font-size:clamp(28px,4vw,40px);margin:0 0 6px}
 h3{font-size:22px;margin:28px 0 10px}
 p{margin:8px 0}
-.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
 .w{max-width:1100px;margin:0 auto;padding:0 18px}
 .ltr,.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
 .f{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.05em}
@@ -160,17 +160,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <div class="hero"><svg class="plot" id="heroP" height="250"></svg></div>
  </div>
 </header>
-<nav aria-label="פרקים"><div class="w">
- <a href="#" id="navToc">☰ תוכן ומפה</a>
- <a href="#ch0"><b>0</b> מהי התפלגות?</a>
- <a href="#ch1"><b>1</b> מהי התפלגות נורמלית</a>
- <a href="#ch2"><b>2</b> ההתפלגות הסטנדרטית והטבלה</a>
- <a href="#ch3"><b>3</b> שטח מימין ושטח בין</a>
- <a href="#ch4"><b>4</b> ציון תקן: הקשר</a>
- <a href="#ch5"><b>5</b> מהשטח אל הערך</a>
- <a href="#ch6"><b>6</b> תרגול מסכם</a>
- <a href="#table">טבלת z</a>
-</div></nav>
+
 
 <main>
 
@@ -1269,10 +1259,10 @@ const open=pin=>{side.classList.add('open');side.setAttribute('aria-hidden','fal
 const close=()=>{side.classList.remove('open');side.setAttribute('aria-hidden','true');tab.setAttribute('aria-expanded','false');pinned=false};
 tab.addEventListener('click',()=>side.classList.contains('open')?close():open(true));
 document.getElementById('sideX').addEventListener('click',close);
-document.getElementById('navToc').addEventListener('click',e=>{e.preventDefault();open(true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('mousemove',e=>{if(!side.classList.contains('open')&&e.clientX>=innerWidth-14&&innerWidth>700)open(false)});
-side.addEventListener('mouseleave',()=>{if(!pinned)close()});
+side.addEventListener('mouseleave',close);
+document.addEventListener('pointerdown',e=>{if(side.classList.contains('open')&&!side.contains(e.target)&&!tab.contains(e.target))close()});
 side.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(innerWidth<900||!pinned)setTimeout(close,120)});
 const solved=c=>{let d=0,t=0;c.setIds.forEach(id=>{const l=sets[id];t+=l.length;d+=l.filter(e=>done[e.id]).length});return[d,t]};
 let lastCur=-1,lastSub='';
