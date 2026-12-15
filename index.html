@@ -1347,8 +1347,8 @@ const BK={
 };
 Object.entries(BK).forEach(([pg,list])=>{list.forEach(e=>e.parts.forEach(p=>{p.lbl=((p.sq||'').match(/^<b>(.*?)<\/b>/)||['',''])[1]}));const set='bk'+pg;NUMB[set]=i=>String(list[i].n);render(set,list)});
 }
-/* ---------- fixed numbering: one running number through the whole book, in page order ---------- */
-{let base=0;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
+/* ---------- fixed numbering: each chapter numbered from 1, running across its sets ---------- */
+{let base=0,sec=null;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const S=el.closest('section.ch');if(S!==sec){sec=S;base=0}const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
 /* ---------- exercises bar (top): shows only the exercises of the current chapter ---------- */
 {
 const box=document.getElementById('exchips'),lab=document.querySelector('#exbar .exl'),items=[];
@@ -1362,7 +1362,7 @@ const bkItem={h:bkh,sec:bkh,sets:bkSets,chip:true,html:`<a href="#booklet" class
 const allItem={chip:true,html:`<a href="#" class="allchip" title="הצגת כל התרגילים בספר">הכל ▾</a>`};
 const secs=[...document.querySelectorAll('section.ch')];
 let curSec=null,showAll=false,shown=[];
-const lbl=sec=>{if(!sec)return'';if(sec.id==='booklet')return'החוברת';const k=sec.querySelector('.kicker');if(k)return k.textContent.split('·')[0].trim();const h=sec.querySelector('h2');return h?h.textContent.trim():''};
+const lbl=sec=>{if(!sec)return'';if(sec.id==='booklet')return'החוברת';if(sec.id==='table')return'טבלת z';const k=sec.querySelector('.kicker');if(k)return k.textContent.split('·')[0].trim();const h=sec.querySelector('h2');return h?h.textContent.trim():''};
 function build(){
  const inBk=curSec===bkh;
  let mine=showAll?items.filter(x=>!x.bk):items.filter(x=>x.sec===curSec);
