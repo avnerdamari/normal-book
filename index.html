@@ -24,7 +24,8 @@ p{margin:8px 0}
 .scroll{overflow-x:auto}html{scroll-padding-top:60px;scroll-behavior:smooth}
 .w{max-width:1100px;margin:0 auto;padding:0 18px}
 .ltr,.f{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
-.f{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.05em}
+.f{font-family:"Cambria Math","Times New Roman",serif;font-style:normal;font-size:1.05em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.2;font-size:.95em;direction:ltr;white-space:nowrap}.fr>.nu{border-bottom:1.5px solid currentColor;padding:0 .25em .05em}.fr>.de{padding:.05em .25em 0}
 .fb{display:block;text-align:center;font-size:1.25em;margin:12px 0}
 header{background:var(--band);color:var(--bandink)}
 header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:28px}
@@ -64,7 +65,7 @@ input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);
 .plot .vl{stroke:var(--hot);stroke-width:2}
 .plot .ml{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}
 .plot .zt text,.plot text.z{fill:var(--ink2);font-weight:700}
-.plot text.h{fill:var(--ink2);font-weight:800}.plot text.b{fill:var(--ink2);font-weight:800}.plot .b1{fill:light-dark(rgba(35,64,200,.42),rgba(125,147,255,.5))}.plot .b2{fill:light-dark(rgba(35,64,200,.24),rgba(125,147,255,.3))}.plot .b3{fill:light-dark(rgba(35,64,200,.11),rgba(125,147,255,.15))}.plot text.cap{fill:var(--ink);font-size:15px;font-weight:600}.plot text.axt{fill:var(--ink2);font-size:19px;font-weight:800;font-style:italic}.plot tspan.sv{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-size:1.3em;font-weight:700}.plot text.lw{fill:var(--ink2);font-weight:800}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
+.plot text.h{fill:var(--ink2);font-weight:800}.plot text.b{fill:var(--ink2);font-weight:800}.plot .b1{fill:light-dark(rgba(35,64,200,.42),rgba(125,147,255,.5))}.plot .b2{fill:light-dark(rgba(35,64,200,.24),rgba(125,147,255,.3))}.plot .b3{fill:light-dark(rgba(35,64,200,.11),rgba(125,147,255,.15))}.plot text.cap{fill:var(--ink);font-size:15px;font-weight:600}.plot text.axt{fill:var(--ink2);font-size:19px;font-weight:800;font-style:normal}.plot tspan.sv{font-family:'Times New Roman',Georgia,serif;font-style:normal;font-size:1.3em;font-weight:700}.plot text.lw{fill:var(--ink2);font-weight:800}.plot .vl2{stroke:var(--blue);stroke-width:2.5}
 button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
 button.pri{background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -233,7 +234,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
    <li><b>סטיית תקן גדולה:</b> יש ילדים נמוכים מאוד וגבוהים מאוד, הם מפוזרים רחוק מהממוצע.</li>
   </ul>
   <p>בכיתה שלנו <span class="f">S ≈ 6</span> ס״מ: ילד "רגיל" רחוק מהממוצע בערך 6 ס״מ, למעלה או למטה. כשנכתוב <span class="f">+1S</span> נתכוון ל"סטיית תקן אחת מעל הממוצע" (כאן <span class="f">141.6 + 6 ≈ 147.6</span>), ו־<span class="f">−2S</span> פירושו "שתי סטיות תקן מתחת לממוצע".</p>
-  <p class="note">למי שרוצה את החישוב: מחשבים לכל ילד כמה הוא רחוק מהממוצע, מעלים בריבוע, עושים ממוצע לריבועים ומוציאים שורש: <span class="f">S = √( Σ(x − x̄)² / n )</span>. בספר הזה לא נצטרך לחשב את זה, רק להבין מה זה אומר.</p>
+  <p class="note">למי שרוצה את החישוב: מחשבים לכל ילד כמה הוא רחוק מהממוצע, מעלים בריבוע, עושים ממוצע לריבועים ומוציאים שורש: <span class="f">S = √<span class="fr"><span class="nu">Σ(x − x̄)²</span><span class="de">n</span></span></span>. בספר הזה לא נצטרך לחשב את זה, רק להבין מה זה אומר.</p>
  </div>
 
  <div class="lab">
@@ -1513,6 +1514,23 @@ const gens={
 gens.g6=()=>pick([gens.g3,gens.g4,gens.g4,gens.g5,gens.g5])();
 document.querySelectorAll('[data-gen]').forEach(b=>b.addEventListener('click',()=>addGen(b.dataset.gen,gens[b.dataset.gen]())));
 document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.ex.done').forEach(e=>e.classList.remove('done'));prog()});
+}
+
+/* ---------- stacked fractions: turn "a / b" in formulas into a real fraction ---------- */
+{
+const T_='A-Za-z0-9\u0304',tok=`[−-]?[${T_}](?:[${T_}.,]*[${T_}])?`,grp='\\([^()]*\\)';
+const FR=new RegExp(`(${grp}|${tok}) \\/ (${grp}|${tok})`,'g');
+const RUN=new RegExp(`(?:[−${T_}(][${T_}.,()=−+·≈ ]*)?[${T_})] \\/ [(${T_}−](?:[${T_}.,()=−+·≈ ]*[${T_})])?`,'g');
+const strip=g=>g[0]==='('&&g[g.length-1]===')'?g.slice(1,-1):g;
+const frac=t=>t.replace(FR,(m,a,b)=>`<span class="fr"><span class="nu">${strip(a)}</span><span class="de">${strip(b)}</span></span>`);
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function fixNode(n){const par=n.parentNode;if(!par||!par.closest||par.closest('svg,script,style,textarea,.fr,#exbar,option'))return;
+ const t=n.nodeValue;if(!/ \/ /.test(t))return;const inF=!!par.closest('.f');
+ const html=esc(t).replace(RUN,r=>inF?frac(r):`<span class="f">${frac(r)}</span>`);if(html===esc(t))return;
+ const tp=document.createElement('template');tp.innerHTML=html;par.replaceChild(tp.content,n)}
+function fixAll(root){if(root.nodeType===3){fixNode(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())if(/ \/ /.test(w.currentNode.nodeValue))l.push(w.currentNode);l.forEach(fixNode)}
+fixAll(document.body);
+new MutationObserver(ms=>ms.forEach(m=>{m.addedNodes.forEach(fixAll);if(m.type==='characterData')fixNode(m.target)})).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 </script>
 </body>
