@@ -115,6 +115,34 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 .tc ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
 .tc li{margin:3px 0}.tc a{color:var(--ink)}#toc a{text-underline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;direction:ltr;justify-content:flex-end}.chips span{min-width:44px;text-align:center;padding:4px 6px;border-radius:8px;border:1.5px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}.chips span.in{background:var(--hot);border-color:var(--hot);color:#14205a}
+#side{position:fixed;top:0;right:0;bottom:0;width:min(330px,88vw);z-index:40;background:var(--bg);border-left:2px solid var(--blue);box-shadow:-6px 0 24px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .22s ease;overflow-y:auto;padding:0 14px 20px}
+#side.open{transform:none}
+#side .sd-h{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;border-bottom:1px solid var(--line);z-index:1}
+#side .sd-h button{border:0;background:none;font-size:20px;padding:4px 8px;cursor:pointer;color:var(--ink)}
+#sideTab{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:35;border:2px solid var(--blue);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--blue);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:-2px 2px 10px rgba(0,0,0,.12);font:700 15px Assistant,sans-serif}
+#sideTab b{font-size:13px;background:var(--blue);color:#fff;border-radius:999px;min-width:22px;padding:1px 4px}
+#map{margin:12px 0}
+#map .bar{height:10px;border-radius:999px;background:var(--pale);overflow:hidden;border:1px solid var(--line)}
+#map .bar i{display:block;height:100%;background:var(--blue)}
+#map .mt{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:4px}
+#map .here{margin-top:8px;font-size:15px;background:var(--pale);border-radius:10px;padding:8px 10px}
+#sideList{list-style:none;margin:6px 0;padding:0;position:relative}
+#sideList:before{content:"";position:absolute;right:10px;top:10px;bottom:10px;width:2px;background:var(--line)}
+#sideList>li{position:relative;padding:4px 30px 4px 0}
+#sideList>li .dot{position:absolute;right:3px;top:9px;width:16px;height:16px;border-radius:50%;border:2px solid var(--blue);background:var(--bg)}
+#sideList>li.past .dot{background:var(--blue)}
+#sideList>li.cur .dot{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 4px var(--hotf)}
+#sideList .ch-a{display:block;color:var(--ink);text-decoration:none;font-weight:700;padding:4px 0;line-height:1.35}
+#sideList .ch-a small{display:block;color:var(--blue);font-size:13px}
+#sideList .ch-a em{font-style:normal;float:left;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+#sideList li.cur>.ch-a{color:var(--hot)}
+#sideList ul{list-style:none;margin:2px 0 6px;padding:0 4px 0 0;display:none}
+#sideList li.cur ul,#sideList li.exp ul{display:block}
+#sideList ul a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:3px 8px;border-radius:6px;line-height:1.3}
+#sideList ul a:hover{background:var(--pale)}
+#sideList ul a.on{background:var(--hotf);font-weight:700}
+#side .sd-f{margin-top:10px}
+@media print{#side,#sideTab{display:none}}
 .backb{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}#backFloat{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:10px 20px}#backTop{margin:8px 0}.flash{animation:fl 2s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--hot)}100%{box-shadow:0 0 0 0 transparent}}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--hot)}}.tlink{font-size:15px;font-weight:600;color:var(--blue)}
 .dr,.db{display:inline-block;min-width:1.6em;text-align:center;border-radius:5px;color:#fff;font-weight:700;padding:0 4px;line-height:1.5}.dr{background:#d62828}.db{background:#2340c8}.dt{border-collapse:collapse;margin:10px 0;direction:rtl;font-variant-numeric:tabular-nums}.dt th,.dt td{border:1px solid var(--line);padding:4px 10px;text-align:center}.dt .thr{background:#d62828;color:#fff}.dt .thb{background:#2340c8;color:#fff}.dt td.s7{background:var(--hotf);font-weight:800}
 </style>
@@ -133,7 +161,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
  </div>
 </header>
 <nav aria-label="פרקים"><div class="w">
- <a href="#toc">תוכן עניינים</a>
+ <a href="#" id="navToc">☰ תוכן ומפה</a>
  <a href="#ch0"><b>0</b> מהי התפלגות?</a>
  <a href="#ch1"><b>1</b> מהי התפלגות נורמלית</a>
  <a href="#ch2"><b>2</b> ההתפלגות הסטנדרטית והטבלה</a>
@@ -145,12 +173,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 </div></nav>
 
 <main>
-<section id="toc"><div class="w">
- <h2>תוכן עניינים</h2>
- <p class="lead">כל פרק בנוי מעיוני, מעבדה שאפשר לשחק בה, תרגילי הבנה ותרגילים. אפשר לקפוץ ישר לכל סעיף.</p>
- <div id="tocList" class="tocg"></div>
- <p><a href="#table">טבלת ההתפלגות הנורמלית הסטנדרטית</a></p>
-</div></section>
+
 <!-- ============ CH0 ============ -->
 <section class="ch" id="ch0"><div class="w">
  <div class="kicker">פרק 0 · מתחילים מהתחלה</div>
@@ -597,6 +620,13 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
  <div class="tblwrap" id="tbl"></div>
 </div></section>
 </main>
+<button id="sideTab" aria-label="פתיחת תוכן העניינים ומפת ההתמצאות" aria-expanded="false"><span>☰</span><b id="sideTabN">·</b></button>
+<aside id="side" aria-label="תוכן עניינים ומפת התמצאות" aria-hidden="true">
+ <div class="sd-h"><b>תוכן עניינים · איפה אני?</b><button id="sideX" aria-label="סגירה">✕</button></div>
+ <div id="map"></div>
+ <ol id="sideList"></ol>
+ <p class="sd-f"><a href="#table">טבלת z</a></p>
+</aside>
 <button class="backb" id="backFloat" hidden>↩ חזרה למקום שממנו יצאתי</button>
 <footer><div class="w">ספר אינטראקטיבי על התפלגות נורמלית, נכתב לפי המבנה והרמה של חוברת הלימוד: עיוני, דוגמה, פתרון, הערה, תרגילים ותשובות. ערכי הטבלה מחושבים במדויק ומעוגלים ל־4 ספרות. ההתקדמות שלכם נשמרת בדפדפן הזה בלבד. <button id="reset" style="margin-inline-start:8px">איפוס התקדמות</button></div></footer>
 
@@ -1222,16 +1252,45 @@ render('c6',[
 ]);
 /* ---------- fixed numbering: one running number through the whole book, in page order ---------- */
 {let base=0;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
-/* ---------- table of contents ---------- */
+/* ---------- side TOC + orientation map ---------- */
 {
-const box=document.getElementById('tocList');let h='',n=0;
+const side=document.getElementById('side'),tab=document.getElementById('sideTab'),list=document.getElementById('sideList'),map=document.getElementById('map');
+const chs=[];let n=0;
 document.querySelectorAll('section.ch').forEach(sec=>{
  const k=sec.querySelector('.kicker'),t=sec.querySelector('h2');if(!t)return;
  const subs=[];sec.querySelectorAll('.theory h4, .lab .lt, .exh h3').forEach(e=>{const host=e.closest('.theory,.lab,.exh');if(!host.id)host.id=sec.id+'-s'+(++n);
-  if(e.matches('.theory h4')&&host.querySelector('h4')!==e)return;
-  subs.push(`<li><a href="#${host.id}">${e.textContent}</a></li>`)});
- h+=`<div class="tc"><a class="tch" href="#${sec.id}"><span>${k?k.textContent:''}</span>${t.textContent}</a><ul>${subs.join('')}</ul></div>`});
-box.innerHTML=h;
+  if(e.matches('.theory h4')&&host.querySelector('h4')!==e)return;if(subs.some(x=>x.el===host))return;subs.push({el:host,t:e.textContent})});
+ const setIds=[...sec.querySelectorAll('[id]')].map(e=>e.id).filter(id=>sets[id]);
+ const num=(k&&k.textContent.match(/\d+/)||[''])[0];
+ chs.push({sec,num,k:k?k.textContent:'',t:t.textContent,subs,setIds})});
+list.innerHTML=chs.map((c,i)=>`<li data-i="${i}"><span class="dot"></span><a class="ch-a" href="#${c.sec.id}"><small>${c.k}</small>${c.t}<em data-c="${i}"></em></a><ul>${c.subs.map((s,j)=>`<li><a href="#${s.el.id}" data-s="${i}-${j}">${s.t}</a></li>`).join('')}</ul></li>`).join('');
+let pinned=false;
+const open=pin=>{side.classList.add('open');side.setAttribute('aria-hidden','false');tab.setAttribute('aria-expanded','true');if(pin)pinned=true;update()};
+const close=()=>{side.classList.remove('open');side.setAttribute('aria-hidden','true');tab.setAttribute('aria-expanded','false');pinned=false};
+tab.addEventListener('click',()=>side.classList.contains('open')?close():open(true));
+document.getElementById('sideX').addEventListener('click',close);
+document.getElementById('navToc').addEventListener('click',e=>{e.preventDefault();open(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('mousemove',e=>{if(!side.classList.contains('open')&&e.clientX>=innerWidth-14&&innerWidth>700)open(false)});
+side.addEventListener('mouseleave',()=>{if(!pinned)close()});
+side.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(innerWidth<900||!pinned)setTimeout(close,120)});
+const solved=c=>{let d=0,t=0;c.setIds.forEach(id=>{const l=sets[id];t+=l.length;d+=l.filter(e=>done[e.id]).length});return[d,t]};
+let lastCur=-1,lastSub='';
+function update(){
+ const y=120;let cur=0;chs.forEach((c,i)=>{if(c.sec.getBoundingClientRect().top<y)cur=i});
+ const c=chs[cur];let sub=-1;c.subs.forEach((s,j)=>{if(s.el.getBoundingClientRect().top<y)sub=j});
+ const H=document.documentElement.scrollHeight-innerHeight,pct=Math.max(0,Math.min(100,Math.round(scrollY/Math.max(1,H)*100)));
+ let D=0,TT=0;chs.forEach((ch,i)=>{const[d,t]=solved(ch);D+=d;TT+=t;const em=list.querySelector(`em[data-c="${i}"]`);if(em)em.textContent=t?`${d}/${t}`:''});
+ tab.querySelector('b').textContent=c.num||'·';
+ if(!side.classList.contains('open'))return;
+ [...list.children].forEach((li,i)=>{li.classList.toggle('cur',i===cur);li.classList.toggle('past',i<cur)});
+ list.querySelectorAll('a.on').forEach(a=>a.classList.remove('on'));if(sub>=0){const a=list.querySelector(`a[data-s="${cur}-${sub}"]`);if(a){a.classList.add('on');if(lastSub!==cur+'-'+sub)a.scrollIntoView({block:'nearest'})}}
+ lastSub=cur+'-'+sub;
+ map.innerHTML=`<div class="bar"><i style="width:${pct}%"></i></div><div class="mt"><span>קראת ${pct}% מהספר</span><span>פתרת ${D} מתוך ${TT}</span></div><div class="here">אתם כאן: <b>${c.k}</b> · ${c.t}${sub>=0?`<br>↳ ${c.subs[sub].t}`:''}</div>`;
+}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})},{passive:true});
+document.addEventListener('click',()=>setTimeout(update,50));
+update();
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)}
 }
 
