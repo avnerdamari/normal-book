@@ -69,6 +69,7 @@ button,.btn{font:600 16px Assistant,sans-serif;min-height:44px;padding:8px 16px;
 button.pri{background:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 select{font:16px Assistant,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.trf{margin-top:8px;display:grid;gap:8px}.trf .fl{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:18px;opacity:.6}.trf .fl.on{opacity:1;border:2px solid var(--blue);background:var(--pale)}.trf .fl b.k{display:block;font-size:14px;color:var(--mut);font-weight:700}.trf .fq{text-align:left}.trf .fq .f{display:inline-block;white-space:nowrap;margin-inline-end:.3em}.trf .say{font-size:17px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 .exh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 4px}
@@ -429,6 +430,9 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
    <li><span class="f">z</span> חיובי: הערך מעל הממוצע. <span class="f">z</span> שלילי: מתחת לממוצע. הממוצע עצמו מקבל <span class="f">z = 0</span>.</li>
    <li><span class="f">z = 1.5</span> פירושו "סטיית תקן וחצי מעל הממוצע".</li>
   </ul>
+  <p><b>ובכיוון ההפוך:</b> אם יודעים את ציון התקן <span class="f">z</span>, מוצאים את הערך המקורי:</p>
+  <p class="fb">x = x̄ + z · S</p>
+  <p>לדוגמה, גבהים עם ממוצע 170 ס"מ וסטיית תקן 8 ס"מ: לגובה 178 יש <span class="f">z = (178 − 170) / 8 = 1</span>, ולציון תקן <span class="f">z = −1.5</span> מתאים הגובה <span class="f">x = 170 + (−1.5) · 8 = 158</span>. במעבדה 4 למטה אפשר לראות את שני הכיוונים על הגרפים.</p>
   <h4>למה זה עובד?</h4>
   <p>החישוב <span class="f">x − x̄</span> <b>מזיז</b> את העקומה כך שהמרכז שלה יהיה ב־0. החלוקה ב־<span class="f">S</span> <b>מכווצת או מותחת</b> אותה כך שסטיית התקן תהיה 1. בשני הצעדים הצורה לא משתנה, ולכן החלק היחסי של השטח לא משתנה:</p>
   <div class="rule">השטח שמשמאל ל־<span class="f">x</span> בהתפלגות המקורית <b>שווה</b> לשטח שמשמאל ל־<span class="f">z</span> בהתפלגות הסטנדרטית.</div>
@@ -440,6 +444,19 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <p>ב. <span class="f">500 · 0.0668 = 33.4</span>, כלומר בערך <b>33 תפוחים</b>.</p>
   <h4>הערה</h4>
   <p>שלוש שאלות שונות, חישוב אחד: "מהי ההסתברות" עונים בשבר (0.0668), "איזה אחוז" עונים באחוזים (6.68%), ו"כמה" מכפילים בגודל הקבוצה.</p>
+ </div>
+
+ <div class="lab" id="lab-tr">
+  <div class="lt">מעבדה 4: המתרגם, מגבהים לציוני תקן ובחזרה</div>
+  <p>הגבהים של בני נוער מתפלגים נורמלית. <b>למעלה</b> העקומה של הגבהים בס"מ, <b>למטה</b> ההתפלגות הנורמלית הסטנדרטית. הקווים המקווקווים מחברים כל ערך למעלה לציון התקן שלו למטה: הממוצע עובר ל־0, ממוצע ועוד סטיית תקן אחת עובר ל־1, וכן הלאה. גררו את הנקודה בכל אחד מהגרפים, או השתמשו בסרגלים.</p>
+  <div class="seg" id="trd"><button data-d="x" aria-pressed="true">גובה ← ציון תקן</button><button data-d="z" aria-pressed="false">ציון תקן ← גובה</button></div>
+  <div class="ctl">
+   <label>ממוצע הגבהים <span class="f">x̄</span> = <output id="trmo">170</output> ס"מ<input type="range" id="trm" min="150" max="185" value="170"></label>
+   <label>סטיית התקן <span class="f">S</span> = <output id="trso">8</output> ס"מ<input type="range" id="trs" min="6" max="14" value="8"></label>
+   <label id="trvl"><span id="trvt">גובה <span class="f">x</span></span> = <output id="trvo" dir="ltr">178</output><input type="range" id="trv" min="130" max="210" step="0.5" value="178"></label>
+  </div>
+  <svg class="plot" id="trp" height="370" style="touch-action:none;cursor:pointer"></svg>
+  <div class="trf" id="trf"></div>
  </div>
 
  <div class="lab">
@@ -699,6 +716,66 @@ function lab3(){let a=+l3a.value,b=+l3b.value;l3ao.value=fz(a);l3bo.value=fz(b);
 [l3a,l3b].forEach(e=>e.addEventListener('input',lab3));
 document.querySelectorAll('#l3k button').forEach(b=>b.addEventListener('click',()=>{l3k=b.dataset.k;document.querySelectorAll('#l3k button').forEach(x=>x.setAttribute('aria-pressed',x===b));lab3()}));
 obs('l3p');lab3();
+
+/* ---------- lab 4: translator heights <-> z ---------- */
+{const $=id=>document.getElementById(id),trm=$('trm'),trs=$('trs'),trv=$('trv'),svg=$('trp');
+ let dir='x',xv=178,zv=1;
+ const LO=130,HI=210,ZL=-3.8,ZH=3.8;
+ function geo(){const W=svg.clientWidth||600;const pl=14,pr=26;return{W,pl,pr,Xt:v=>pl+(v-LO)/(HI-LO)*(W-pl-pr),Xb:v=>pl+(v-ZL)/(ZH-ZL)*(W-pl-pr),inv_t:px=>LO+(px-pl)/(W-pl-pr)*(HI-LO),inv_b:px=>ZL+(px-pl)/(W-pl-pr)*(ZH-ZL)}}
+ const yA=150,pt=16,yB0=212,yB=322,H=372;
+ function sync(){const m=+trm.value,s=+trs.value;if(dir==='x'){zv=(xv-m)/s}else{xv=m+zv*s}
+  trmo.value=m;trso.value=s;
+  if(dir==='x'){trvt.innerHTML='גובה '+F('x')+' (ס"מ)';trv.min=LO;trv.max=HI;trv.step=0.5;trv.value=xv;trvo.value=fx(xv)}
+  else{trvt.innerHTML='ציון תקן '+F('z');trv.min=-3.5;trv.max=3.5;trv.step=0.01;trv.value=zv;trvo.value=fz(zv).replace('-','−')}
+  drawTr();text()}
+ function drawTr(){const m=+trm.value,s=+trs.value,{W,pl,pr,Xt,Xb}=geo();
+  const ymT=pdf(0,0,6)*1.04,Yt=v=>yA-v/ymT*(yA-pt),Yb=v=>yB-v/(pdf(0)*1.06)*(yB-yB0);
+  const path=(f,X,Y,a,b,n=160)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return d};
+  const ft=x=>pdf(x,m,s),fb=x=>pdf(x);
+  const xc=Math.max(LO,Math.min(HI,xv)),zc=Math.max(ZL,Math.min(ZH,zv));
+  let g='';
+  // connectors
+  for(let k=-3;k<=3;k++){const a=m+k*s;if(a<LO||a>HI)continue;g+=`<line x1="${Xt(a)}" y1="${yA}" x2="${Xb(k)}" y2="${yB}" stroke="var(--mut)" stroke-width="1.1" stroke-dasharray="4 5" opacity=".7"/>`}
+  // shaded areas
+  g+=`<path class="sh" d="M${Xt(LO)} ${yA} ${path(ft,Xt,Yt,LO,xc,100).replace('M','L')} L${Xt(xc)} ${yA}Z"/>`;
+  g+=`<path class="sh" d="M${Xb(ZL)} ${yB} ${path(fb,Xb,Yb,ZL,zc,100).replace('M','L')} L${Xb(zc)} ${yB}Z"/>`;
+  g+=`<path class="cv" d="${path(ft,Xt,Yt,LO,HI,220)}"/><path class="cv" d="${path(fb,Xb,Yb,ZL,ZH)}"/>`;
+  // axes
+  g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${yA}" y2="${yA}"/><line class="ax" x1="${pl}" x2="${W-pr}" y1="${yB}" y2="${yB}"/>`;
+  g+=`<text class="axt" x="${W-2}" y="${yA+6}" text-anchor="end">x</text><text class="axt" x="${W-2}" y="${yB+6}" text-anchor="end">z</text>`;
+  const placed=[];
+  [0,1,-1,2,-2,3,-3].forEach(k=>{const a=m+k*s;if(a<LO||a>HI)return;const px=Xt(a);g+=`<line class="ax" x1="${px}" x2="${px}" y1="${yA}" y2="${yA+6}"/>`;
+   const w=String(a).length*9+6;if(placed.some(q=>Math.abs(q-px)<w))return;placed.push(px);
+   g+=`<text class="h" x="${px}" y="${yA+22}" text-anchor="middle" style="font-size:15px">${a}</text>`});
+  for(let k=-3;k<=3;k++){const px=Xb(k);g+=`<line class="ax" x1="${px}" x2="${px}" y1="${yB}" y2="${yB+6}"/><text class="z" x="${px}" y="${yB+22}" text-anchor="middle" style="font-size:16px">${k}</text>`}
+  // the point
+  const hx=Xt(xc),hz=Xb(zc);
+  g+=`<line x1="${hx}" y1="${yA}" x2="${hz}" y2="${yB}" stroke="var(--hot)" stroke-width="2.4"/>`;
+  g+=`<line class="vl" x1="${hx}" x2="${hx}" y1="${yA}" y2="${Yt(ft(xc))}"/><line class="vl" x1="${hz}" x2="${hz}" y1="${yB}" y2="${Yb(fb(zc))}"/>`;
+  g+=`<circle cx="${hx}" cy="${yA}" r="8" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"/><circle cx="${hz}" cy="${yB}" r="8" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"/>`;
+  const lab=(px,y,t)=>{const w=t.length*8.2+10,tx=Math.min(W-pr-w/2,Math.max(pl+w/2,px));return`<rect x="${tx-w/2}" y="${y-17}" width="${w}" height="22" rx="6" fill="var(--bg)" stroke="var(--hot)"/><text x="${tx}" y="${y}" text-anchor="middle" style="font-size:15px;font-weight:800;fill:var(--ink2)">${t}</text>`};
+  g+=lab(hx,Math.min(Yt(ft(xc)),yA-24)-8,'x = '+fx(xv));
+  g+=lab(hz,Math.min(Yb(fb(zc)),yB-24)-8,'z = '+fz(zv));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g}
+ const L=a=>'<div dir="ltr" class="fq">'+a.map(t=>'<span class="f">'+t+'</span>').join(' ')+'</div>';
+ const M=t=>String(t).replace('-','−'),P=t=>String(t).startsWith('-')?'('+M(t)+')':t;
+ function text(){const m=+trm.value,s=+trs.value,z=zv,x=xv,d=x-m;
+  const az=Math.abs(r2(z)),ab=az<0.005?'בדיוק בממוצע':((az===1?'סטיית תקן אחת':fx(az)+' סטיות תקן')+' '+(z>0?'מעל הממוצע':'מתחת לממוצע'));
+  const fx1=`<div class="fl${dir==='x'?' on':''}"><b class="k">מגובה לציון תקן (מזיזים ב־x̄, ואז מחלקים ב־S)</b>${L(['z = (x − x̄) / S',`= (${fx(x)} − ${m}) / ${s}`,`= ${M(fx(r2(d)))} / ${s}`,`= ${M(fz(z))}`])}</div>`;
+  const fx2=`<div class="fl${dir==='z'?' on':''}"><b class="k">מציון תקן לגובה (כופלים ב־S, ואז מוסיפים x̄)</b>${L(['x = x̄ + z · S',`= ${m} + ${P(fz(z))} · ${s}`,`= ${m} + ${P(fx(r2(r2(z)*s)))}`,`= ${fx(m+r2(z)*s)}`])}</div>`;
+  const say=`<div class="say">גובה ${F(fx(x))} ס"מ הוא <b>${ab}</b>. השטח שמשמאל לנקודה זהה בשני הגרפים: <b>${f4(T(z))}</b>, כלומר בערך ${(T(z)*100).toFixed(1)}% מבני הנוער נמוכים ממנו.</div>`;
+  trf.innerHTML=(dir==='x'?fx1+fx2:fx2+fx1)+say}
+ function setDir(d){dir=d;document.querySelectorAll('#trd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));sync()}
+ document.querySelectorAll('#trd button').forEach(b=>b.addEventListener('click',()=>setDir(b.dataset.d)));
+ [trm,trs].forEach(e=>e.addEventListener('input',sync));
+ trv.addEventListener('input',()=>{if(dir==='x')xv=+trv.value;else zv=+trv.value;sync()});
+ let drag=null;
+ const at=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*(geo().W/r.width),py=(ev.clientY-r.top)*(H/r.height);return{px,py}};
+ const move=ev=>{const {px}=at(ev),gg=geo();if(drag==='x'){xv=Math.round(Math.max(LO,Math.min(HI,gg.inv_t(px)))*2)/2}else{zv=Math.round(Math.max(-3.5,Math.min(3.5,gg.inv_b(px)))*100)/100}sync()};
+ svg.addEventListener('pointerdown',ev=>{const {py}=at(ev);drag=py<(yA+yB0)/2+10?'x':'z';if(dir!==drag){dir=drag;document.querySelectorAll('#trd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===dir))}svg.setPointerCapture(ev.pointerId);move(ev)});
+ svg.addEventListener('pointermove',ev=>{if(drag)move(ev)});
+ ['pointerup','pointercancel'].forEach(t=>svg.addEventListener(t,()=>drag=null));
+ new ResizeObserver(drawTr).observe(svg);sync()}
 
 /* ---------- lab 4a ---------- */
 const l4m=document.getElementById('l4m'),l4s=document.getElementById('l4s'),l4x=document.getElementById('l4x');
