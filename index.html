@@ -624,6 +624,15 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
  <div class="gen"><b>מכונת שאלות:</b> שאלה מעורבת מכל הנושאים. <button class="pri" data-gen="g6">שאלה חדשה</button><div id="g6"></div></div>
 </div></section>
 
+<!-- ============ CH7: exam prep ============ -->
+<section class="ch" id="ch7"><div class="w">
+ <div class="kicker">פרק 7</div>
+ <h2>תרגילי הכנה למבחן</h2>
+ <p class="lead">שאלות בסגנון המבחן: כל שאלה מספרת סיפור אחד ויש בה כמה סעיפים, מאחוזים ומספרים דרך שאלות הפוכות (מהשטח לערך) ועד השוואה בין שתי התפלגויות ובחירה של שני פריטים. כל סעיף נבדק בנפרד, ויש רמז ופתרון מלא.</p>
+ <div class="exh"><h3>תרגילים</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="e7"></span></div>
+ <div id="e7"></div>
+</div></section>
+
 <!-- ============ BOOKLET ============ -->
 <section class="ch" id="booklet"><div class="w">
  <div class="kicker">החוברת</div>
@@ -904,12 +913,14 @@ function parseAns(v,unit){v=(v||'').trim().replace(/,/g,'.').replace(/\s/g,'');i
 function exHTML(e,n){
  if(e.opts)return`<div class="ex" id="${e.id}"><div class="n">${n==='★'?n:String(n).replace(/\.$/,'')+'.'}</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||160}"></svg>`:''}${e.fig2?`<svg class="plot qfig" id="${e.id}g" height="${e.fig2.h||160}"></svg>`:''}<div class="opts">${e.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${e.why}${e.afig?`<svg class="plot qfig" id="${e.id}a" height="${e.afig.h||170}"></svg>`:''}</div></div></div>`;
  const parts=e.parts||[e];
- return`<div class="ex" id="${e.id}"><div class="n">${n==='★'?n:String(n).replace(/\.$/,'')+'.'}</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||170}"></svg>`:''}`+parts.map((p,i)=>`<div class="sub" data-p="${i}">${e.parts?`<div>${p.sq}</div>`:''}<div class="row"><input type="text" inputmode="decimal" aria-label="תשובה" placeholder="${p.unit==='p'?'0.0000':'תשובה'}"><button class="pri" data-a="chk">בדיקה</button><button data-a="hint">רמז</button><button data-a="sol">פתרון מלא</button><span class="fbk"></span></div><div class="hint" hidden>${p.hint}</div><div class="sol" hidden><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.sfig?`<svg class="plot qfig" id="${e.id}s${i}" height="170"></svg>`:''}</div></div>`).join('')+`</div></div>`}
+ return`<div class="ex" id="${e.id}"><div class="n">${n==='★'?n:String(n).replace(/\.$/,'')+'.'}</div><div><div>${e.q}</div>${e.fig?`<svg class="plot qfig" id="${e.id}f" height="${e.fig.h||170}"></svg>`:''}`+parts.map((p,i)=>p.opts?`<div class="sub" data-p="${i}"><div>${p.sq}</div><div class="opts">${p.opts.map((o,j)=>`<button data-i="${j}">${o}</button>`).join('')}</div><div class="fbk"></div><div class="sol" hidden>${p.why}</div></div>`:`<div class="sub" data-p="${i}">${e.parts?`<div>${p.sq}</div>`:''}<div class="row"><input type="text" inputmode="decimal" aria-label="תשובה" placeholder="${p.unit==='p'?'0.0000':'תשובה'}"><button class="pri" data-a="chk">בדיקה</button><button data-a="hint">רמז</button><button data-a="sol">פתרון מלא</button><span class="fbk"></span></div><div class="hint" hidden>${p.hint}</div><div class="sol" hidden><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.sfig?`<svg class="plot qfig" id="${e.id}s${i}" height="170"></svg>`:''}</div></div>`).join('')+`</div></div>`}
 function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e.fig),obs(e.id+'f');if(e.fig2)plot(e.id+'g',e.fig2),obs(e.id+'g');
  if(done[e.id])el.classList.add('done');
  if(e.opts){el.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,ok=i===e.ans;b.classList.add(ok?'right':'wrong');const fb=el.querySelector('.fbk');fb.className='fbk '+(ok?'ok':'no');fb.textContent=ok?'נכון!':'לא בדיוק. נסו שוב, או קראו את ההסבר.';el.querySelector('.sol').hidden=false;if(e.afig&&!plots[e.id+'a']){plot(e.id+'a',e.afig);obs(e.id+'a')}if(ok){done[e.id]=1;save();el.classList.add('done');prog()}}));return}
  const parts=e.parts||[e];
  el.querySelectorAll('.sub').forEach(sub=>{const p=parts[+sub.dataset.p],idx=+sub.dataset.p;
+  if(p.opts){const fb=sub.querySelector('.fbk');sub.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{const ok=+b.dataset.i===p.ans;b.classList.add(ok?'right':'wrong');fb.className='fbk '+(ok?'ok':'no');fb.textContent=ok?'נכון!':'לא בדיוק. קראו את ההסבר.';sub.querySelector('.sol').hidden=false;
+   if(ok){done[e.id+'_'+idx]=1;if(parts.every((_,j)=>done[e.id+'_'+j])){done[e.id]=1;el.classList.add('done')}save();prog()}}));return}
   const inp=sub.querySelector('input'),fb=sub.querySelector('.fbk');
   const check=()=>{const v=parseAns(inp.value,p.unit);if(isNaN(v)){fb.className='fbk no';fb.textContent='כתבו מספר';return}
    const ok=Math.abs(v-p.a)<=p.tol;fb.className='fbk '+(ok?'ok':'no');
@@ -1352,6 +1363,53 @@ const BK={
  ex('bk80_6',6,'גיל עובדים: ממוצע 44, סטיית תקן 6. בגרף 48% בין הממוצע לגיל החסר.',[xInv('',44,6,0.98,'מהו הגיל החסר? (השטח שמשמאל לו: 0.5 + 0.48)',1)])],
 };
 Object.entries(BK).forEach(([pg,list])=>{list.forEach(e=>e.parts.forEach(p=>{p.lbl=((p.sq||'').match(/^<b>(.*?)<\/b>/)||['',''])[1]}));const set='bk'+pg;NUMB[set]=i=>String(list[i].n);render(set,list)});
+
+/* ---------- ch7: exam-prep questions ---------- */
+{
+const tf=(t,txt,ans,why)=>({sq:lab(t)+txt,opts:['נכון','לא נכון'],ans:ans?0:1,why,show:ans?'נכון':'לא נכון'});
+const mc=(t,txt,opts,ans,why)=>({sq:lab(t)+txt,opts,ans,why,show:opts[ans]});
+const atLeast1=(t,p,txt,what)=>{const q=r4(1-p),a=r4(1-q*q);return{...P(a),sq:lab(t)+txt,hint:'"לפחות אחד" = 1 פחות "אף אחד". הבחירות בלתי תלויות, אז מכפילים.',steps:[`ההסתברות שמתגייס אחד <b>לא</b> ${what}: ${F(`1 − ${f4(p)} = ${f4(q)}`)}`,`ששניהם לא: ${F(`${f4(q)} · ${f4(q)} = ${f4(r4(q*q))}`)}`,`לפחות אחד: ${F(`1 − ${f4(r4(q*q))} = ${f4(a)}`)}`]}};
+const both=(t,p,txt)=>{const a=r4(p*p);return{...P(a),sq:lab(t)+txt,hint:'שני בקבוקים שנבחרו באקראי בלתי תלויים, ולכן מכפילים את ההסתברויות.',steps:[`ההסתברות לבקבוק אחד: ${F(f4(p))}`,`לשניהם: ${F(`${f4(p)} · ${f4(p)} = ${f4(a)}`)}`]}};
+const xv=(m,s,left)=>Math.round((m+invT(left)*s)*100)/100;
+const h1=xv(165,8,.25),p1=r4(T(1.5)-T(zq(165,8,h1)));
+const zY=invT(1-.305),y=Math.round((64+zY*12)*100)/100,zY2=r2((y-73)/8);
+const sB=Math.round(12/invT(.8)*100)/100;
+const lb=l=>(l.forEach(e=>e.parts.forEach(p=>{p.lbl=((p.sq||'').match(/^<b>(.*?)<\/b>/)||['',''])[1]})),l);
+render('e7',lb([
+ ex('t7_1',1,'הגובה של 1,600 תלמידי שכבה י״א מתפלג נורמלית. הגובה הממוצע הוא 165 ס״מ וסטיית התקן היא 8 ס״מ.',[
+  xL('א(1).',165,8,177,'מהו אחוז התלמידים שגובהם מתחת ל־177 ס״מ?'),
+  N('א(2).',1600,r4(1-T(1.5)),'כמה תלמידים (בערך) גובהם מעל 177 ס״מ?',true),
+  xInv('ב.',165,8,.25,'מהו הגובה שרבע מהתלמידים נמצאים מתחתיו? (נסמן אותו ב־h)'),
+  xB('ג(1).',165,8,h1,177,`בוחרים באקראי תלמיד אחד. מהי ההסתברות שגובהו בין h (${fx(h1)}) ל־177 ס״מ?`),
+  atLeast1('ג(2).',p1,'בוחרים באקראי שני תלמידים. מהי ההסתברות שגובהו של לפחות אחד מהם בין h ל־177 ס״מ?','נמצא בתחום')]),
+ ex('t7_2',2,'אורך החיים של סוללה לטלפון מתפלג נורמלית עם ממוצע 4 שנים וסטיית תקן 1.2 שנים.',[
+  xB('א.',4,1.2,4.6,6,'מהי ההסתברות שאורך החיים של סוללה יהיה בין 4.6 ל־6 שנים?'),
+  xInv('ב.',4,1.2,.85,'מהו אורך החיים שרק 15% מהסוללות עוברות אותו?'),
+  xL('ג(1).',4,1.2,1.5,'היצרן מחליף בחינם סוללה שמתקלקלת עד שנה וחצי אחרי הקנייה. מהו אחוז הסוללות שאורך החיים שלהן עד 1.5 שנים?'),
+  N('ג(2).',40000,T(zq(4,1.2,1.5)),'בשנה מסוימת נמכרו 40,000 סוללות. כמה סוללות (בערך) היצרן צפוי להחליף?',true),
+  tf('ד(1).','"אורך החיים החציוני של סוללה הוא 4.5 שנים."',false,'בהתפלגות נורמלית החציון שווה לממוצע, כלומר 4 שנים. לכן הטענה <b>לא נכונה</b>.'),
+  tf('ד(2).','"אחוז הסוללות שאורך חייהן מעל 5.2 שנים שווה לאחוז הסוללות שאורך חייהן מתחת ל־2.8 שנים."',true,`5.2 נמצא סטיית תקן אחת מעל הממוצע (${F('z = 1')}) ו־2.8 סטיית תקן אחת מתחת (${F('z = −1')}). העקומה סימטרית, ולכן שני הזנבות שווים (${F('0.1587')} כל אחד). הטענה <b>נכונה</b>.`)]),
+ ex('t7_3',3,'בבית ספר גדול הציונים בבחינה בגיאוגרפיה מתפלגים נורמלית עם ממוצע 68 וסטיית תקן 16. הציונים בבחינה בתנ״ך מתפלגים נורמלית עם ממוצע 74 וסטיית תקן 12. ציון עובר בכל אחת מהבחינות הוא 56 ומעלה.',[
+  xR('א.',68,16,56,'מהי ההסתברות לעבור את הבחינה בגיאוגרפיה?'),
+  xR('ב.',74,12,56,'מהי ההסתברות לעבור את הבחינה בתנ״ך?'),
+  mc('ג.','באיזו בחינה ההסתברות לעבור גדולה יותר? למה?',['בגיאוגרפיה','בתנ״ך','ההסתברויות שוות'],1,`בתנ״ך הציון 56 רחוק יותר מתחת לממוצע במונחי סטיות תקן: ${F('z = (56 − 74) / 12 = −1.5')}, לעומת ${F('z = (56 − 68) / 16 = −0.75')} בגיאוגרפיה. ככל ש־z של הסף נמוך יותר, יותר נבחנים נמצאים מעליו. לכן ההסתברות לעבור בתנ״ך גדולה יותר (${F('0.9332 > 0.7734')}).`)]),
+ ex('t7_4',4,'בכיתה נערכו שני בחנים. הציונים בכל בוחן מתפלגים נורמלית. בבוחן הראשון הממוצע הוא 64 וסטיית התקן 12. דנה קיבלה 76 בבוחן הראשון.',[
+  xL('א.',64,12,76,'מהו אחוז התלמידים שקיבלו בבוחן הראשון ציון נמוך מהציון של דנה?'),
+  num('ב(1).',73,'בבוחן השני דנה קיבלה 81, ואחוז התלמידים שקיבלו פחות ממנה זהה לבוחן הראשון. סטיית התקן בבוחן השני היא 8. מהו הציון הממוצע בבוחן השני?','אותו אחוז מתחת לדנה = אותו ציון תקן. מציבים בנוסחה ומוצאים את הממוצע.',[`בבוחן הראשון: ${F('z = (76 − 64) / 12 = 1')}`,`גם בשני ${F('z = 1')}, ולכן ${F('81 = x̄ + 1 · 8')}`,`${F('x̄ = 81 − 8 = 73')}`]),
+  num('ב(2).',73,'מהו הציון החציוני בבוחן השני?','בהתפלגות נורמלית החציון שווה לממוצע.',['החציון שווה לממוצע: <b>73</b>.']),
+  xInv('ג(1).',64,12,.695,'יואב קיבל אותו ציון בשני הבחנים. בבוחן הראשון 30.5% מהתלמידים קיבלו ציון גבוה משלו. מהו הציון של יואב?'),
+  mc('ג(2).','באיזה בוחן יואב הצליח יותר ביחס לשאר התלמידים?',['בבוחן הראשון','בבוחן השני','אותו דבר'],0,`משווים ציוני תקן. בראשון: ${F('z ≈ '+fz(zY))}. בשני: ${F(`z = (${fx(y)} − 73) / 8 ≈ ${fz(zY2)}`)}. ציון התקן בראשון גבוה יותר, ולכן יחסית לשאר הכיתה הוא הצליח יותר <b>בבוחן הראשון</b>.`)]),
+ ex('t7_5',5,'במפעל ממלאים בקבוקי מיץ. כמות המיץ בבקבוק מתפלגת נורמלית עם ממוצע 500 מ״ל וסטיית תקן 4 מ״ל. בקבוק עם פחות מ־494 מ״ל נפסל.',[
+  xL('א.',500,4,494,'מהי ההסתברות שבקבוק ייפסל?'),
+  both('ב.',r4(1-T(-1.5)),'בוחרים באקראי שני בקבוקים. מהי ההסתברות ששניהם לא ייפסלו?'),
+  N('ג.',12000,T(-1.5),'ביום אחד מילאו 12,000 בקבוקים. כמה בקבוקים (בערך) נפסלו?',true),
+  xInv('ד.',500,4,.10,'מהי כמות המיץ ש־90% מהבקבוקים מכילים יותר ממנה?')]),
+ ex('t7_6',6,'הציונים במבחן מתפלגים נורמלית עם ממוצע 70. ידוע ש־20% מהנבחנים קיבלו ציון גבוה מ־82.',[
+  num('א.',sB,'מהי סטיית התקן של הציונים?','מעל 82 יש 20%, אז מתחתיו 80%. מוצאים z בטבלה, ואז S = (x − x̄) / z.',[`השטח משמאל ל־82: ${F('0.8000')}`,`בטבלה: ${F('z ≈ '+fz(invT(.8)))}`,`${F(`S = (82 − 70) / ${fz(invT(.8))} ≈ ${fx(sB)}`)}`],0.15),
+  xL('ב.',70,sB,60,'מהו אחוז הנבחנים שקיבלו ציון נמוך מ־60?'),
+  tf('ג.','"יותר מ־20% מהנבחנים קיבלו ציון נמוך מ־58."',false,`58 נמצא באותו מרחק מתחת לממוצע כמו 82 מעליו (12 נקודות). העקומה סימטרית, ולכן מתחת ל־58 יש בדיוק 20%, לא יותר. הטענה <b>לא נכונה</b>.`)])
+]));
+}
 }
 /* ---------- fixed numbering: each chapter numbered from 1, running across its sets ---------- */
 {let base=0,sec=null;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const S=el.closest('section.ch');if(S!==sec){sec=S;base=0}const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
