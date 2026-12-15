@@ -158,6 +158,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 #exchips a.eb{min-width:30px;justify-content:center;padding:4px 6px;border-radius:8px;font-size:14px}
 #exchips a.eb.full{background:#e7f6ec;border-color:var(--ok);color:var(--ok)}
 #exchips a.eb.on{border-color:var(--hot);background:var(--hotf);color:var(--ink)}
+#exchips a.og{font-weight:600;color:var(--ink2);font-size:13px;padding:4px 8px}
 #exchips .gl{flex:none;color:var(--mut);font-size:13px;font-weight:700;margin-inline-start:8px}
 #exchips .gl:first-child{margin-inline-start:0}
 #exchips .gch{flex:none;color:var(--ink2);font-size:13px;font-weight:800;margin-inline-start:14px;padding-inline-start:10px;border-inline-start:2px solid var(--line)}
@@ -1419,26 +1420,27 @@ const box=document.getElementById('exchips'),lab=document.querySelector('#exbar 
 document.querySelectorAll('.exh').forEach(h=>{const pr=h.querySelector('.prog');if(!pr)return;const set=pr.dataset.set,l=sets[set];if(!l)return;
  const sec=h.closest('section.ch'),bk=h.classList.contains('bk'),k=sec&&sec.querySelector('.kicker'),num=(k&&k.textContent.match(/\d+/)||['?'])[0];
  const t=h.querySelector('h3').textContent,typ=bk?t.replace('עמוד','עמ׳'):/הבנה/.test(t)?'הבנה':/תרגילים/.test(t)?'תרגילים':'שאלות';
- groups.push({sec,set,bk,num,typ,ex:l.map((e,i)=>({e,n:numOf(set,i).replace(/\.$/,'')}))})});
+ if(!h.id)h.id='ex-'+set;groups.push({h,hid:h.id,sec,set,bk,num,typ,ex:l.map((e,i)=>({e,n:numOf(set,i).replace(/\.$/,'')}))})});
 const bkh=document.getElementById('booklet'),secs=[...document.querySelectorAll('section.ch')];
-let curSec=null,showAll=false,btns=[];
+let curSec=null,curG=null,showAll=false,btns=[];
 const lbl=sec=>{if(!sec)return'';if(sec.id==='booklet')return'החוברת';if(sec.id==='table')return'טבלת z';const k=sec.querySelector('.kicker');if(k)return k.textContent.split('·')[0].trim();const h=sec.querySelector('h2');return h?h.textContent.trim():''};
+const gBtns=g=>`<span class="gl">${g.typ}</span>`+g.ex.map(x=>{btns.push(x);return`<a href="#${x.e.id}" class="eb" title="${lbl(g.sec)} · ${g.typ} · תרגיל ${x.n}">${x.n}</a>`}).join('');
 function build(){
- const mine=showAll?groups.filter(g=>!g.bk):groups.filter(g=>g.sec===curSec);
- lab.textContent=showAll?'✎ כל התרגילים:':`✎ ${lbl(curSec)}:`;
  let html='',last=null;btns=[];
- mine.forEach(g=>{if(showAll&&g.sec!==last){last=g.sec;html+=`<span class="gch">פרק ${g.num}</span>`}
-  html+=`<span class="gl">${g.typ}</span>`+g.ex.map(x=>{btns.push(x);return`<a href="#${x.e.id}" class="eb" title="${lbl(g.sec)} · ${g.typ} · תרגיל ${x.n}">${x.n}</a>`}).join('')});
- if(!mine.length)html+='<span class="none">אין תרגילים בחלק הזה</span>';
+ if(showAll){lab.textContent='✎ כל התרגילים:';groups.filter(g=>!g.bk).forEach(g=>{if(g.sec!==last){last=g.sec;html+=`<span class="gch">פרק ${g.num}</span>`}html+=gBtns(g)})}
+ else{const mine=groups.filter(g=>g.sec===curSec);lab.textContent=`✎ ${lbl(curSec)}:`;
+  if(curG)html+=gBtns(curG);else html+='<span class="none">אין תרגילים בחלק הזה</span>';
+  const others=mine.filter(g=>g!==curG);if(others.length)html+=`<span class="gl">בפרק הזה גם:</span>`+others.map(g=>`<a href="#${g.hid}" class="og">${g.typ} <small dir="ltr">${g.ex[0].n}–${g.ex[g.ex.length-1].n}</small></a>`).join('')}
  if(curSec!==bkh||showAll)html+=`<a href="#booklet" class="bkchip" title="תרגילים מהחוברת"><span class="pn">📘</span>מהחוברת</a>`;
- html+=`<a href="#" class="allchip">${showAll?'רק הפרק הזה ▴':'כל הפרקים ▾'}</a>`;
+ html+=`<a href="#" class="allchip">${showAll?'רק הסעיף הזה ▴':'כל הפרקים ▾'}</a>`;
  box.innerHTML=html;
  box.querySelector('.allchip').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showAll=!showAll;build();upd()});
  box.querySelectorAll('a.eb,a.bkchip').forEach(a=>a.addEventListener('click',()=>{if(showAll){showAll=false;setTimeout(()=>{build();upd()},400)}}));
 }
 function upd(){
  let s=secs[0];secs.forEach(x=>{if(x.getBoundingClientRect().top<160)s=x});
- if(s!==curSec){curSec=s;if(!showAll)build();document.querySelector('#exbar .w').scrollLeft=0}
+ const mine=groups.filter(g=>g.sec===s);let g=null;mine.forEach(x=>{if(x.h.getBoundingClientRect().top<220)g=x});if(!g)g=mine[0]||null;
+ if(s!==curSec||g!==curG){curSec=s;curG=g;if(!showAll)build();document.querySelector('#exbar .w').scrollLeft=0}
  const as=box.querySelectorAll('a.eb');let cur=-1;
  btns.forEach((x,i)=>{const el=document.getElementById(x.e.id);if(el&&el.getBoundingClientRect().top<200)cur=i});
  btns.forEach((x,i)=>{const a=as[i];a.classList.toggle('full',!!done[x.e.id]);const el=document.getElementById(x.e.id);
