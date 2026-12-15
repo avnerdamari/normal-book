@@ -154,6 +154,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 #exchips a i{font-style:normal;font-size:12px;color:var(--ok);font-weight:700}
 #exchips a.on{border-color:var(--hot);background:var(--hotf)}
 #exchips a.full{border-color:var(--ok)}
+#exchips a.bkchip{border-color:var(--blue);background:var(--pale);font-weight:800}#exchips a.bkchip .pn{background:none;font-size:15px}
 .backb{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}#backFloat{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:10px 20px}#backTop{margin:8px 0}.flash{animation:fl 2s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--hot)}100%{box-shadow:0 0 0 0 transparent}}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--hot)}}.tlink{font-size:15px;font-weight:600;color:var(--blue)}
 .dr,.db{display:inline-block;min-width:1.6em;text-align:center;border-radius:5px;color:#fff;font-weight:700;padding:0 4px;line-height:1.5}.dr{background:#d62828}.db{background:#2340c8}.dt{border-collapse:collapse;margin:10px 0;direction:rtl;font-variant-numeric:tabular-nums}.dt th,.dt td{border:1px solid var(--line);padding:4px 10px;text-align:center}.dt .thr{background:#d62828;color:#fff}.dt .thb{background:#2340c8;color:#fff}.dt td.s7{background:var(--hotf);font-weight:800}
 </style>
@@ -614,6 +615,31 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
  <div class="gen"><b>מכונת שאלות:</b> שאלה מעורבת מכל הנושאים. <button class="pri" data-gen="g6">שאלה חדשה</button><div id="g6"></div></div>
 </div></section>
 
+<!-- ============ BOOKLET ============ -->
+<section class="ch" id="booklet"><div class="w">
+ <div class="kicker">החוברת</div>
+ <h2>תרגילים מהחוברת</h2>
+ <p class="lead">התרגילים מהעמודים של החוברת, לפי מספר העמוד ומספר התרגיל, כדי שיהיה קל למצוא אותם. כל סעיף נבדק בנפרד, ויש רמז ופתרון מלא. סעיפים של שרטוט או הסבר במילים לא מופיעים כאן.</p>
+ <div class="exh bk"><h3>עמוד 57</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk57"></span></div>
+ <div id="bk57"></div>
+ <div class="exh bk"><h3>עמוד 58</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk58"></span></div>
+ <div id="bk58"></div>
+ <div class="exh bk"><h3>עמוד 59</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk59"></span></div>
+ <div id="bk59"></div>
+ <div class="exh bk"><h3>עמוד 63</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk63"></span></div>
+ <div id="bk63"></div>
+ <div class="exh bk"><h3>עמוד 65</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk65"></span></div>
+ <div id="bk65"></div>
+ <div class="exh bk"><h3>עמוד 69</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk69"></span></div>
+ <div id="bk69"></div>
+ <div class="exh bk"><h3>עמוד 75</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk75"></span></div>
+ <div id="bk75"></div>
+ <div class="exh bk"><h3>עמוד 78</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk78"></span></div>
+ <div id="bk78"></div>
+ <div class="exh bk"><h3>עמוד 80</h3><a class="tlink" href="#table">טבלת z</a><span class="prog" data-set="bk80"></span></div>
+ <div id="bk80"></div>
+</div></section>
+
 <!-- ============ TABLE ============ -->
 <section class="ch" id="table"><div class="w">
  <h2>טבלת ההתפלגות הנורמלית הסטנדרטית</h2>
@@ -887,7 +913,7 @@ function wire(e){const el=document.getElementById(e.id);if(e.fig)plot(e.id+'f',e
  })}
 const NUMB={};const numOf=(set,i)=>NUMB[set]?NUMB[set](i):(i+1)+'.';
 function render(set,list){list.forEach(e=>{const f=typeof FIGS!=='undefined'&&FIGS[e.id];if(f)Object.assign(e,f)});sets[set]=list;const c=document.getElementById(set);
- const ansHTML=list.filter(e=>!e.opts).map((e,i)=>{const n=numOf(set,list.indexOf(e)).replace(/\.$/,'');const parts=e.parts||[e];return`<b>${n}.</b> `+parts.map((p,j)=>(e.parts?['א','ב','ג','ד','ה','ו'][j]+'. ':'')+(p.show??fmtAns(p))).join('&nbsp; ')}).join('&emsp; ');
+ const ansHTML=list.filter(e=>!e.opts).map((e,i)=>{const n=numOf(set,list.indexOf(e)).replace(/\.$/,'');const parts=e.parts||[e];return`<b>${n}.</b> `+parts.map((p,j)=>(e.parts?(p.lbl!=null?(p.lbl?p.lbl+' ':''):['א','ב','ג','ד','ה','ו','ז','ח'][j]+'. '):'')+(p.show??fmtAns(p))).join('&nbsp; ')}).join('&emsp; ');
  c.innerHTML=list.map((e,i)=>exHTML(e,numOf(set,i))).join('')+(ansHTML?`<details class="ans"><summary>תשובות</summary><p>${ansHTML}</p></details>`:'');
  list.forEach(wire);prog()}
 const fmtAns=p=>p.unit==='p'?f4(p.a):fx(p.a);
@@ -1252,20 +1278,87 @@ render('c6',[
  {id:'c6q4',q:'בשאלה "כמה תלמידים מתוך 1,200" יצאה הסתברות 0.0968. מה הצעד הבא?',opts:['לכתוב 0.0968 תלמידים','להכפיל: 1200 · 0.0968 ≈ 116 תלמידים','לחלק: 1200 / 0.0968'],ans:1,why:'הסתברות היא חלק מהקבוצה. כדי לדעת כמה זה בתלמידים, מכפילים בגודל הקבוצה.'},
  {id:'c6q5',q:'"10% מהנבחנים קיבלו מעל X". איזה z מתאים ל־X?',opts:['z ≈ −1.28','z ≈ 1.28','z ≈ 0.10'],ans:1,why:'מעל X יש 10%, אז מתחתיו 90%. בטבלה 0.90 נמצא ליד z = 1.28, חיובי כי X מעל הממוצע.'}
 ]);
+/* ---------- booklet exercises (pages from Tal's booklet) ---------- */
+{
+const zq=(m,s,x)=>r2((x-m)/s);
+const zstep=(m,s,x)=>`ציון התקן: ${F(`z = (${x} − ${m}) / ${s} = ${fz(zq(m,s,x))}`)}`;
+const lab=t=>`<b>${t}</b> `;
+const sq=(t,o)=>({...o,sq:lab(t)+o.q});
+const LZ=(t,z,tol)=>{const o=sq(t,leftZ(z));if(tol)o.tol=tol;return o};
+const RZ=(t,z)=>sq(t,rightZ(z));
+const BZ=(t,a,b)=>sq(t,betweenZ(a,b));
+const IZ=(t,p,side)=>sq(t,invZ(p,side));
+const xL=(t,m,s,x,txt)=>{const z=zq(m,s,x),o=leftZ(z);return{...o,sq:lab(t)+txt,steps:[zstep(m,s,x),...o.steps],sfig:ctxFig(m,s,[[-1e9,x]],[x])}};
+const xR=(t,m,s,x,txt)=>{const z=zq(m,s,x),o=rightZ(z);return{...o,sq:lab(t)+txt,steps:[zstep(m,s,x),...o.steps],sfig:ctxFig(m,s,[[x,1e9]],[x])}};
+const xB=(t,m,s,x1,x2,txt)=>{const o=betweenZ(zq(m,s,x1),zq(m,s,x2));return{...o,sq:lab(t)+txt,steps:[zstep(m,s,x1),zstep(m,s,x2),...o.steps],sfig:ctxFig(m,s,[[x1,x2]],[x1,x2])}};
+const xOut=(t,m,s,x1,x2,txt)=>{const A=T(zq(m,s,x1)),B=T(zq(m,s,x2)),p=r4(A+1-B);return{...P(p),sq:lab(t)+txt,hint:'מחוץ לתחום = השטח משמאל לערך הקטן + השטח מימין לערך הגדול.',steps:[zstep(m,s,x1),zstep(m,s,x2),`שטח משמאל: ${F(f4(A))}, שטח מימין: ${F(`1 − ${f4(B)} = ${f4(r4(1-B))}`)}`,`ביחד: <b>${f4(p)}</b>`],sfig:ctxFig(m,s,[[-1e9,x1],[x2,1e9]],[x1,x2])}};
+const num=(t,a,txt,hint,steps,tol=0.01)=>({a,tol,sq:lab(t)+txt,hint,steps,show:fx(a)});
+const zOf=(t,m,s,x,txt)=>num(t,zq(m,s,x),txt,'מחסירים את הממוצע ומחלקים בסטיית התקן.',[zstep(m,s,x)],0.006);
+const xInv=(t,m,s,left,txt,dec=2)=>{const z=invT(left),x=Math.round((m+z*s)*10**dec)/10**dec;return{a:x,tol:Math.max(.06,Math.abs(s)*.012),show:fx(x),sq:lab(t)+txt,
+ hint:'מוצאים z מהטבלה לפי השטח שמשמאל, ואז x = x̄ + z · S.',steps:[`השטח שמשמאל: ${F(f4(left))}`,`בטבלה: ${F('z ≈ '+fz(z))}`,`${F(`x = ${m} + ${P_(fz(z))} · ${s} = ${fx(x)}`)}`]}};
+const P_=t=>String(t).startsWith('-')?'('+t+')':t;
+const N=(t,n,p,txt,round)=>{const v=n*p,a=round?Math.round(v):v;return{a,tol:Math.max(1,a*.003),show:fx(Math.round(v)),sq:lab(t)+txt,hint:'מספר = גודל הקבוצה × ההסתברות.',steps:[`${F(`${fmtN(n)} · ${f4(p)} ≈ ${fx(Math.round(v*10)/10)}`)}`]}};
+const ex=(id,n,q,parts)=>({id,n,q,parts});
+const BK={
+57:[ex('bk57_1',1,'הגרפים מתארים את העקומה הנורמלית הסטנדרטית. מצאו את השטחים המסומנים (בכל גרף השטח שמשמאל ל־z).',[LZ('א.',1.5),LZ('ב.',-0.9),LZ('ג.',0)]),
+ ex('bk57_2',2,`עקומה סטנדרטית, ציון תקן ${F('z = 1.21')}.`,[LZ('ב.',1.21)]),
+ ex('bk57_3',3,`עקומה סטנדרטית, ציון תקן ${F('z = −0.96')}.`,[LZ('ב.',-0.96)]),
+ ex('bk57_4',4,'מצאו את השטח שמשמאל ל־z:',[LZ('א.',0.23),LZ('ב.',-2.18),LZ('ג.',0.06),LZ('ד.',-2.01)])],
+58:[ex('bk58_5',5,'מצאו את השטח שמשמאל ל־z:',[LZ('א.',1.6),LZ('ב.',-2.3),LZ('ג.',-1.5),LZ('ד.',0.5)]),
+ ex('bk58_6',6,'מצאו את השטח שמשמאל לכל אחד מערכי z:',[LZ('א.',1),LZ('ב.',2),LZ('ג.',-3),LZ('ד.',0)]),
+ ex('bk58_7',7,'מצאו את השטח שמשמאל לכל אחד מערכי z (שלוש ספרות אחרי הנקודה: קודם מעגלים):',[LZ('א.',1.238),LZ('ב.',-0.123),LZ('ג.',0.545,.004),LZ('ד.',0.053)]),
+ ex('bk58_8',8,'הגרפים מתארים את העקומה הסטנדרטית. מצאו את השטחים המסומנים (בכל גרף השטח שמימין ל־z).',[RZ('א.',1.3),RZ('ב.',2),RZ('ג.',-0.25),RZ('ד.',-1.84)]),
+ ex('bk58_9',9,'מצאו את השטח שמימין לכל אחד מערכי z:',[RZ('א.',0.79),RZ('ב.',-1.4),RZ('ג.',3),RZ('ד.',-0.258),RZ('ה.',0)])],
+59:[ex('bk59_10',10,'הגרפים מתארים את העקומה הסטנדרטית. מצאו את השטחים המסומנים:',[BZ('א.',0.2,1.8),BZ('ב.',-2,-1),BZ('ג.',-0.91,1.82)]),
+ ex('bk59_11',11,'חשבו את השטח בין ערכי z:',[BZ('א.',0.3,2.4),BZ('ב.',0.52,2.02),BZ('ג.',-0.9,-0.76),BZ('ד.',-1.72,-1),BZ('ה.',0,1.8),BZ('ו.',-1.98,0),BZ('ז.',-2,1),BZ('ח.',-0.03,2.06)])],
+63:[ex('bk63_1',1,'משקל זאבים: ממוצע 60 ק״ג, סטיית תקן 8 ק״ג, התפלגות נורמלית.',[zOf('א.',60,8,70,'מהו ציון התקן של משקל 70 ק״ג?'),xL('ב.',60,8,70,'מהי ההסתברות שזאב שנבחר באקראי שוקל פחות מ־70 ק״ג?'),xL('ג.',60,8,70,'כמה אחוזים מהזאבים שוקלים פחות מ־70 ק״ג? (אפשר לכתוב באחוזים)')]),
+ ex('bk63_2',2,'ציוני מבחן קבלה: ממוצע 500, סטיית תקן 100.',[zOf('ב(1).',500,100,560,'מהו ציון התקן של 560?'),xL('ב(2).',500,100,560,'מהי ההסתברות לציון נמוך מ־560?')]),
+ ex('bk63_3',3,'גובה קנגורו: ממוצע 172 ס״מ, סטיית תקן 6 ס״מ.',[xL('א.',172,6,184,'ההסתברות שגובהו מתחת ל־184 ס״מ?'),xL('ב.',172,6,184,'אחוז הקנגורואים שגובהם מתחת ל־184 ס״מ?'),xL('ג.',172,6,163,'אחוז הקנגורואים שגובהם לכל היותר 163 ס״מ?'),xL('ד.',172,6,172,'אחוז הקנגורואים שגובהם מתחת לממוצע?')]),
+ ex('bk63_4',4,'משכורות: ממוצע 5,000 דולר, סטיית תקן 1,200 דולר.',[xL('א.',5000,1200,3500,'איזה חלק מהעובדים משתכרים פחות מ־3,500?'),xL('ב.',5000,1200,5000,'כמה אחוזים משתכרים פחות מ־5,000?'),xL('ג.',5000,1200,5060,'מהו אחוז העובדים שמשתכרים לכל היותר 5,060?'),zOf('ד.',5000,1200,6500,'מהו ציון התקן של משכורת 6,500? (בין אילו שני ציוני תקן שלמים הוא נמצא?)')])],
+65:[ex('bk65_5',5,'ציוני בחינות: ממוצע 80, סטיית תקן 4.',[xL('א.',80,4,86,'ההסתברות לציון נמוך מ־86?'),xR('ב.',80,4,86,'ההסתברות לציון גבוה מ־86?'),num('ג.',1,'מה סכום שתי ההסתברויות?','כל התצפיות ביחד.',['מתחת ל־86 ומעל 86 מכסים את כל העקומה, ולכן הסכום הוא <b>1</b>.'],0)]),
+ ex('bk65_6',6,'לחץ דם: ממוצע 120, סטיית תקן 12.',[xR('א.',120,12,130,'לאיזה אחוז יש לחץ דם גבוה מ־130?'),xR('ב.',120,12,117,'לאיזה אחוז יש לחץ דם גבוה מ־117?')]),
+ ex('bk65_7',7,'משקל תפוזים: ממוצע 250 גרם, סטיית תקן 40 גרם.',[xR('א.',250,40,200,'ההסתברות שתפוז יהיה מעל 200 גרם?'),xR('ב.',250,40,250,'אחוז התפוזים שמשקלם גבוה מ־250 גרם?'),xR('ג.',250,40,300,'אחוז התפוזים שמשקלם לפחות 300 גרם?'),num('ד(1).',265,'אחרי עלייה של 6% בכל תפוז: מהו הממוצע החדש?','כל ערך מוכפל ב־1.06, ולכן גם הממוצע.',[F('250 · 1.06 = 265')],0.01),num('ד(1).',42.4,'ומהי סטיית התקן החדשה?','גם סטיית התקן מוכפלת ב־1.06.',[F('40 · 1.06 = 42.4')],0.01),xR('ד(2).',265,42.4,250,'אחרי השינוי: ההסתברות שתפוז יהיה מעל 250 גרם?')]),
+ ex('bk65_8',8,'תנובת חלב יומית: ממוצע 25 ליטר, סטיית תקן 3 ליטר.',[num('א.',25,'מהי התנובה השכיחה (בליטרים)?','בהתפלגות נורמלית השכיח שווה לממוצע.',['השיא של העקומה נמצא בממוצע, ולכן השכיח הוא <b>25</b>.'],0),xR('ב(1).',25,3,22,'ההסתברות לתנובה של יותר מ־22 ליטר?'),xR('ב(2).',25,3,29,'מעל 29 ליטר?'),xL('ב(3).',25,3,29,'פחות מ־29 ליטר?')]),
+ ex('bk65_9',9,'אורך מלפפונים: ממוצע 8 ס״מ, סטיית תקן 2 ס״מ.',[num('א.',8,'מהו האורך החציוני (בס״מ)?','בהתפלגות סימטרית החציון שווה לממוצע.',['חצי מהשטח משמאל לממוצע, ולכן החציון הוא <b>8</b>.'],0),xR('ב.',8,2,9,'מהו שיעור המלפפונים שאורכם גדול מ־9 ס״מ?'),xL('ג.',8,2,7,'מהו שיעור המלפפונים שאורכם קטן מ־7 ס״מ? (השוו לסעיף ב)')]),
+ ex('bk65_10',10,'אורך חיים של נורה: ממוצע 600 שעות, סטיית תקן 80 שעות. חופשה של 28 יממות.',[xR('',600,80,672,`מה הסיכוי שהנורה עדיין דולקת בסוף החופשה? (28 יממות = ${F('28 · 24 = 672')} שעות)`)])],
+69:[ex('bk69_1',1,'מבחן קבלה: ממוצע 87, סטיית תקן 5.',[xL('א.',87,5,90,'ההסתברות לציון נמוך מ־90?'),xL('ב.',87,5,96,'ההסתברות לציון נמוך מ־96?'),xB('ג.',87,5,90,96,'ההסתברות לציון בין 90 ל־96?')]),
+ ex('bk69_2',2,'גובה סוסים: ממוצע 155 ס״מ, סטיית תקן 4 ס״מ.',[xL('א.',155,4,150,'אחוז הסוסים שגובהם מתחת ל־150 ס״מ?'),xB('ב.',155,4,150,160,'אחוז הסוסים שגובהם בין 150 ל־160 ס״מ?')]),
+ ex('bk69_3',3,'אורך חיים של נורות: ממוצע 500 שעות, סטיית תקן 80 שעות.',[xB('',500,80,420,520,'ההסתברות שנורה תדלוק בין 420 ל־520 שעות?')]),
+ ex('bk69_4',4,'שעות שינה: ממוצע 8 שעות, סטיית תקן 2 שעות.',[xB('א.',8,2,4.8,8,'אחוז המבוגרים שישנים בין 4.8 ל־8 שעות?'),xB('ב.',8,2,6,10,'אחוז הישנים לפחות 6 שעות אך לכל היותר 10?')]),
+ ex('bk69_5',5,'גיל עובדים: ממוצע 40 שנים, סטיית תקן 6 שנים.',[xB('א.',40,6,34,42,'ההסתברות שגילו בין 34 ל־42?'),xOut('ב.',40,6,34,42,'ההסתברות שגילו מעל 42 או מתחת ל־34?'),num('ג(1).',44,'כעבור ארבע שנים: מהו הגיל הממוצע?','כולם מתבגרים ב־4 שנים.',[F('40 + 4 = 44')],0),num('ג(2).',6,'ומהי סטיית התקן?','הוספת מספר קבוע לא משנה את הפיזור.',['הזזה לא משנה את הרוחב, ולכן סטיית התקן נשארת <b>6</b>.'],0)]),
+ ex('bk69_6',6,'גובה צמח נוי: ממוצע 64 ס״מ, סטיית תקן 12 ס״מ.',[xR('א.',64,12,82,'שיעור הצמחים שגובהם מעל 82 ס״מ?'),xB('ב.',64,12,64,82,'שיעור הצמחים שגובהם מעל הממוצע אך נמוך מ־82?'),xOut('ג.',64,12,52,94,'שיעור הצמחים הנמוכים מ־52 או הגבוהים מ־94?')])],
+75:[ex('bk75_10',10,'ציוני בחינה: ממוצע 75, סטיית תקן 8.',[num('א.',75,'מהו הציון השכיח?','בהתפלגות נורמלית השכיח שווה לממוצע.',['<b>75</b>, השיא של העקומה.'],0),xB('ב.',75,8,67,83,'ההסתברות שהציון בין 67 ל־83?'),N('ג.',850/((T(1)-T(-1))),1,'850 תלמידים קיבלו בין 67 ל־83. בערך כמה תלמידים ניגשו לבחינה?',true)]),
+ ex('bk75_11',11,'ציונים: ממוצע 76, סטיית תקן 12. 774 תלמידים קיבלו בין 68.8 ל־92.8.',[N('א.',774/(T(1.4)-T(-0.6)),1,'כמה תלמידים ניגשו למבחן?',true),N('ב.',1200,r4(.5-T(-0.6)),'כמה קיבלו בין 68.8 לממוצע? (השתמשו ב־1,200 תלמידים)',true)]),
+ ex('bk75_12',12,'קוטר עגבניות שרי: ממוצע 2 ס״מ, סטיית תקן 0.4 ס״מ.',[xL('א. I',2,0.4,1.7,'איזה חלק מהעגבניות קוטרן לכל היותר 1.7 ס״מ?'),xB('א. II',2,0.4,1.7,2.1,'איזה חלק בין 1.7 ל־2.1 ס״מ?'),xR('א. III',2,0.4,2.1,'ואיזה חלק מעל 2.1 ס״מ?'),N('ב.',30000,r4(1-T(-0.75)),'במשלוח 30,000 עגבניות: כמה קוטרן גדול מ־1.7 ס״מ?',true),num('ג.',Math.ceil(Math.round(30000*r4(1-T(-0.75)))/30),'כמה חבילות של 30 עגבניות צריך לעגבניות שקוטרן גדול מ־1.7?','מחלקים ב־30 ומעגלים כלפי מעלה.',[F(`${Math.round(30000*r4(1-T(-0.75)))} / 30 ≈ ${(Math.round(30000*r4(1-T(-0.75)))/30).toFixed(1)}`),'מעגלים למעלה, כי חבילה חלקית היא עדיין חבילה.'],1)])],
+78:[ex('bk78_2',2,'הגרפים מתארים את העקומה הסטנדרטית. מצאו את z לפי השטח הנתון שמימין לו:',[IZ('א.',0.308,'R'),IZ('ב.',0.846,'R'),IZ('ג.',0.5,'R')]),
+ ex('bk78_3',3,'מצאו את z, אם השטח שמשמאל לו הוא:',[IZ('א.',0.864,'L'),IZ('ב.',0.54,'L'),IZ('ג.',0.115,'L'),IZ('ד.',0.0359,'L'),IZ('ה.',0.3,'L'),IZ('ו.',0.75,'L')]),
+ ex('bk78_4',4,'מצאו את z, אם השטח שמימין לו הוא:',[IZ('א.',0.345,'R'),IZ('ב.',0.107,'R'),IZ('ג.',0.926,'R'),IZ('ד.',0.645,'R'),IZ('ה.',0.0057,'R'),IZ('ו.',r4(1/3),'R')]),
+ ex('bk78_5',5,'מצאו את z אם ידוע:',[IZ('א. 80% משמאל:',0.8,'L'),IZ('ב. 85.3% מימין:',0.853,'R'),IZ('ג. 7/8 משמאל:',0.875,'L'),IZ('ד. 0.4 מימין:',0.4,'R'),IZ('ה. 50% משמאל:',0.5,'L')]),
+ ex('bk78_6',6,'היעזרו בעקומה הנורמלית:',[IZ('א. השטח בין 0 ל־z (חיובי) הוא 0.242, כלומר משמאל ל־z:',0.742,'L'),IZ('ב. השטח בין z (שלילי) ל־0 הוא 0.375, כלומר משמאל ל־z:',0.125,'L')])],
+80:[ex('bk80_1',1,'משקל כבשים: ממוצע 72 ק״ג, סטיית תקן 10 ק״ג.',[IZ('א.',0.705,'L'),xInv('ב.',72,10,0.705,'מתחת לאיזה משקל נמצאים 70.5% מהכבשים?')]),
+ ex('bk80_2',2,'זמן טיסה: ממוצע 180 דקות, סטיית תקן 15 דקות.',[xInv('א.',180,15,0.46,'ל־46% מהטיסות לוקח פחות מ... דקות?'),xInv('ב.',180,15,0.2,'ל־1/5 מהטיסות לוקח פחות מ... דקות?'),{...xInv('ג.',180/60,15/60,0.2,'כתבו את תשובת סעיף ב בשעות:'),tol:.02}]),
+ ex('bk80_3',3,'שכר: ממוצע 6,000 שקלים, סטיית תקן 1,500.',[IZ('א.',0.86,'R'),xInv('ב.',6000,1500,r4(1-0.86),'מהו השכר שההסתברות להרוויח יותר ממנו היא 0.86?',0)]),
+ ex('bk80_4',4,'גיל עובדים: ממוצע 40, סטיית תקן 4. בגרף 16% מימין לגיל החסר.',[xInv('',40,4,0.84,'מהו הגיל החסר?',1)]),
+ ex('bk80_5',5,'סוללות: ממוצע 220 שעות, סטיית תקן 37 שעות.',[xInv('א.',220,37,r4(1-0.176),'17.6% מהסוללות פועלות יותר מ... שעות?'),xInv('ב.',220,37,r4(1-0.933),'0.933 מהסוללות פועלות יותר מ... שעות?')]),
+ ex('bk80_6',6,'גיל עובדים: ממוצע 44, סטיית תקן 6. בגרף 48% בין הממוצע לגיל החסר.',[xInv('',44,6,0.98,'מהו הגיל החסר? (השטח שמשמאל לו: 0.5 + 0.48)',1)])],
+};
+Object.entries(BK).forEach(([pg,list])=>{list.forEach(e=>e.parts.forEach(p=>{p.lbl=((p.sq||'').match(/^<b>(.*?)<\/b>/)||['',''])[1]}));const set='bk'+pg;NUMB[set]=i=>String(list[i].n);render(set,list)});
+}
 /* ---------- fixed numbering: one running number through the whole book, in page order ---------- */
 {let base=0;document.querySelectorAll('section.ch [id]').forEach(el=>{const set=el.id;if(!sets[set]||NUMB[set])return;const b=base;NUMB[set]=i=>String(b+i+1);base+=sets[set].length;render(set,sets[set])})}
 /* ---------- exercises bar (top) ---------- */
 {
 const box=document.getElementById('exchips'),items=[];
-document.querySelectorAll('.exh').forEach(h=>{const pr=h.querySelector('.prog');if(!pr)return;const set=pr.dataset.set,l=sets[set];if(!l)return;
+document.querySelectorAll('.exh:not(.bk)').forEach(h=>{const pr=h.querySelector('.prog');if(!pr)return;const set=pr.dataset.set,l=sets[set];if(!l)return;
  const sec=h.closest('section.ch'),k=sec&&sec.querySelector('.kicker'),num=(k&&k.textContent.match(/\d+/)||['?'])[0];
  if(!h.id)h.id='ex-'+set;const t=h.querySelector('h3').textContent,typ=/תרגילים/.test(t)&&!/הבנה/.test(t)?'תרגילים':/הבנה/.test(t)?'הבנה':'שאלות';
  const a=NUMB[set]?NUMB[set](0):'1',b=NUMB[set]?NUMB[set](l.length-1):String(l.length);
  items.push({h,set,html:`<a href="#${h.id}" data-set="${set}" title="${t}"><span class="pn">${num}</span>${typ} <small dir="ltr">${a}–${b}</small><i></i></a>`})});
+{const bh=document.getElementById('booklet'),bs=Object.keys(sets).filter(k=>/^bk/.test(k));items.push({h:bh,sets:bs,html:`<a href="#booklet" class="bkchip" title="תרגילים מהחוברת"><span class="pn">📘</span>מהחוברת <i></i></a>`})}
 box.innerHTML=items.map(x=>x.html).join('');
 function upd(){let cur=-1;items.forEach((x,i)=>{if(x.h.getBoundingClientRect().top<160)cur=i});
- items.forEach((x,i)=>{const a=box.children[i],l=sets[x.set],d=l.filter(e=>done[e.id]).length;a.querySelector('i').textContent=d===l.length?'✓':d?d+'/'+l.length:'';a.classList.toggle('full',d===l.length);
-  const on=i===cur&&x.h.parentElement.getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}})}
+ items.forEach((x,i)=>{const a=box.children[i],l=x.sets?x.sets.flatMap(k=>sets[k]):sets[x.set],d=l.filter(e=>done[e.id]).length;a.querySelector('i').textContent=d===l.length?'✓':d?d+'/'+l.length:'';a.classList.toggle('full',d===l.length);
+  const on=i===cur&&(x.sets?x.h:x.h.parentElement).getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})}})}
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;upd()})},{passive:true});document.addEventListener('click',()=>setTimeout(upd,50));upd();
 }
 /* ---------- side TOC + orientation map ---------- */
