@@ -53,7 +53,8 @@ section.ch{padding:44px 0 24px;border-bottom:6px solid var(--pale)}
 .ctl label{display:block;font-weight:600;font-size:15px}
 .ctl output{font-weight:700;color:var(--blue)}
 input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);direction:ltr}
-.ctl.bt input[type=number]{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:17px;font-weight:700;color:var(--blue);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 10px;direction:ltr;text-align:center}.ctl.bt input[type=number]:focus{border-color:var(--blue);outline:none}
+.ctl.bt input[type=number],#l2zn{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:17px;font-weight:700;color:var(--blue);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 10px;direction:ltr;text-align:center}.ctl.bt input[type=number]:focus,#l2zn:focus{border-color:var(--blue);outline:none}
+.l2tb{overflow-x:auto;margin-top:10px}.l2tb table{border-collapse:collapse;direction:ltr;margin:auto;font-size:14px}.l2tb th,.l2tb td{border:1px solid var(--line);padding:4px 7px;text-align:center;font-variant-numeric:tabular-nums}.l2tb th{background:var(--pale);color:var(--ink2)}.l2tb td.on{background:var(--hot);color:#fff;font-weight:800}.l2tb th.on{background:var(--hotf)}.l2tb caption{font-size:13px;color:var(--mut);margin-bottom:4px}
 .read{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:18px;margin-top:6px}
 .read b{color:var(--ink2)}.read .f{white-space:normal}
 .plot{width:100%;display:block;direction:ltr}
@@ -436,9 +437,11 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <div class="lt">מעבדה 2: גררו את z וקראו את הטבלה</div>
   <div class="ctl">
    <label><span><span class="f">z</span> = <output id="l2zo">0.50</output></span><input type="range" id="l2z" min="-3.49" max="3.49" step="0.01" value="0.5"></label>
+   <label>או הקלידו <span class="f">z</span><input type="number" id="l2zn" min="-3.49" max="3.49" step="0.01" value="0.5"></label>
   </div>
   <svg class="plot" id="l2p" height="230"></svg>
   <div class="read" id="l2r"></div>
+  <div class="l2tb" id="l2tb"></div>
   <div class="row" style="margin-top:8px"><button id="l2t">הראו לי איפה זה בטבלה</button></div>
  </div>
 
@@ -826,11 +829,15 @@ obs('l1p');lab1();
 
 /* ---------- lab 2 ---------- */
 const l2z=document.getElementById('l2z');
-function lab2(){const z=+l2z.value;l2zo.value=fz(z);
+const l2zn=document.getElementById('l2zn');
+l2zn.addEventListener('input',()=>{const v=+l2zn.value;if(l2zn.value===''||!isFinite(v))return;l2z.value=Math.max(-3.49,Math.min(3.49,v));lab2(1)});
+function lab2(typed){const z=Math.round(+l2z.value*100)/100;l2zo.value=fz(z);if(!typed)l2zn.value=fz(z);
  plot('l2p',{shade:[[-9,z]],vl:[{x:z,lab:`z = ${fz(z)}`}],labels:[{x:Math.max(-2.6,Math.min(z-0.9,1.8)),y:.06,t:f4(T(z))}],axes:[{...zAxis(0,1),t:'z'}]});
  const row=(z<0?'-':'')+(Math.floor(Math.abs(z)*10+1e-9)/10).toFixed(1),col='0.0'+Math.round(Math.abs(z)*100)%10;
- l2r.innerHTML=`<span>השטח שמשמאל ל־${F('z = '+fz(z))}: <b>${f4(T(z))}</b></span><span>בטבלה: שורה ${F(row)}, עמודה ${F(col)}</span><span>מימין: ${F(f4(1-T(z)))}</span>`}
-l2z.addEventListener('input',lab2);obs('l2p');lab2();
+ l2r.innerHTML=`<span>השטח שמשמאל ל־${F('z = '+fz(z))}: <b>${f4(T(z))}</b></span><span>בטבלה: שורה <bdi dir="ltr">${F(row)}</bdi>, עמודה <bdi dir="ltr">${F(col)}</bdi></span><span>מימין: <bdi dir="ltr">${F(`1 − ${f4(T(z))} = ${f4(1-T(z))}`)}</bdi></span>`;
+ const rv=Math.floor(Math.abs(z)*10+1e-9)/10,ci=Math.round(Math.abs(z)*100)%10,neg=z<0;
+ document.getElementById('l2tb').innerHTML=`<table><caption>השורה מטבלת z${neg?' (z שלילי)':''}</caption><tr><th>z</th>${[...Array(10)].map((_,j)=>`<th class="${j===ci?'on':''}">0.0${j}</th>`).join('')}</tr><tr><th class="on">${neg?'-':''}${rv.toFixed(1)}</th>${[...Array(10)].map((_,j)=>{const zz=(neg?-1:1)*(rv+j/100);return`<td class="${j===ci?'on':''}">${f4(T(Math.round(zz*100)/100))}</td>`}).join('')}</tr></table>`}
+l2z.addEventListener('input',()=>lab2());obs('l2p');lab2();
 document.getElementById('l2t').addEventListener('click',()=>showInTable(+l2z.value));
 
 /* ---------- lab 3 ---------- */
