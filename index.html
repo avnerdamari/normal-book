@@ -121,6 +121,22 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 #side .sd-h{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;border-bottom:1px solid var(--line);z-index:1}
 #side .sd-h button{border:0;background:none;font-size:20px;padding:4px 8px;cursor:pointer;color:var(--ink)}
 #sideTab{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:35;border:2px solid var(--blue);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--blue);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:-2px 2px 10px rgba(0,0,0,.12);font:700 15px Assistant,sans-serif}
+.plot .dropl{stroke:var(--hot);stroke-width:1.6;stroke-dasharray:5 4}.plot .ax.hotk{stroke:var(--hot);stroke-width:2.5}.plot text.hotl{fill:var(--hot)}
+#mapModal{position:fixed;inset:0;z-index:60;background:rgba(10,20,60,.35);display:flex;align-items:flex-start;justify-content:center;padding:70px 12px 12px;overflow:auto}
+#mapModal[hidden]{display:none}
+#mapModal .mm{background:var(--bg);border-radius:16px;max-width:900px;width:100%;padding:16px 18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#mapModal .mmh{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:10px}
+#mapModal .mmx{border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
+#mapModal .mmstat{display:flex;gap:10px;margin-bottom:8px}#mapModal .mmstat div{flex:1;background:var(--pale);border-radius:10px;padding:6px 10px;text-align:center}#mapModal .mmstat span{display:block;font-size:13px;color:var(--mut)}#mapModal .mmstat b{font-size:20px;color:var(--blue)}
+#mapModal .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 10px}#mapModal .bar i{display:block;height:100%;background:var(--blue)}
+#mapModal .here{background:var(--hotf);border:2px solid var(--hot);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+#mapModal .mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#mapModal .mmc{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;position:relative}
+#mapModal .mmc small{display:block;color:var(--blue);font-weight:700;font-size:13px}#mapModal .mmc b{display:block;line-height:1.25}
+#mapModal .mmc.past{opacity:.75;border-color:var(--ok)}#mapModal .mmc.cur{border-color:var(--hot);background:var(--hotf);grid-column:1/-1}
+#mapModal .mmc .pb{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}#mapModal .mmc .pb i{display:block;height:100%;background:var(--ok)}
+#mapModal .mmc em{font-style:normal;font-size:12px;color:var(--mut)}
+#mapModal .mmc ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}#mapModal .mmc li{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;font-size:14px;cursor:pointer;white-space:nowrap}#mapModal .mmc li.ex{border-color:var(--blue)}#mapModal .mmc li.on{border-color:var(--hot);background:var(--hot);color:#fff}
 #mapBtn{flex:none;order:-1;display:flex;align-items:center;gap:6px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-inline-end:8px;white-space:nowrap}
 #mapBtn small{background:#fff;color:var(--blue);border-radius:999px;padding:0 6px;font-size:12px;font-weight:800}
 #mapBtn:hover{filter:brightness(1.1)}
@@ -189,7 +205,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 </header>
 
 
-<nav id="exbar" aria-label="תרגילים"><div class="w"><button id="mapBtn" type="button" aria-label="פתיחת מפת ההתמצאות ותוכן העניינים">🧭 מפת התמצאות <small id="mapPct" dir="ltr"></small></button><b class="exl">✎ תרגילים:</b><span id="exchips"></span></div></nav>
+<nav id="exbar" aria-label="תרגילים"><div class="w"><button id="mapBtn" type="button" aria-label="פתיחת מפת ההתמצאות">🧭 מפת התמצאות <small id="mapPct" dir="ltr"></small></button><b class="exl">✎ תרגילים:</b><span id="exchips"></span></div></nav>
 <main>
 
 <!-- ============ CH0 ============ -->
@@ -728,8 +744,8 @@ function draw(id){
   const map=ax.map||(v=>v),ticks=ax.ticks||[];
   if(ax.mid!==false)for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=90,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:14px;opacity:.8">${fx(v)}</text>`:'')}
   const placed=[],gap=Math.min(...ticks.slice(1).map((t,j)=>Math.abs(X(t.at)-X(ticks[j].at))),1e9),small=gap<Math.max(0,...ticks.map(t=>String(t.l).replace(/<[^>]*>/g,'').length))*7.4+6;
-  ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+(ax.big?8:5)}"/>`});
-  [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).replace(/<[^>]*>/g,'').length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=ax.big?17:16,w=n*8.8+4;if(!fit(w))return;placed.push({x:xp,w});g+=`<text class="${ax.cls||''}" x="${xp}" y="${y+22}" text-anchor="middle" style="font-size:${fs}px;font-weight:700">${t.l}</text>`});
+  ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;if(t.hot)g+=`<line class="dropl" x1="${xp}" x2="${xp}" y1="${Y(0)}" y2="${y}"/>`;g+=`<line class="ax${t.hot?' hotk':''}" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+(ax.big?8:5)}"/>`});
+  [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).replace(/<[^>]*>/g,'').length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=ax.big?17:16,w=n*8.8+4;if(!fit(w))return;placed.push({x:xp,w});g+=`<text class="${ax.cls||''}${t.hot?' hotl':''}" x="${xp}" y="${y+22}" text-anchor="middle" style="font-size:${fs}px;font-weight:700">${t.l}</text>`});
 g+=`<text class="axt" x="${W-2}" y="${y+6}" text-anchor="end"${/^[a-z]$/i.test(ax.t)?'':' style="font-style:normal;font-size:16px"'}>${ax.t}</text>`;
  });
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
@@ -964,7 +980,7 @@ function betweenZ(a,b,fig){const A=T(a),B=T(b),p=r4(B-A);return{...P(p),q:`מצ�
 function invZ(p,side){const left=side==='R'?r4(1-p):p,z=invT(left);return{a:z,tol:.015,q:`מצאו את ערכו של ${F('z')}, אם ידוע שהשטח ש${side==='R'?'מימין':'משמאל'} לו הוא ${F(p)}.`,
  hint:side==='R'?'קודם הפכו לשטח שמשמאל: 1 פחות השטח שמימין. אחר כך חפשו אותו בתוך הטבלה.':'חפשו את המספר בתוך הטבלה (לא בשורות ובעמודות), וקראו את z שלו.',
  steps:[...(side==='R'?[`השטח שמשמאל: ${F(`1 − ${p} = ${left}`)}`]:[]),`הערך הקרוב ביותר בטבלה: ${F(f4(T(z)))}`,`לכן ${F('z ≈ '+fz(z))}`],sfig:stdFig(side==='R'?[[z,9]]:[[-9,z]],[z]),show:fz(z)}}
-const ctxFig=(m,s,shade,xs)=>({m,s,shade,vl:xs.map(x=>({x,lab:fx(x)})),axes:[{t:'x',ticks:sdTicks(m,s)},{...zAxis(m,s),t:'z'}]});
+const ctxFig=(m,s,shade,xs)=>{const za=zAxis(m,s);za.ticks=[...za.ticks,...xs.filter(x=>Math.abs((x-m)/s-Math.round((x-m)/s))>1e-9).map(x=>({at:x,l:fz(r2((x-m)/s)),p:-1,hot:1}))];return{m,s,shade,vl:xs.map(x=>({x,lab:fx(x)})),axes:[{t:'x',ticks:sdTicks(m,s)},{...za,t:'z'}]}};
 function zStep(x,m,s){const z=(x-m)/s;return[`${F(`z = (${x} − ${m}) / ${s} = ${fx(z)}`)}${r2(z)!==Math.round(z*1e6)/1e6?' ≈ '+F(fz(z)):''}`,r2(z)]}
 function probBelow(m,s,x,extra){const[t,z]=zStep(x,m,s),p=T(z);return{...P(p),hint:'חשבו את ציון התקן של הערך, ואז קראו בטבלה את השטח שמשמאל.',steps:[`ציון התקן: ${t}`,`מהטבלה: השטח שמשמאל ל־${F(fz(z))} הוא <b>${f4(p)}</b>`,...(extra||[])],sfig:ctxFig(m,s,[[-1e9,x]],[x])}}
 function probAbove(m,s,x){const[t,z]=zStep(x,m,s),L=T(z),p=r4(1-L);return{...P(p),near:{v:L,t:'זה השטח שמשמאל. כאן צריך את מה שמעל.'},hint:'"יותר מ־" או "נמוך מ־" הוא שטח מימין: 1 פחות השטח שבטבלה.',steps:[`ציון התקן: ${t}`,`מהטבלה: שטח משמאל ${F(f4(L))}`,`שטח מימין: ${F(`1 − ${f4(L)} = ${f4(p)}`)}`],sfig:ctxFig(m,s,[[x,1e9]],[x])}}
@@ -1478,6 +1494,30 @@ function upd(){
   const on=i===cur&&el.getBoundingClientRect().bottom>60;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on){const w=a.closest('.w'),ar=a.getBoundingClientRect(),wr=w.getBoundingClientRect();if(ar.left<wr.left||ar.right>wr.right)w.scrollLeft+=ar.left-wr.left-(wr.width-ar.width)/2}}})}
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;upd()})},{passive:true});document.addEventListener('click',()=>setTimeout(upd,50));upd();
 }
+/* ---------- orientation map (modal) opened from the top bar ---------- */
+{const mb=document.getElementById('mapBtn'),mp=document.getElementById('mapPct');
+const md=document.createElement('div');md.id='mapModal';md.hidden=true;md.setAttribute('role','dialog');md.setAttribute('aria-label','מפת התמצאות');
+md.innerHTML='<div class="mm"><div class="mmh"><b>🧭 מפת התמצאות</b><button class="mmx" aria-label="סגירה">✕</button></div><div id="mmBody"></div></div>';document.body.appendChild(md);
+const secs=[...document.querySelectorAll('section.ch')].filter(s=>s.querySelector('h2'));
+const info=sec=>{const k=sec.querySelector('.kicker'),ids=[...sec.querySelectorAll('[id]')].map(e=>e.id).filter(id=>sets[id]);let d=0,t=0;ids.forEach(id=>{t+=sets[id].length;d+=sets[id].filter(e=>done[e.id]).length});
+ const parts=[];sec.querySelectorAll('.theory h4, .lab .lt, .exh h3').forEach(e=>{const host=e.closest('.theory,.lab,.exh');if(e.matches('.theory h4')&&host.querySelector('h4')!==e)return;if(!host.id)host.id=sec.id+'-m'+Math.random().toString(36).slice(2,7);if(!parts.some(p=>p.el===host))parts.push({el:host,t:e.textContent.trim(),ex:host.classList.contains('exh')})});
+ return{k:k?k.textContent.split('·')[0].trim():(sec.id==='table'?'נספח':''),t:sec.querySelector('h2').textContent.trim(),d,t2:t,parts}};
+function render_(){const y=140;let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)cur=i});
+ const H=document.documentElement.scrollHeight-innerHeight,pct=Math.max(0,Math.min(100,Math.round(scrollY/Math.max(1,H)*100)));
+ let D=0,TT=0;const all=secs.map(s=>{const o=info(s);D+=o.d;TT+=o.t2;return o});
+ const c=all[cur];let sub=-1;c.parts.forEach((p,j)=>{if(p.el.getBoundingClientRect().top<y)sub=j});
+ document.getElementById('mmBody').innerHTML=`<div class="mmstat"><div><span>קראת</span><b>${pct}%</b></div><div><span>פתרת</span><b>${D}/${TT}</b></div><div><span>חלק בספר</span><b>${cur+1} מתוך ${secs.length}</b></div></div>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="here">📍 אתם כאן: <b>${c.k}</b> · ${c.t}${sub>=0?`<br>↳ ${c.parts[sub].t}`:''}</div>
+ <div class="mmgrid">${all.map((o,i)=>`<a href="#${secs[i].id}" class="mmc ${i<cur?'past':i===cur?'cur':'next'}"><small>${o.k}${i===cur?' · 📍 כאן':i<cur?' · ✓ עברת':''}</small><b>${o.t}</b>${o.t2?`<span class="pb"><i style="width:${Math.round(o.d/o.t2*100)}%"></i></span><em>${o.d} מתוך ${o.t2} תרגילים</em>`:''}${i===cur?`<ul>${o.parts.map((p,j)=>`<li class="${j===sub?'on':''}${p.ex?' ex':''}" data-j="${j}">${p.ex?'✎ ':''}${p.t}</li>`).join('')}</ul>`:''}</a>`).join('')}</div>`;
+ document.querySelectorAll('#mmBody .mmc.cur li').forEach(li=>li.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();close();c.parts[+li.dataset.j].el.scrollIntoView({behavior:'smooth'})}));
+ document.querySelectorAll('#mmBody a.mmc').forEach(a=>a.addEventListener('click',()=>close()));}
+const open=()=>{render_();md.hidden=false};const close=()=>{md.hidden=true};
+mb.addEventListener('click',e=>{e.stopPropagation();md.hidden?open():close()});
+md.addEventListener('click',e=>{if(e.target===md||e.target.closest('.mmx'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const u=()=>{const H=document.documentElement.scrollHeight-innerHeight;mp.textContent=Math.max(0,Math.min(100,Math.round(scrollY/Math.max(1,H)*100)))+'%'};
+addEventListener('scroll',u,{passive:true});u();}
 /* ---------- side TOC + orientation map ---------- */
 {
 const side=document.getElementById('side'),tab=document.getElementById('sideTab'),list=document.getElementById('sideList'),map=document.getElementById('map');
@@ -1547,11 +1587,6 @@ document.getElementById('reset').addEventListener('click',()=>{done={};save();do
 }
 
 
-/* ---------- map button in top bar ---------- */
-{const mb=document.getElementById('mapBtn'),mp=document.getElementById('mapPct'),tab=document.getElementById('sideTab');
-mb.addEventListener('click',e=>{e.stopPropagation();tab.click()});
-const u=()=>{const H=document.documentElement.scrollHeight-innerHeight;mp.textContent=Math.max(0,Math.min(100,Math.round(scrollY/Math.max(1,H)*100)))+'%'};
-addEventListener('scroll',u,{passive:true});u();}
 /* ---------- stacked fractions: turn "a / b" in formulas into a real fraction ---------- */
 {
 const T_='A-Za-z0-9\u0304',tok=`[−-]?[${T_}](?:[${T_}.,]*[${T_}])?`,grp='\\([^()]*\\)';
