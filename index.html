@@ -121,6 +121,10 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 #side .sd-h{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;border-bottom:1px solid var(--line);z-index:1}
 #side .sd-h button{border:0;background:none;font-size:20px;padding:4px 8px;cursor:pointer;color:var(--ink)}
 #sideTab{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:35;border:2px solid var(--blue);border-right:0;border-radius:12px 0 0 12px;background:var(--bg);color:var(--blue);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:-2px 2px 10px rgba(0,0,0,.12);font:700 15px Assistant,sans-serif}
+#mapBtn{flex:none;order:-1;display:flex;align-items:center;gap:6px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-inline-end:8px;white-space:nowrap}
+#mapBtn small{background:#fff;color:var(--blue);border-radius:999px;padding:0 6px;font-size:12px;font-weight:800}
+#mapBtn:hover{filter:brightness(1.1)}
+#sideTab .stl{font-style:normal;font-size:13px;font-weight:800;writing-mode:vertical-rl}
 #sideTab b{font-size:13px;background:var(--blue);color:#fff;border-radius:999px;min-width:22px;padding:1px 4px}
 #map{margin:12px 0}
 #map .bar{height:10px;border-radius:999px;background:var(--pale);overflow:hidden;border:1px solid var(--line)}
@@ -185,7 +189,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
 </header>
 
 
-<nav id="exbar" aria-label="תרגילים"><div class="w"><b class="exl">✎ תרגילים:</b><span id="exchips"></span></div></nav>
+<nav id="exbar" aria-label="תרגילים"><div class="w"><button id="mapBtn" type="button" aria-label="פתיחת מפת ההתמצאות ותוכן העניינים">🧭 מפת התמצאות <small id="mapPct" dir="ltr"></small></button><b class="exl">✎ תרגילים:</b><span id="exchips"></span></div></nav>
 <main>
 
 <!-- ============ CH0 ============ -->
@@ -1494,7 +1498,7 @@ document.getElementById('sideX').addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('mousemove',e=>{if(!side.classList.contains('open')&&e.clientX>=innerWidth-14&&innerWidth>700)open(false)});
 side.addEventListener('mouseleave',close);
-document.addEventListener('pointerdown',e=>{if(side.classList.contains('open')&&!side.contains(e.target)&&!tab.contains(e.target))close()});
+document.addEventListener('pointerdown',e=>{if(side.classList.contains('open')&&!side.contains(e.target)&&!tab.contains(e.target)&&!e.target.closest('#mapBtn'))close()});
 side.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(innerWidth<900||!pinned)setTimeout(close,120)});
 const solved=c=>{let d=0,t=0;c.setIds.forEach(id=>{const l=sets[id];t+=l.length;d+=l.filter(e=>done[e.id]).length});return[d,t]};
 let lastCur=-1,lastSub='';
@@ -1542,6 +1546,12 @@ document.querySelectorAll('[data-gen]').forEach(b=>b.addEventListener('click',()
 document.getElementById('reset').addEventListener('click',()=>{done={};save();document.querySelectorAll('.ex.done').forEach(e=>e.classList.remove('done'));prog()});
 }
 
+
+/* ---------- map button in top bar ---------- */
+{const mb=document.getElementById('mapBtn'),mp=document.getElementById('mapPct'),tab=document.getElementById('sideTab');
+mb.addEventListener('click',e=>{e.stopPropagation();tab.click()});
+const u=()=>{const H=document.documentElement.scrollHeight-innerHeight;mp.textContent=Math.max(0,Math.min(100,Math.round(scrollY/Math.max(1,H)*100)))+'%'};
+addEventListener('scroll',u,{passive:true});u();}
 /* ---------- stacked fractions: turn "a / b" in formulas into a real fraction ---------- */
 {
 const T_='A-Za-z0-9\u0304',tok=`[−-]?[${T_}](?:[${T_}.,]*[${T_}])?`,grp='\\([^()]*\\)';
