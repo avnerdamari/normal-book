@@ -53,6 +53,7 @@ section.ch{padding:44px 0 24px;border-bottom:6px solid var(--pale)}
 .ctl label{display:block;font-weight:600;font-size:15px}
 .ctl output{font-weight:700;color:var(--blue)}
 input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue);direction:ltr}
+.ctl.bt input[type=number]{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:17px;font-weight:700;color:var(--blue);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 10px;direction:ltr;text-align:center}.ctl.bt input[type=number]:focus{border-color:var(--blue);outline:none}
 .read{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:18px;margin-top:6px}
 .read b{color:var(--ink2)}.read .f{white-space:normal}
 .plot{width:100%;display:block;direction:ltr}
@@ -545,6 +546,19 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:15px}
   <div class="read" id="l4r"></div>
  </div>
 
+ <div class="lab" id="lab-between">
+  <div class="lt">מעבדה 4ד: תרגול, השטח בין שני ערכים</div>
+  <p>הקלידו ממוצע וסטיית תקן, ואחר כך קצה תחתון וקצה עליון. אפשר להקליד אותם או להזיז את הסרגלים. למעלה רואים את ערכי ה־<span class="f">x</span>, ולמטה, על ציר ה־<span class="f">z</span>, מסומן באדום ה־<span class="f">z</span> של כל קצה. הצבע הוא השטח שבין שני הקצוות.</p>
+  <div class="ctl bt">
+   <label>ממוצע <span class="f">x̄</span><input type="number" id="btm" value="70" step="any"></label>
+   <label>סטיית תקן <span class="f">S</span><input type="number" id="bts" value="10" min="0.01" step="any"></label>
+   <label>קצה תחתון <span class="f">x₁</span><input type="number" id="bta" value="62" step="any"><input type="range" id="btar" step="any"></label>
+   <label>קצה עליון <span class="f">x₂</span><input type="number" id="btb" value="85" step="any"><input type="range" id="btbr" step="any"></label>
+  </div>
+  <svg class="plot" id="btp" height="270"></svg>
+  <div class="read" id="btr"></div>
+ </div>
+
  <div class="lab">
   <div class="lt">מעבדה 4ב: צפו בתקנון קורה</div>
   <p>לחצו "תקננו" וצפו בשני הצעדים: קודם הזזה למרכז 0, אחר כך כיווץ או מתיחה לסטיית תקן 1. השטח הצבוע לא משתנה לאורך כל הדרך.</p>
@@ -761,7 +775,7 @@ function draw(id){
  axes.forEach((ax,i)=>{
   const y=H-pb+i*RH;if(ax.cap)g+=`<text class="cap" x="${W-pr}" y="${y+41}" text-anchor="start" direction="rtl" unicode-bidi="embed">${ax.cap}</text>`;g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;
   const map=ax.map||(v=>v),ticks=ax.ticks||[];
-  if(ax.mid!==false)for(let j=1;j<ticks.length;j++){const p0=ticks[j-1],p1=ticks[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=90,v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:14px;opacity:.8">${fx(v)}</text>`:'')}
+  if(ax.mid!==false){const tk=ticks.filter(t=>!t.hot),hx=ticks.filter(t=>t.hot).map(t=>X(t.at));for(let j=1;j<tk.length;j++){const p0=tk[j-1],p1=tk[j],xp=X((p0.at+p1.at)/2),room=X(p1.at)-X(p0.at)>=90&&!hx.some(q=>Math.abs(q-xp)<38),v=(+p0.l+ +p1.l)/2;if(xp>=pl&&xp<=W-pr)g+=`<line class="ax" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+4}"/>`+(room&&!isNaN(v)?`<text class="${ax.cls||''}" x="${xp}" y="${y+18}" text-anchor="middle" style="font-size:14px;opacity:.8">${fx(v)}</text>`:'')}}
   const placed=[],gap=Math.min(...ticks.slice(1).map((t,j)=>Math.abs(X(t.at)-X(ticks[j].at))),1e9),small=gap<Math.max(0,...ticks.map(t=>String(t.l).replace(/<[^>]*>/g,'').length))*7.4+6;
   ticks.forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;if(t.hot)g+=`<line class="dropl" x1="${xp}" x2="${xp}" y1="${Y(0)}" y2="${y}"/>`;g+=`<line class="ax${t.hot?' hotk':''}" x1="${xp}" x2="${xp}" y1="${y}" y2="${y+(ax.big?8:5)}"/>`});
   [...ticks].sort((p,q)=>(p.p||0)-(q.p||0)).forEach(t=>{const xp=X(t.at);if(xp<pl-1||xp>W-pr+1)return;const n=String(t.l).replace(/<[^>]*>/g,'').length,fit=w=>!placed.some(q=>Math.abs(q.x-xp)<(q.w+w)/2);let fs=ax.big?17:16,w=n*8.8+4;if(!fit(w))return;placed.push({x:xp,w});g+=`<text class="${ax.cls||''}${t.hot?' hotl':''}" x="${xp}" y="${y+22}" text-anchor="middle" style="font-size:${fs}px;font-weight:700">${t.l}</text>`});
@@ -906,6 +920,20 @@ function lab4(){const m=+l4m.value,s=+l4s.value;
  axes:[{t:'x',ticks:sdTicks(m,s)},zHot(m,s,[x])]});
  l4r.innerHTML=`<span>${F(`z = (${x} − ${m}) / ${s} = ${fx(z)}`)}</span><span>${F(`≈ ${fz(z)}`)}</span><span>השטח שמשמאל ל־${F('x = '+x)} = השטח שמשמאל ל־${F('z = '+fz(z))} = <b>${f4(T(z))}</b></span>`}
 [l4m,l4s,l4x].forEach(e=>e.addEventListener('input',lab4));obs('l4p');lab4();
+/* ---------- lab 4d: area between two values (typed or slid) ---------- */
+{const g=id=>document.getElementById(id),bm=g('btm'),bs=g('bts'),ba=g('bta'),bb=g('btb'),ar=g('btar'),br=g('btbr'),out=g('btr');
+const ok=v=>v!==''&&isFinite(+v);
+function draw(src){let m=+bm.value,s=+bs.value;if(!ok(bm.value)||!ok(bs.value)||s<=0){out.innerHTML='<span>הקלידו ממוצע וסטיית תקן חיובית.</span>';return}
+ const lo=r2(m-3.6*s),hi=r2(m+3.6*s);[ar,br].forEach(r=>{r.min=lo;r.max=hi;r.step=Math.max(.01,r2(s/50))});
+ if(src==='ar')ba.value=+(+ar.value).toFixed(2);if(src==='br')bb.value=+(+br.value).toFixed(2);
+ let a=ok(ba.value)?+ba.value:m-s,b=ok(bb.value)?+bb.value:m+s;if(a>b)[a,b]=[b,a];
+ if(src!=='ar')ar.value=a;if(src!=='br')br.value=b;
+ const za=r2((a-m)/s),zb=r2((b-m)/s),A=T(za),B=T(zb),p=r4(B-A);
+ plot('btp',{m,s,shade:[[a,b]],vl:[{x:a,lab:'x₁ = '+fx(a)},{x:b,lab:'x₂ = '+fx(b)}],axes:[{t:'x',ticks:sdTicks(m,s)},zHot(m,s,[a,b])]});
+ out.innerHTML=`<span>${F(`z₁ = (${fx(a)} − ${fx(m)}) / ${fx(s)} = ${fz(za)}`)}</span><span>${F(`z₂ = (${fx(b)} − ${fx(m)}) / ${fx(s)} = ${fz(zb)}`)}</span><span>השטח ביניהם: ${F(`${f4(B)} − ${f4(A)} = ${f4(p)}`)} <b>(${(p*100).toFixed(2)}%)</b></span>`}
+[bm,bs,ba,bb].forEach(e=>e.addEventListener('input',()=>draw()));ar.addEventListener('input',()=>draw('ar'));br.addEventListener('input',()=>draw('br'));
+obs('btp');draw();}
+
 
 /* ---------- lab 4b: morph ---------- */
 const l5m=document.getElementById('l5m'),l5s=document.getElementById('l5s'),l5x=document.getElementById('l5x');
